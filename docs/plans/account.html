@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: a conta</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: a conta</h1>
+<p class="lede">Fechada em 21/12, menos os itens da seção 5. Medições: banco local, espelho de produção até 14/12/2026.</p>
+
+<h2>1. Como é hoje</h2>
+<div class="wrap"><table>
+  <tr><th>O quê</th><th class="n">Contas</th><th>Detalhe</th></tr>
+  <tr><td>Contas</td><td class="n">3.532</td><td>2.999 clientes, 532 anunciantes, 1 admin</td></tr>
+  <tr><td>Entram só com senha</td><td class="n">1.645</td><td></td></tr>
+  <tr><td>Entram só com Google</td><td class="n">1.719</td><td></td></tr>
+  <tr><td>Entram dos dois jeitos</td><td class="n">168</td><td></td></tr>
+  <tr><td>E-mail confirmado</td><td class="n">602</td><td>Google não conta como confirmado (decisão sua)</td></tr>
+  <tr><td>Sessões guardadas no banco</td><td class="n">0</td><td>o login vive só no cookie; não existe lista de aparelhos conectados</td></tr>
+  <tr><td>Documento verificado</td><td class="n">631</td><td>701 enviaram alguma coisa</td></tr>
+  <tr><td>Vídeo conferido</td><td class="n">318</td><td></td></tr>
+  <tr><td>Conta fechada</td><td class="n">176</td><td></td></tr>
+  <tr><td>Selo de spam ou fraude</td><td class="n">128</td><td></td></tr>
+  <tr><td>Campo livre <code>securityFlags</code></td><td class="n">2.061</td><td>25 tipos de anotação misturados, sobras de remendos antigos</td></tr>
+  <tr><td>Clientes que entraram em 30 dias</td><td class="n">642</td><td>705 já curtiram, 605 escreveram depoimento, 130 votaram</td></tr>
+</table></div>
+
+<h2>2. Proposta: a conta em partes pequenas</h2>
+<p>Cada tabela guarda um assunto. Quem não usa um assunto não tem linha nele.</p>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>O que guarda</th><th>Quem tem</th></tr>
+  <tr><td class="mono">user</td><td>e-mail, nome, foto, idioma, site onde se cadastrou, se é admin, conta fechada, selo de confiança</td><td>todos</td></tr>
+  <tr><td class="mono">account</td><td>cada jeito de entrar: Google ou senha</td><td>todos</td></tr>
+  <tr><td class="mono">session</td><td>cada aparelho conectado; permite “sair deste aparelho”</td><td>quem está logado</td></tr>
+  <tr><td class="mono">verification</td><td>códigos de confirmação de e-mail e de troca de senha, com validade</td><td>temporário</td></tr>
+  <tr><td class="mono">user_advertiser</td><td>aprovação do anúncio (fechada no perfil)</td><td>anunciantes</td></tr>
+  <tr><td class="mono">user_verification</td><td>documento, CPF, data de nascimento, vídeo e a situação de cada um</td><td>quem enviou</td></tr>
+  <tr><td class="mono">sanction</td><td>advertência, suspensão, proibição de anunciar, banimento</td><td>quem recebeu</td></tr>
+  <tr><td class="mono">account_event</td><td>histórico de cada mudança de estado, com quem fez e por quê</td><td>quem teve mudança</td></tr>
+</table></div>
+<p class="note"><code>account</code>, <code>session</code> e <code>verification</code> seguem o formato do Better Auth, decidido em 22/11. <code>sanction</code> e <code>account_event</code> seguem o modelo de estado da conta de 04/12.</p>
+
+<h3>O que muda em relação a hoje</h3>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><code>role</code> = cliente, anunciante ou admin</td><td>anunciante é quem tem <code>user_advertiser</code>; admin é uma marca na conta</td></tr>
+  <tr><td>sem idioma</td><td>idioma da conta, para e-mails e telas em inglês ou espanhol</td></tr>
+  <tr><td>um site só</td><td>site onde se cadastrou: define a marca dos e-mails da conta; e-mail sobre um anúncio sai com a marca do site daquele anúncio</td></tr>
+  <tr><td>senha numa coluna do usuário</td><td>senha vira um jeito de entrar em <code>account</code>, ao lado do Google</td></tr>
+  <tr><td><code>securityFlags</code></td><td>some; o que ainda vale vira coluna ou linha de <code>account_event</code></td></tr>
+  <tr><td>documento e vídeo misturados na conta</td><td>tabela própria, só de quem enviou</td></tr>
+  <tr><td>nível do autor de depoimento</td><td>sai da conta e vai com os depoimentos</td></tr>
+  <tr><td>pontuação de segurança</td><td>sai da conta e vai com a segurança</td></tr>
+  <tr><td>indicação (27 contas indicadas)</td><td>volta: duas colunas na conta, <code>referred_by_user_id</code> e <code>referral_commission</code> (dono, 22/12: migra; <a href="videos-referrals.html">videos-referrals.html</a>)</td></tr>
+</table></div>
+
+<h2>3. Primeira decisão: entrar nos dois sites</h2>
+<p>Em 22/11, para o projeto antigo, ficou decidido login único: quem entra em um site já está logado no outro. Com dois domínios, vale rever. A conta é a mesma nos três caminhos abaixo; muda só o jeito de entrar.</p>
+<div class="grid3">
+  <div class="card opt rec">
+    <span class="tag done">recomendada</span>
+    <h3>A. Entra em cada site</h3>
+    <ul class="flow">
+      <li>entra no KinksPRO</li>
+      <li>abre o Dose VIP: pede para entrar</li>
+      <li class="good">mesmo e-mail e senha, ou o mesmo Google</li>
+      <li class="good">fica conectada nos dois depois disso</li>
+    </ul>
+  </div>
+  <div class="card opt">
+    <span class="tag ilus">22/11</span>
+    <h3>B. Entra uma vez, vale nos dois</h3>
+    <ul class="flow">
+      <li>entra no KinksPRO</li>
+      <li class="cost">abre o Dose VIP: o site redireciona para um endereço central de login</li>
+      <li>volta já conectada</li>
+      <li class="cost">o redirecionamento acontece na primeira página de todo visitante, logado ou não</li>
+    </ul>
+  </div>
+  <div class="card opt">
+    <span class="tag ilus">meio-termo</span>
+    <h3>C. Entra em cada site, com atalho</h3>
+    <ul class="flow">
+      <li>entra no KinksPRO</li>
+      <li>abre o Dose VIP: pede para entrar</li>
+      <li class="good">botão “Entrar com a conta do KinksPRO”</li>
+      <li>um clique, sem digitar senha</li>
+    </ul>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Quem</th><th>A</th><th>B</th><th>C</th></tr>
+  <tr><td>Anunciante</td><td>o painel de qualquer um dos sites edita os dois anúncios; entra uma vez só</td><td>igual</td><td>igual</td></tr>
+  <tr><td>Cliente que usa um site só</td><td>nada muda</td><td>passa pelo redirecionamento sem saber</td><td>nada muda</td></tr>
+  <tr><td>Cliente que usa os dois</td><td>entra uma vez em cada</td><td>não entra de novo</td><td>um clique no segundo</td></tr>
+  <tr><td>Desempenho e Google</td><td>nada a mais</td><td>um salto a mais na primeira página</td><td>nada a mais</td></tr>
+  <tr><td>Tabelas</td><td>as da seção 2</td><td>as mesmas</td><td>as mesmas</td></tr>
+</table></div>
+<p><b>Fechado em 21/12: A.</b> Nas palavras do dono: “se faço login no kinkspro entro no kinkspro, se faço login no dosevip entro no dosevip, usando a mesma conta”. O login único de 22/11 (B) sai. O atalho de C pode entrar depois sem mudar nenhuma tabela, se os clientes pedirem.</p>
+
+<h2>4. O resto da conta</h2>
+<p><b>Fechado em 21/12:</b> papel, idioma, site de cadastro, documento e vídeo.</p>
+
+<h3>Papel: sem <code>role</code></h3>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><code>role</code> “anunciante” já é calculado: documento verificado e anúncio aprovado (<code>sync-role-pro.ts</code>)</td><td>sem coluna: anunciante é quem tem linha em <code>user_advertiser</code>, que nasce quando ela começa o anúncio; aprovada é <code>review_status</code> aprovado</td></tr>
+  <tr><td>210 contas de cliente já começaram um anúncio e nunca foram aprovadas; 17 anunciantes não têm anúncio</td><td>as 210 têm <code>user_advertiser</code> em rascunho; as 17 não têm</td></tr>
+  <tr><td>1 admin</td><td><code>user.is_admin</code>; equipe com acesso parcial fica para depois</td></tr>
+</table></div>
+
+<h3>Idioma e site de cadastro</h3>
+<div class="wrap"><table>
+  <tr><th>Campo novo em <code>user</code></th><th>Começa com</th><th>Serve para</th></tr>
+  <tr><td class="mono">locale</td><td>o idioma da tela no cadastro; ela troca nas configurações</td><td>e-mails, notificações e telas quando ela entra</td></tr>
+  <tr><td class="mono">signup_site_id</td><td>o site onde se cadastrou</td><td>marca dos e-mails da conta (boas-vindas, senha, sanção); e-mail sobre um anúncio usa o site do anúncio</td></tr>
+</table></div>
+<p class="note">Hoje a visita não guarda o idioma do navegador, só o fuso; não há como medir quantos usariam inglês ou espanhol.</p>
+
+<h3>Documento e vídeo: cada envio numa linha</h3>
+<p>Hoje tudo fica num campo livre <code>kyc</code> com 8 partes: arquivos atuais, histórico, leitura do documento, comparação de rosto, QR, vídeo com tentativas, originais e vistos. Documento: 631 verificados, 60 recusados, 9 pendentes. Vídeo: 247 gravaram uma vez, 70 mais de uma.</p>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Uma linha por</th><th>Guarda</th></tr>
+  <tr><td class="mono">user_verification</td><td>pessoa</td><td>CPF (único: uma conta por CPF), data de nascimento, documento verificado em, vídeo verificado em</td></tr>
+  <tr><td class="mono">document_submission</td><td>envio do documento</td><td>selfie, frente e verso (ids de mídia), data, situação, quem decidiu, motivo da recusa, o que foi lido (nome, nome social, CPF, nascimento, validade), comparação de rosto, QR</td></tr>
+  <tr><td class="mono">video_submission</td><td>vídeo gravado</td><td>mídia, código falado, situação, quem conferiu, motivo da recusa</td></tr>
+</table></div>
+<p class="note">O CPF fica na linha da pessoa porque ela digita no cadastro do anúncio, antes de enviar o documento.</p>
+<div class="card">
+  <span class="tag ilus">exemplo ilustrativo</span>
+  <p><b>Uma anunciante que enviou o documento duas vezes e gravou o vídeo duas vezes</b></p>
+  <div class="wrap"><table>
+    <tr><th>Tabela</th><th>Linha</th></tr>
+    <tr><td class="mono">user_verification</td><td>CPF ***.***.***-12 · nascida em 08/03/1994 · documento verificado em 01/10 · vídeo verificado em 03/12</td></tr>
+    <tr><td class="mono">document_submission</td><td>10/09 · recusado: “foto do verso ilegível”</td></tr>
+    <tr><td class="mono">document_submission</td><td>01/10 · verificado · rosto confere · QR válido</td></tr>
+    <tr><td class="mono">video_submission</td><td>28/11 · recusado: “código falado não confere”</td></tr>
+    <tr><td class="mono">video_submission</td><td>03/12 · conferido</td></tr>
+  </table></div>
+</div>
+
+<h3>E-mails: novidades ou só avisos</h3>
+<p><b>Fechado em 21/12</b> (ideia do dono): avisos sempre, novidades por escolha em cada site, caixa do cadastro marcada.</p>
+<p>Hoje já existe a escolha, numa coluna só (<code>email_marketing_opt_out</code>): todo mundo recebe novidades até sair pelo link do e-mail ou pela página de preferências. Só 9 contas saíram, nenhuma de anunciante. Nos últimos 90 dias saíram 31.832 e-mails, 23.022 deles comunicados. O catálogo tem 7 tipos de novidade (comunicado, resumo mensal, dicas para movimentar o perfil) e 61 de aviso.</p>
+<div class="wrap"><table>
+  <tr><th>Tipo</th><th>Exemplos</th><th>Quem escolhe</th></tr>
+  <tr><td>Avisos</td><td>código de confirmação, senha, anúncio aprovado ou recusado, depoimento recebido, sanção</td><td>sempre chegam</td></tr>
+  <tr><td>Novidades</td><td>comunicado, resumo mensal, dicas para movimentar o perfil</td><td>ela, em cada site</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th>Tabela nova</th><th>Uma linha por</th><th>Guarda</th></tr>
+  <tr><td class="mono">user_email_preference</td><td>pessoa e site</td><td><code>wants_news</code>, quando mudou e de onde (cadastro, configurações, link do e-mail)</td></tr>
+</table></div>
+<p>Por site porque cada site manda com a sua marca: quem se cadastrou no Dose VIP escolhe só as novidades do Dose VIP. A escolha do outro site aparece quando ela cria um anúncio lá. Na migração, quem não saiu fica com novidades no KinksPRO; as 9 que saíram ficam só com avisos.</p>
+<div class="grid2">
+  <div class="card">
+    <span class="tag ilus">no cadastro</span>
+    <p class="check">☑ Quero receber novidades do Dose VIP por e-mail</p>
+    <p class="note">Avisos da conta e do anúncio chegam sempre.</p>
+  </div>
+  <div class="card">
+    <span class="tag ilus">nas configurações</span>
+    <div class="field"><span>Novidades do KinksPRO</span><b>Sim</b></div>
+    <div class="field"><span>Novidades do Dose VIP</span><b>Não</b></div>
+    <div class="field"><span>Avisos da conta e do anúncio</span><span class="note">sempre</span></div>
+  </div>
+</div>
+<p><b>Caixa do cadastro: marcada</b> (dono, 21/12). Como hoje, recebe até desmarcar ou sair pelo link do e-mail. Ponto jurídico: na <a href="legal.html">página jurídica</a>.</p>
+
+<h2>5. Para depois</h2>
+<ul>
+  <li>A tela de entrar do Dose VIP cita o KinksPRO, ou a ligação entre os sites só aparece para anunciantes?</li>
+  <li>Admin com acesso parcial (moderação sem acesso a tudo): marca simples ou tabela de equipe.</li>
+  <li>Tela de aparelhos conectados, com “sair deste aparelho”.</li>
+  <li>Onde ficam os arquivos do documento e do vídeo (o prazo de guarda está na <a href="legal.html">página jurídica</a>).</li>
+  <li>Migração das senhas: conferir o custo do hash atual no Better Auth (pendência de 22/11). Na troca, todos entram de novo uma vez.</li>
+  <li>Assinatura e planos pagos: fora por enquanto, como decidido em 22/11.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: Awards</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n { text-align: right; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; min-width: 0; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .bar { background: #1c1b19; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+  .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar .btn.ghost { background: transparent; color: #fff; border-color: #6b665e; }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .fake { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .langs span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+  .mock th, .mock td { padding: 6px 8px; }
+  .mock th { letter-spacing: 0; }
+  table.names td:first-child code { overflow-wrap: normal; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: Awards</h1>
+<p class="lede">Dono, 22/12: o Awards “fica já nessa rodada”, e “pode revisar a estrutura de tabelas dele também”. Esta página olha as tabelas de hoje, o que atrapalha nelas e propõe as do motor novo. <span class="tag open">Proposta, com as respostas do dono de 22/12</span></p>
+
+<h3>Respostas do dono</h3>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Resposta</th><th>O que muda</th></tr>
+  <tr><td><b>A festa como edição de evento</b></td><td><span class="tag sim">decidido 22/12</span> “Sim, vira evento”</td><td>O prêmio aponta para a edição do evento. A galeria e os créditos passam a ser do evento (seção 5), e toda festa pode ter os seus</td></tr>
+  <tr><td><b>Patrocinador</b></td><td><span class="tag sim">decidido 22/12</span> “Viram parceiros”</td><td>Todo patrocinador é um parceiro. Nome, logo e link ficam só no parceiro, e o patrocínio guarda a cota e o valor (seção 3). Os 6 que ainda não são parceiros entram como parceiros fora do Guia (seção 6)</td></tr>
+  <tr><td><b>Regras de voto</b></td><td><span class="tag sim">decidido 22/12</span> “Só na fase”</td><td>As regras de voto saem do prêmio e ficam só na fase. Fase nova nasce com as regras da anterior (seções 2 e 3)</td></tr>
+</table></div>
+
+<div class="card">
+  <b>A proposta em uma tela</b>
+  <ul style="margin:8px 0 0">
+    <li>Voto, tentativa de voto, comentário, curtida e denúncia já têm lugar nas tabelas comuns (<a href="interaction.html">interaction.html</a> e <a href="moderation.html">moderation.html</a>). O Awards guarda só o que é dele.</li>
+    <li>Listas guardadas como JSON ou como array viram tabelas com chave: trilhas, equipe, corte por categoria, patrocínio, números do patrocínio, galeria, créditos e marcações.</li>
+    <li>As regras de voto ficam num lugar só: a fase (decidido, 22/12). Hoje estão no prêmio e na fase, e a fase herda o que deixa vazio.</li>
+    <li>“Não compareceu” vira um estado próprio. Hoje é uma desclassificação com um texto fixo na nota, e o pódio compara o texto.</li>
+    <li>A cerimônia vira uma edição de evento (decidido, 22/12). A galeria e os créditos passam a ser do evento.</li>
+    <li>Nomes, regulamento e descrições nos cinco idiomas. O prêmio ganha site e fuso.</li>
+    <li>As 9 tabelas <code>Contest*</code>, congeladas desde agosto, não migram.</li>
+  </ul>
+</div>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Banco local, espelho de produção, em 22/12. Um prêmio só: Podolatrix 2026, encerrado.</p>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Linhas</th><th>O que guarda</th></tr>
+  <tr><td><code>Award</code></td><td class="n">1</td><td>O prêmio, com 45 colunas: datas, regras de mídia, regras de voto, regulamento, dados da festa, patrocínio, imagens e mais seis listas em JSON ou array (trilhas, aceites, equipe, patrocinadores, cotas, números) e duas da galeria</td></tr>
+  <tr><td><code>AwardPhase</code></td><td class="n">1</td><td>Etapa da votação. Repete cinco regras de voto do prêmio, vazias quando herdam. Corte por categoria em JSON</td></tr>
+  <tr><td><code>AwardCategory</code></td><td class="n">5</td><td>Categoria (4 de voto popular e 1 que soma as outras). A trilha é um texto que precisa bater com o array do prêmio</td></tr>
+  <tr><td><code>AwardParticipant</code></td><td class="n">100</td><td>Quem concorre: a conta, o nome artístico e o estado (aprovada, fora do pódio, bloqueada)</td></tr>
+  <tr><td><code>AwardSubmission</code></td><td class="n">114</td><td>A inscrição numa categoria, com a moderação. Ainda tem seis colunas da mídia antiga, que o código já não usa</td></tr>
+  <tr><td><code>AwardSubmissionMedia</code></td><td class="n">290</td><td>As mídias de cada inscrição, na ordem</td></tr>
+  <tr><td><code>AwardVote</code></td><td class="n">11.663</td><td>Os votos aceitos; 2.244 tirados do placar pelo admin</td></tr>
+  <tr><td><code>AwardVoteAttempt</code></td><td class="n">13.156</td><td>A ficha de cada clique em Votar, aceito ou não, com dezenas de colunas de rede e aparelho</td></tr>
+  <tr><td><code>AwardGalleryComment</code> · <code>…Like</code> · <code>…Report</code></td><td class="n">15 · 11 · 0</td><td>Comentários, curtidas e denúncias na galeria da cerimônia</td></tr>
+  <tr><td><code>Contest*</code> (9 tabelas)</td><td class="n">—</td><td>A família antiga, copiada para <code>Award*</code> em 21/08 e congelada desde então</td></tr>
+</table></div>
+<p class="note">No prêmio de 2026: 8 patrocinadores, 2 cotas, 4 números do patrocínio, 266 fotos e vídeos na galeria, 3 créditos. Dos 8 patrocinadores, 2 já são parceiros do Guia com o mesmo nome.</p>
+
+<h2>2. O que atrapalha hoje</h2>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><b>Trilha</b></td><td>O prêmio guarda as trilhas num array (<code>tracks</code>), e a categoria guarda o texto de uma delas (<code>trackKey</code>), sem chave. O próprio schema avisa: quem renomeia uma trilha sem atualizar as categorias na mesma hora deixa o prêmio que soma as categorias vazio, sem erro</td><td>Tabela <code>award_track</code>, e a categoria aponta para ela por <code>track_id</code>. Renomear não quebra nada</td></tr>
+  <tr><td><b>Regras de voto</b></td><td>Cinco regras no prêmio e as mesmas cinco na fase, vazias quando herdam. Toda leitura precisa juntar as duas</td><td>Só na fase. Fase nova nasce com as regras da anterior, e o admin muda o que quiser</td></tr>
+  <tr><td><b>Ausência na festa</b></td><td>É “fora do pódio” com a nota <code>Não compareceu à festa</code>. O pódio separa ausência de fraude comparando esse texto (<code>podium.ts</code>)</td><td>Estado próprio: <code>absent</code>. Fraude continua <code>disqualified</code></td></tr>
+  <tr><td><b>Colunas mortas</b></td><td><code>photoUrls</code>, <code>videoUrls</code>, <code>sourcePhotoUrls</code>, <code>sourceVideoUrls</code> e o par de processamento ficaram na inscrição depois que a mídia foi para a <code>Media</code></td><td>Não existem. A mídia e o processamento são da tabela <code>media</code></td></tr>
+  <tr><td><b>Listas em JSON</b></td><td>Patrocinadores, cotas, números, galeria (com marcações e posições), créditos e o corte por categoria. Sem chave: a galeria guarda o id da mídia, e uma mídia apagada só some na gravação seguinte</td><td>Tabelas, com chave para a mídia, a conta e o parceiro</td></tr>
+  <tr><td><b>Equipe do prêmio</b></td><td>Array de ids de conta (<code>staffUserIds</code>)</td><td>Tabela <code>award_staff</code>, com quem pôs e quando</td></tr>
+  <tr><td><b>A festa</b></td><td>Nome, data e local da festa em texto no prêmio. A mesma festa de 15/11 também está cadastrada como edição do evento Podolatrix</td><td>O prêmio aponta para a edição do evento (<code>event_edition_id</code>). Lugar, fuso e data vêm de lá</td></tr>
+  <tr><td><b>Aceites</b></td><td>Copiados para a participante e de novo para cada inscrição</td><td>Só na participante, com o texto que ela aceitou, no idioma em que leu</td></tr>
+  <tr><td><b>Imagens e som</b></td><td>Capa, logo, imagem do topo, capa e trilha sonora de cada categoria como URL; os vídeos do topo como texto com JSON dentro</td><td>Tudo como mídia (<code>…_media_id</code>). A trilha sonora pede o tipo áudio na <code>media</code></td></tr>
+  <tr><td><b>Fuso da cota diária</b></td><td>A cota de um voto por dia vira à meia-noite de São Paulo, cravado no código</td><td>Vira à meia-noite do fuso do prêmio (<code>award.timezone</code>), que vem da festa</td></tr>
+  <tr><td><b>Regulamento</b></td><td>O texto repete números que também são colunas (duração do vídeo, por exemplo). Se um muda sem o outro, a página se contradiz</td><td>A página mostra um bloco “As regras em números”, montado das colunas. O texto do regulamento não repete os números</td></tr>
+  <tr><td><b>Idioma e site</b></td><td>Tudo em português; o prêmio não diz de que site é</td><td><code>site_id</code> no prêmio, slug único por site, e os textos em tabelas por idioma</td></tr>
+</table></div>
+
+<h2>3. As tabelas propostas</h2>
+<p class="note">As tabelas terminadas em <code>_text</code> guardam uma linha por idioma, como <code>ad_text</code> e <code>option_text</code> (perfil, 21/12), com a marca de tradução automática.</p>
+<div class="wrap"><table class="names">
+  <tr><th>Tabela</th><th>O que é</th><th>Colunas</th></tr>
+  <tr><td><code>award</code></td><td>O prêmio de um ano</td><td><code>site_id</code>, <code>slug</code> (único por site), <code>year</code>, <code>status</code> (rascunho, no ar, encerrado), <code>event_edition_id</code> (a festa), <code>timezone</code>; janelas de inscrição e de troca de mídia; regras de mídia (<code>min_photos</code>, <code>max_photos</code>, <code>min_videos</code>, <code>max_video_seconds</code>, <code>allow_media_reuse</code>); <code>aggregate_scope</code>; <code>cover_media_id</code>, <code>logo_media_id</code>, <code>hero_media_id</code>, <code>hero_desktop_video_id</code>, <code>hero_mobile_video_id</code>; prazo e contato do patrocínio</td></tr>
+  <tr><td><code>award_<wbr>text</code></td><td>Texto do prêmio por idioma</td><td><code>name</code>, <code>description</code>, <code>rules</code> (regulamento), <code>checks</code> (aceites), <code>sponsor_headline</code>, <code>sponsor_pitch</code></td></tr>
+  <tr><td><code>award_<wbr>staff</code></td><td>Quem aprova inscrição e vê o painel sem ser admin</td><td><code>award_id</code>, <code>user_id</code>, <code>added_by</code>, <code>added_at</code></td></tr>
+  <tr><td><code>award_<wbr>track</code></td><td>Trilha (hoje: Feets e Podos)</td><td><code>award_id</code>, <code>name</code> (nome próprio, igual nos cinco idiomas), <code>position</code></td></tr>
+  <tr><td><code>award_<wbr>phase</code></td><td>Etapa da votação, com as regras de voto</td><td><code>starts_at</code>, <code>ends_at</code>, <code>advance_count</code>, <code>who_can_vote</code> (com conta, ou com comprovante), <code>votes_per_voter</code>, <code>vote_frequency</code> (por dia, por fase), <code>tally_shown</code> (total, só hoje), <code>tally_hidden</code></td></tr>
+  <tr><td><code>award_<wbr>phase_<wbr>text</code></td><td>Nome e chamada da etapa por idioma</td><td><code>name</code>, <code>description</code></td></tr>
+  <tr><td><code>award_<wbr>phase_<wbr>cut</code></td><td>Quantas passam numa categoria, quando é diferente do corte da fase</td><td><code>phase_id</code>, <code>category_id</code>, <code>advance_count</code></td></tr>
+  <tr><td><code>award_<wbr>category</code></td><td>Categoria</td><td><code>award_id</code>, <code>track_id</code>, <code>kind</code> (voto popular, júri, soma), <code>entry_mode</code> (inscrição, indicação), <code>position</code>, <code>cover_media_id</code>, <code>audio_media_id</code>, <code>winner_participant_id</code> (só júri)</td></tr>
+  <tr><td><code>award_<wbr>category_<wbr>text</code></td><td>Nome da categoria por idioma</td><td><code>name</code>, <code>short_name</code>, <code>description</code></td></tr>
+  <tr><td><code>award_<wbr>participant</code></td><td>Quem concorre</td><td><code>award_id</code>, <code>user_id</code>, <code>stage_name</code>, <code>status</code> (aprovada, ausente, desclassificada, bloqueada), <code>status_by</code>, <code>status_at</code>, <code>status_note</code> (interna), <code>accepted_checks</code>, <code>accepted_at</code></td></tr>
+  <tr><td><code>award_<wbr>entry</code></td><td>A inscrição numa categoria, e a moderação dela</td><td><code>participant_id</code>, <code>category_id</code> (um par só), <code>status</code> (pendente, aprovada, recusada, bloqueada, desclassificada), <code>review_note</code>, <code>reviewed_by</code>, <code>reviewed_at</code>, <code>fraud_checked_at</code>, <code>fraud_checked_by</code></td></tr>
+  <tr><td><code>award_<wbr>entry_<wbr>media</code></td><td>As mídias da inscrição</td><td><code>entry_id</code>, <code>media_id</code>, <code>position</code></td></tr>
+  <tr><td><code>award_<wbr>sponsor_<wbr>tier</code></td><td>Cota de patrocínio à venda</td><td><code>award_id</code>, <code>price</code>, <code>currency</code>, <code>highlight</code>, <code>position</code></td></tr>
+  <tr><td><code>award_<wbr>sponsor_<wbr>tier_<wbr>text</code></td><td>Nome e benefícios da cota por idioma</td><td><code>name</code>, <code>benefits</code></td></tr>
+  <tr><td><code>award_<wbr>sponsor</code></td><td>Quem patrocinou</td><td><code>award_id</code>, <code>partner_id</code> (obrigatório: nome, logo e link vêm do parceiro), <code>tier_id</code>, <code>amount</code>, <code>currency</code>, <code>position</code></td></tr>
+  <tr><td><code>award_<wbr>stat</code></td><td>Os números do bloco de patrocínio (“3 meses”…), por idioma</td><td><code>award_id</code>, <code>locale</code>, <code>position</code>, <code>value</code>, <code>label</code></td></tr>
+</table></div>
+<p>São 16 tabelas do Awards no lugar de 11 (e das 9 mortas). Cinco delas são só texto por idioma. Em troca, nenhuma lista fica escondida em JSON, e o banco confere cada ligação.</p>
+
+<h2>4. Exemplo</h2>
+<p class="note">Prêmio inventado, com nomes fictícios. Duas fases: a primeira aberta a quem tem comprovante, um voto por dia; a final só com conta.</p>
+<div class="grid2">
+  <div class="mock">
+    <div class="site">award_track</div>
+    <div class="wrap"><table>
+      <tr><th>id</th><th>name</th><th>position</th></tr>
+      <tr><td>1</td><td>Feets</td><td>1</td></tr>
+      <tr><td>2</td><td>Podos</td><td>2</td></tr>
+    </table></div>
+    <div class="site" style="margin-top:12px">award_category</div>
+    <div class="wrap"><table>
+      <tr><th>id</th><th>track_id</th><th>kind</th><th>nome (pt)</th></tr>
+      <tr><td>10</td><td>1</td><td>popular_vote</td><td>Melhores Solas</td></tr>
+      <tr><td>11</td><td>1</td><td>popular_vote</td><td>Melhores Dedinhos</td></tr>
+      <tr><td>12</td><td>1</td><td>aggregate</td><td>A soma da trilha</td></tr>
+    </table></div>
+    <p class="note">Renomear “Feets” muda uma linha. As categorias continuam apontando para o id 1.</p>
+  </div>
+  <div class="mock">
+    <div class="site">award_phase</div>
+    <div class="wrap"><table>
+      <tr><th>nome (pt)</th><th>who_can_vote</th><th>vote_frequency</th><th>advance_count</th></tr>
+      <tr><td>Eliminatória</td><td>proof</td><td>daily</td><td>5</td></tr>
+      <tr><td>Final</td><td>account</td><td>per_phase</td><td>—</td></tr>
+    </table></div>
+    <div class="site" style="margin-top:12px">award_phase_cut</div>
+    <div class="wrap"><table>
+      <tr><th>fase</th><th>categoria</th><th>advance_count</th></tr>
+      <tr><td>Eliminatória</td><td>11 (Dedinhos)</td><td>3</td></tr>
+    </table></div>
+    <p class="note">Na eliminatória passam 5 por categoria, menos em Dedinhos, que passa 3.</p>
+  </div>
+</div>
+<div class="mock" style="margin-top:16px">
+  <div class="site">award_participant, depois da festa</div>
+  <div class="wrap"><table>
+    <tr><th>stage_name</th><th>status</th><th>status_note (interna)</th><th>No pódio</th></tr>
+    <tr><td>ana</td><td>approved</td><td>—</td><td>sim</td></tr>
+    <tr><td>bia</td><td><b>absent</b></td><td>—</td><td>não; a próxima presente sobe. Continua finalista e no placar</td></tr>
+    <tr><td>carla</td><td>disqualified</td><td>votos de uma rede só, conferidos em 12/11</td><td>não; sai da lista de finalistas</td></tr>
+  </table></div>
+  <p class="note">Hoje, bia e carla teriam o mesmo estado, e só o texto da nota separaria as duas.</p>
+</div>
+
+<h2>5. O que vai para outras partes do motor</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th><th>Onde foi decidido</th></tr>
+  <tr><td><code>AwardVote</code></td><td><code>interaction</code> com <code>kind = award_vote</code> e <code>award_entry_id</code>; anulado pelo admin em <code>ignored_at</code></td><td><a href="interaction.html">interaction.html</a></td></tr>
+  <tr><td><code>AwardVoteAttempt</code></td><td>A tentativa recusada é uma <code>interaction</code> com <code>counted = não</code> e o motivo. Rede e aparelho estão na visita; o link de quem trouxe e o tempo na página saem da <code>page_view</code></td><td><a href="interaction.html">interaction.html</a>, <a href="visit.md">visit.md</a></td></tr>
+  <tr><td><code>AwardGalleryComment</code> · <code>…Like</code> · <code>…Report</code></td><td><code>comment</code> na mídia, <code>interaction</code> <code>comment_like</code> e <code>report</code></td><td><a href="interaction.html">interaction.html</a>, <a href="moderation.html">moderation.html</a></td></tr>
+  <tr><td>Galeria da cerimônia (<code>eventGallery</code>, 266 itens)</td><td>Mídias da edição do evento (<code>event_media</code>: edição, mídia, papel, posição, legenda, crédito). Toda festa pode ter galeria, e a página do prêmio mostra a da sua festa</td><td>Decidido em 22/12</td></tr>
+  <tr><td>Créditos (<code>eventCredits</code>)</td><td><code>event_credit</code>: nome, foto ou vídeo, Instagram, avatar, posição</td><td>Decidido em 22/12</td></tr>
+  <tr><td>Marcações na galeria (<code>marcados</code>, <code>desmarcados</code>, <code>recusados</code>, <code>posicoes</code>)</td><td><code>media_person</code>, a mesma da marcação em foto, com o ponto na foto (<code>x</code>, <code>y</code>). Na galeria da festa valem as regras de hoje: o admin marca sem pedir aceite, ela se tira, e o veto do admin a uma automarcação fica como remoção feita pelo admin. O teto de 4 pessoas por foto não vale aqui</td><td><a href="interaction.html">interaction.html</a> (marcação) e esta página</td></tr>
+  <tr><td>Receita do vídeo do topo (<code>heroVideoSpec</code>) e o editor dele (<code>/admin/awards/[id]/studio</code>)</td><td>Não migram: só o Studio 2 vai para o motor novo (dono, 22/12), e o Tema dele já gera o vídeo do topo e envia ao prêmio. O prêmio guarda só os dois vídeos prontos</td><td><a href="studio.html">studio.html</a></td></tr>
+</table></div>
+
+<h2>6. Migração</h2>
+<ul>
+  <li><b>Vão:</b> o prêmio de 2026, a fase, as 5 categorias, as 100 participantes, as 114 inscrições com as 290 mídias, as cotas, os números, a galeria, os créditos e as marcações, e os 15 comentários com as 11 curtidas.</li>
+  <li><b>Os 8 patrocinadores</b> viram patrocínios ligados a parceiros. Os 2 que já são parceiros do Guia são ligados pelo nome; os outros 6 viram parceiros novos, com o nome, o logo e o link de hoje, fora do Guia e do rodapé.</li>
+  <li><b>As regras de voto</b> do prêmio de 2026 vão para a fase única dele, que hoje herda todas.</li>
+  <li><b>Os 11.663 votos</b> vão como <code>interaction</code>, com a hora e os 2.244 anulados. O placar e o pódio de 2026 precisam sair iguais.</li>
+  <li><b>A ficha das 13.156 tentativas</b> e os sinais de aparelho de cada voto seguem a decisão da telemetria, que ficou para depois (dono, 22/12).</li>
+  <li><b>A festa:</b> o prêmio de 2026 passa a apontar para a edição de 15/11 do evento Podolatrix, que já existe.</li>
+  <li><b>Não vão:</b> as 9 tabelas <code>Contest*</code> e as colunas mortas da inscrição.</li>
+  <li><b>O teste:</b> antes e depois, para cada categoria, comparar a contagem de votos válidos de cada inscrição, as 5 posições do pódio e a campeã. Comparar só o nome da campeã não basta: ele sai igual mesmo com votos fora da janela (lição da troca de agosto).</li>
+</ul>
+
+<h2>7. Em aberto</h2>
+<ul>
+  <li><b>Regulamento em cinco idiomas:</b> foi para a <a href="legal.html">legal.html</a> (item 24).</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li><code>src/core/prisma/schema.prisma</code>: <code>Award</code>, <code>AwardPhase</code>, <code>AwardCategory</code>, <code>AwardParticipant</code>, <code>AwardSubmission</code>, <code>AwardSubmissionMedia</code>, <code>AwardVote</code>, <code>AwardVoteAttempt</code>, <code>AwardGallery*</code>, <code>Partner</code>, <code>EventEdition</code>.</li>
+  <li><code>src/features/awards/lib/podium.ts</code> (ausência pela nota), <code>features/awards/actions/creator.ts</code> (colunas de mídia antigas sem uso), <code>features/awards/lib/event-gallery.ts</code> (galeria e marcações).</li>
+  <li>Banco local (espelho de produção), contagens de 22/12.</li>
+  <li>Decisões anteriores do motor novo: <a href="interaction.html">interaction.html</a> (voto, comentário, marcação), <a href="moderation.html">moderation.html</a> (denúncia), <a href="profile.html">profile.html</a> (tabelas de texto por idioma), <a href="addresses.html">addresses.html</a> (eventos e diretório global).</li>
+</ul>
+</main>
+</body>
+</html>

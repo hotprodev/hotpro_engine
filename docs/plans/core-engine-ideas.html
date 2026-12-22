@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: ideias do core_engine</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n { text-align: right; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; min-width: 0; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .bar { background: #1c1b19; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+  .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar .btn.ghost { background: transparent; color: #fff; border-color: #6b665e; }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .fake { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .langs span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+  .mock th, .mock td { padding: 6px 8px; }
+  .mock th { letter-spacing: 0; }
+  table.names td:first-child code { overflow-wrap: normal; }
+  .post { white-space: pre-line; font-size: 13px; background: #f7f5f0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ideias do core_engine para o hotpro_engine</h1>
+<p class="lede">Dono, 22/12: “vale a pena comparar os modelos de tabelas, somente para ver se existe boas ideias lá que podemos reaproveitar”. Esta página compara os dois ensaios de novembro com o plano atual e separa o que vale trazer. <span class="tag open">Proposta, com as respostas do dono de 22/12</span></p>
+
+<h3>Respostas do dono</h3>
+<div class="wrap"><table>
+  <tr><th>Ideia</th><th>Resposta</th><th>O que muda</th></tr>
+  <tr><td>1 a 4: o método da migração</td><td><span class="tag sim">aceitas, para depois</span> “ok mas vamos fechar a estrutura do banco, as paginas primeiro, quando tudo estiver perfeito, pensamos nisso”</td><td>Ficam guardadas para a frente de migração, que vem depois de o schema estar fechado</td></tr>
+  <tr><td>5: regras de índice</td><td><span class="tag sim">decidido 22/12</span> “ok, vamos explorar isso”</td><td>Exploradas na <a href="indexes.html">indexes.html</a></td></tr>
+  <tr><td>6: dupla com um convite ativo por par</td><td><span class="tag sim">decidido 22/12</span> “ok”</td><td>Entra quando a tabela da dupla for desenhada</td></tr>
+</table></div>
+
+<div class="card">
+  <b>A comparação em uma tela</b>
+  <ul style="margin:8px 0 0">
+    <li>A maior parte do ensaio de novembro <b>já está no plano</b> ou foi <b>trocada por decisão sua</b>. As duas listas estão no fim da página.</li>
+    <li>O que mais vale trazer é o <b>método da migração</b> (ideias 1 a 4): a carga repetível, a prova da carga e duas armadilhas de identificador que o plano ainda não trata.</li>
+    <li>Outras três entram em frentes que ainda não foram desenhadas: as regras de índice, a dupla e a cifra do documento.</li>
+    <li>As cinco restantes valem avaliar quando a frente delas chegar.</li>
+  </ul>
+</div>
+
+<h2>1. As duas pastas</h2>
+<div class="wrap"><table>
+  <tr><th>Pasta</th><th>O que é</th></tr>
+  <tr><td><code>core_engine</code></td><td>Ensaio de 23 e 24/11, só a camada de dados: 31 tabelas no banco principal e 11 no de telemetria, carga feita em TypeScript a partir do <code>kpro_soc</code> (só leitura), mapa de identificadores em arquivo e 22 testes</td></tr>
+  <tr><td><code>core_engine_cc</code></td><td>Mesma especificação, outra rodada. É a mais rigorosa no método: contrato escrito dos passos da carga, verificador independente com 248 testes, prova de repetição e as decisões anotadas por área</td></tr>
+</table></div>
+<p class="note">As duas seguem o “Modelo definitivo: core engine” de 22/11 (revisão 376). Nenhuma das pastas foi alterada.</p>
+
+<h2>2. Ideias que valem trazer</h2>
+<div class="wrap"><table>
+  <tr><th>#</th><th>Ideia</th><th>O plano hoje</th><th>Recomendação</th></tr>
+  <tr><td class="n">1</td><td><b>Carga repetível, com contrato único.</b>
+    <ul>
+      <li>O banco de hoje é aberto só para leitura e conferido antes de cada uso.</li>
+      <li>Os identificadores novos são registrados antes de todos os passos.</li>
+      <li>Cada passo é dono das suas tabelas e pode rodar sozinho.</li>
+      <li>O mapa “id antigo → id novo” fica em arquivo, com cópia fora da máquina.</li>
+    </ul>
+  </td><td>Cada página tem a sua nota de migração, sem um método comum</td><td><span class="tag sim">trazer</span> Vira a base da frente de migração</td></tr>
+  <tr><td class="n">2</td><td><b>Duas armadilhas de identificador:</b>
+    <ul>
+      <li>a linha migrada ganha um TSID com a data de criação dela, e não a da carga;</li>
+      <li>um TSID dentro de JSON vai como texto, porque um número de 18 dígitos perde precisão no JavaScript.</li>
+    </ul>
+  </td><td>Não trata disso. Mas o <code>page_view</code> será dividido por mês pelo próprio id (visit.md): com a data da carga, o histórico todo cairia no mês da virada</td><td><span class="tag sim">trazer</span> Regra geral do schema</td></tr>
+  <tr><td class="n">3</td><td><b>Prova da carga:</b>
+    <ul>
+      <li>conciliação por tabela: o destino tem a mesma contagem da origem, mais as diferenças, cada uma com a regra que a explica;</li>
+      <li>um verificador escrito sem ler o código da carga;</li>
+      <li>uma segunda carga que dá exatamente o mesmo resultado.</li>
+    </ul>
+  </td><td>Testes de antes e depois em cada página</td><td><span class="tag sim">trazer</span> Os testes das páginas viram itens dessa prova</td></tr>
+  <tr><td class="n">4</td><td><b>Guardar o caminho do arquivo no R2 como ele é.</b> O caminho de hoje leva o id antigo da dona: são 74.103 ocorrências, em 9 colunas</td><td>A <a href="media.html">media.html</a> diz que o endereço do arquivo ganha o site, e o <a href="inventory.md">inventário</a> diz que nada é copiado</td><td><span class="tag sim">trazer</span> A mídia guarda a chave literal. Assim, mudar o id não obriga a copiar os arquivos</td></tr>
+  <tr><td class="n">5</td><td><b>Quatro regras de índice:</b>
+    <ul>
+      <li>“só um ativo” garantido por índice único parcial;</li>
+      <li>índice parcial quando a leitura é sempre a mesma fatia;</li>
+      <li>toda chave estrangeira com índice, conferido por consulta;</li>
+      <li>nenhum índice “por garantia”.</li>
+    </ul>
+  </td><td>Só casos soltos</td><td><span class="tag sim">trazer</span> Regra geral do schema</td></tr>
+  <tr><td class="n">6</td><td><b>Dupla: um convite ativo por par, nos dois sentidos.</b> Um índice com o menor e o maior id do par impede o convite cruzado. Hoje há 6 pares com convite nos dois sentidos</td><td>A dupla está como “porta”, mas sem tabela desenhada</td><td><span class="tag sim">trazer</span> Quando a dupla for desenhada</td></tr>
+  <tr><td class="n">7</td><td><b>CPF só como hash, e dados do documento cifrados.</b> A regra “um CPF por conta” funciona sobre o hash, e a chave fica fora do banco e dos backups</td><td>A <a href="account.html">account.html</a> não fala de cifra. A guarda e o prazo já estão no item 5 da <a href="legal.html">legal.html</a></td><td><span class="tag sim">trazer</span> A chave precisa respeitar a regra de não criar variável de ambiente</td></tr>
+  <tr><td class="n">8</td><td><b>Voto com chave de repetição.</b> O código calcula (pessoa, categoria, janela da fase), e um índice único impede dois votos contados em pedidos ao mesmo tempo</td><td><code>counted</code> e o motivo, com a frequência por fase (<a href="awards.html">awards.html</a>)</td><td><span class="tag open">avaliar</span> No desenho final do voto</td></tr>
+  <tr><td class="n">9</td><td><b>Resumo diário com a parte importada à parte.</b> Uma coluna guarda o que veio da migração, para refazer o resto sem apagar o passado</td><td><code>ad_daily_count</code> junta tudo (<a href="interaction.html">interaction.html</a>)</td><td><span class="tag open">avaliar</span> Os 23 meses importados não podem ser refeitos a partir das linhas</td></tr>
+  <tr><td class="n">10</td><td><b>Tipos fixados:</b>
+    <ul>
+      <li>data e hora sempre com fuso;</li>
+      <li><code>inet</code> para IP e duas letras para país;</li>
+      <li>texto em vez de enum, com trava só onde um valor errado publica ou esconde anúncio.</li>
+    </ul>
+  </td><td>“Horário absoluto” sem dizer o tipo; enum ou texto pendente (visit.md)</td><td><span class="tag open">avaliar</span> O Prisma grava data sem fuso por padrão. A <code>TrafficBucket</code> de hoje gravou a hora 4 horas errada por isso, até passar a gravar com fuso</td></tr>
+  <tr><td class="n">11</td><td><b>Uma tabela de site:</b> domínios, idiomas, remetente de e-mail, tema e módulos ligados. Módulo desligado tira o menu, responde 404 e não roda tarefa</td><td>Quase toda tabela tem <code>site_id</code>, mas a tabela do site não está desenhada</td><td><span class="tag open">avaliar</span> Pequena, e encaixa na frente de telas, por causa do tema de cada site</td></tr>
+  <tr><td class="n">12</td><td><b>Carga inicial em arquivos versionados</b> (catálogo, lugares)</td><td>O catálogo é editado e traduzido no admin (<a href="inventory.md">inventário</a>, seção 11)</td><td><span class="tag open">avaliar</span> Enquanto a carga é refeita nos ensaios, a revisão feita no admin se perderia. Até a virada, a fonte são os arquivos; depois, o admin</td></tr>
+</table></div>
+
+<h2>3. Já igual no plano atual</h2>
+<ul>
+  <li>Nomes em inglês, no singular, por extenso e em snake_case.</li>
+  <li>TSID <code>bigint</code> gerado no código, e inteiro nos catálogos pequenos.</li>
+  <li>Entrada no formato do Better Auth (<code>account</code>, <code>session</code>, <code>verification</code>).</li>
+  <li>A prova de um ato é o <code>visit_id</code>.</li>
+  <li>Nada se apaga: desfazer grava a hora, e anular grava quem anulou e o motivo.</li>
+  <li>Tentativa de voto vira linha não contada, com o motivo.</li>
+  <li>Um depoimento por autor e anúncio.</li>
+  <li>“No ar” é calculado e nunca gravado à mão.</li>
+  <li>Slugs antigos em tabela própria.</li>
+  <li>Totais dos meses passados numa chave de configuração.</li>
+</ul>
+
+<h2>4. Diferente por decisão sua: não repropor</h2>
+<div class="wrap"><table>
+  <tr><th>No ensaio de novembro</th><th>No plano atual</th></tr>
+  <tr><td>Dois bancos, um só para telemetria</td><td>Tudo num banco, só a fila à parte (<a href="model.html">model.html</a>)</td></tr>
+  <tr><td>Traduções em JSON</td><td>Tabelas <code>_text</code> por idioma</td></tr>
+  <tr><td>Textos fixos numa tabela</td><td>Arquivos de tradução no código</td></tr>
+  <tr><td>Uma tabela de interações com JSON para tudo</td><td><code>interaction</code>, <code>review</code>, <code>comment</code> e <code>question</code></td></tr>
+  <tr><td>Coluna de dia na visita</td><td>Sem dia; só horário absoluto</td></tr>
+  <tr><td>Atributos do perfil em JSON e lista de sites no perfil</td><td>Opções do catálogo e um anúncio por site</td></tr>
+  <tr><td>Login único entre os sites</td><td>Entrar em cada site (<a href="account.html">account.html</a>)</td></tr>
+  <tr><td>Papel, sanção e documento em colunas e JSON</td><td>Tabelas próprias de anunciante, sanção, eventos da conta e verificação</td></tr>
+  <tr><td>Sino lendo as interações</td><td>Tabela <code>notification</code></td></tr>
+  <tr><td>Resumo por gatilho no banco</td><td>Tarefa diária</td></tr>
+  <tr><td>Guardar tudo para sempre</td><td>Prazos de guarda (visit.md)</td></tr>
+  <tr><td>JSON no prêmio e na suíte</td><td>Tabelas próprias (<a href="awards.html">awards.html</a>, <a href="motels.html">motels.html</a>)</td></tr>
+  <tr><td>Tabelas <code>visitor_*</code></td><td><code>cookie</code>, <code>visit</code> e <code>page_view</code></td></tr>
+</table></div>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li><code>C:\Users\flavi\CODE\core_engine</code>: <code>db/core/001_init.sql</code>, <code>002_triggers.sql</code>, <code>db/telemetry/</code>, <code>src/lib/kyc-cipher.ts</code>, <code>docs/MODELO-core-engine.md</code>, <code>docs/DECISOES.md</code></li>
+  <li><code>C:\Users\flavi\CODE\core_engine_cc</code>: <code>docs/CONTRATO.md</code>, <code>docs/DECISOES.md</code> (O5, O7, A5), <code>docs/decisoes/</code>, <code>verify/</code>, <code>db/core/pre</code> e <code>post</code></li>
+  <li>Banco local em 22/12: os 6 pares de convite cruzado de dupla</li>
+  <li>As páginas deste plano citadas em cada linha</li>
+</ul>
+</main>
+</body>
+</html>

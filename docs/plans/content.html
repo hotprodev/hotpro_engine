@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: conteúdo do site</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+<style>
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .mock .row { display:flex; gap:14px; font-size:14px; align-items:center; flex-wrap:wrap; }
+  .mock .row b { font-size:15px; }
+  .mock .thumb { width:44px; height:56px; border-radius:6px; background:#d9d2c4; flex:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: conteúdo do site</h1>
+<p><span class="tag done">Fechado em 21/12</span> Dono: “sim, fecha”, junto com a moderação.</p>
+<p class="lede">Proposta de 21/12 (dono: “o FAQ montado a partir de chamados vai para a parte de conteúdo do site: sim; não precisa ser para depois, pensar nisso agora”).</p>
+
+<h2>1. Como é hoje</h2>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Onde</th><th>Quanto</th></tr>
+  <tr><td>FAQ</td><td>três colunas dentro do chamado (<code>featured_in_faq</code>, <code>faq_question</code>, <code>faq_answer</code>)</td><td>5 perguntas</td></tr>
+  <tr><td>Depoimentos no /sobre</td><td>colunas dentro do chamado (<code>featured_in_about</code>, <code>curated_quote</code>, ordem)</td><td>56 em destaque, 57 citações</td></tr>
+  <tr><td>Regras públicas</td><td><code>rules.ts</code></td><td>ver a moderação, seção 9</td></tr>
+  <tr><td>Termos de uso e política de privacidade</td><td>páginas em <code>/info</code>, texto no código</td><td>—</td></tr>
+</table></div>
+<p>A pergunta do FAQ só existe se nasceu de um chamado, e é uma só língua. Não dá para a equipe escrever uma pergunta do zero, nem ter respostas diferentes no KinksPRO e no Dose VIP.</p>
+
+<h2>2. FAQ</h2>
+<div class="grid2">
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>faq_item</code></th></tr>
+  <tr><td class="mono">site_id</td><td>vazio = os dois sites</td></tr>
+  <tr><td class="mono">topic</td><td>conta, anúncio, verificação, segurança, mensagens, Awards…</td></tr>
+  <tr><td class="mono">audience</td><td><code>everyone</code>, <code>client</code>, <code>advertiser</code></td></tr>
+  <tr><td class="mono">position</td><td>ordem dentro do tema</td></tr>
+  <tr><td class="mono">source_ticket_id</td><td>o chamado de onde nasceu; vazio = escrita pela equipe</td></tr>
+  <tr><td class="mono">published_at · created_at · updated_at</td><td>no ar e datas</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>faq_text</code></th></tr>
+  <tr><td class="mono">faq_item_id · locale</td><td>a pergunta e o idioma</td></tr>
+  <tr><td class="mono">question · answer</td><td>o texto</td></tr>
+  <tr><td class="mono">source · reviewed_at</td><td>escrito ou tradução automática; revisado</td></tr>
+</table></div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Do chamado para o FAQ</td><td>no chamado, o botão “Virar pergunta do FAQ” abre um rascunho com a pergunta e a resposta já escritas pela equipe a partir da conversa, sem nome e sem detalhe de quem abriu. A equipe ajusta e publica</td></tr>
+  <tr><td>Sem chamado</td><td>a equipe também escreve pergunta do zero</td></tr>
+  <tr><td>Idiomas</td><td>o FAQ é escrito com o site no ar, então mora no banco: o worker traduz (<code>text.translate</code>), uma pessoa revisa no admin, e só vai ao ar revisada</td></tr>
+  <tr><td>Por site</td><td>a mesma pergunta pode ter resposta diferente em cada site: duas linhas de <code>faq_item</code>, cada uma com o seu <code>site_id</code></td></tr>
+  <tr><td>Para quem</td><td>a anunciante vê as perguntas de anunciante no painel dela; o cliente, as dele; a página pública mostra as de todos</td></tr>
+  <tr><td>Busca</td><td>a página do FAQ tem busca, no idioma de quem lê</td></tr>
+  <tr><td>Antes de abrir chamado</td><td>o formulário do chamado mostra as perguntas do FAQ parecidas com o que a pessoa está escrevendo; se uma resolver, o chamado nem abre</td></tr>
+</table></div>
+<div class="card" style="max-width:620px">
+  <div class="site note" style="font-weight:700">AJUDA · KINKSPRO</div>
+  <div style="border:1px solid var(--line);border-radius:999px;padding:4px 14px;margin:8px 0;font-size:14px;color:var(--muted)">Buscar: “trocar e-mail”</div>
+  <div style="font-size:14px;line-height:1.9">
+    <div><b>Conta</b></div>
+    <div>Como troco o e-mail da conta? <span class="note">▾</span></div>
+    <div>Posso ter anúncio no KinksPRO e no Dose VIP? <span class="note">▾</span></div>
+    <div><b>Verificação</b></div>
+    <div>Por que preciso gravar um vídeo? <span class="note">▾</span></div>
+  </div>
+</div>
+
+<h2>3. Depoimentos sobre o site</h2>
+<p><code>site_testimonial</code> (da moderação) guarda o depoimento como a pessoa escreveu, no idioma dela. Para o /sobre, ganha <code>featured_at</code>, <code>position</code> e <code>quote</code> (o trecho escolhido). Em outro idioma aparece com tradução automática, marcada como tal: é a voz de quem escreveu, não texto do site.</p>
+
+<h2>4. O que mais é conteúdo do site</h2>
+<div class="wrap"><table>
+  <tr><th>Conteúdo</th><th>Hoje</th><th>Proposta</th></tr>
+  <tr><td>Regras</td><td><code>rules.ts</code></td><td>arquivos de tradução do código, como todo texto fixo (moderação, seção 9)</td></tr>
+  <tr><td>Termos de uso e política de privacidade</td><td>texto no código</td><td>com versão e data, em cada idioma e site; a conta guarda qual versão a pessoa aceitou. O resto, na <a href="legal.html">página jurídica</a></td></tr>
+  <tr><td>Notícias (<code>/admin/news</code>)</td><td>já existe</td><td>a ver na revisão das áreas próprias</td></tr>
+</table></div>
+
+<h2>5. O que sai</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td class="mono">platform_feedbacks.featured_in_faq / faq_question / faq_answer</td><td><code>faq_item</code> + <code>faq_text</code></td></tr>
+  <tr><td class="mono">platform_feedbacks.featured_in_about / curated_quote / about_display_order</td><td><code>site_testimonial.featured_at</code> / <code>quote</code> / <code>position</code></td></tr>
+</table></div>
+</main>
+</body>
+</html>

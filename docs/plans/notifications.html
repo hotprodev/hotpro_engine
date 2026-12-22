@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: notificações</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+<style>
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .mock .row { display:flex; gap:14px; font-size:14px; align-items:center; flex-wrap:wrap; }
+  .mock .row b { font-size:15px; }
+  .mock .thumb { width:44px; height:56px; border-radius:6px; background:#d9d2c4; flex:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: notificações</h1>
+<p><span class="tag done">Fechado em 21/12</span> Dono: “sim, fecha”, com os ajustes desta página (pedido do push da anunciante; textos em arquivos de tradução).</p>
+<p class="lede">Proposta de 21/12 (dono: “próximo?”, depois da interação). A interação criou avisos novos (comentário, resposta, seguidor, mensagem, pergunta, viagem, marcação) e deixou para cá a tabela de preferências.</p>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Cópia local do banco de produção, até 14/12. “30 dias” = 14/11 a 14/12.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Hoje</th></tr>
+  <tr><td>Linhas em <code>Notification</code></td><td>24.750; 11.359 em 30 dias, para 752 pessoas</td></tr>
+  <tr><td>Curtidas</td><td>19.551 (79% de tudo); 70% lidas. Agrupadas só na hora de mostrar</td></tr>
+  <tr><td>Depoimento publicado</td><td>721; só 11% lidas</td></tr>
+  <tr><td>Tipos</td><td>54 no catálogo do sino (<code>features/notifications/catalog.ts</code>); 52 já usados</td></tr>
+  <tr><td>E-mail</td><td>outro catálogo, com 68 códigos (61 avisos e 7 novidades), e outra tabela (<code>EmailLog</code>, 42.092 linhas)</td></tr>
+  <tr><td>Texto</td><td>título e mensagem gravados em português na hora de criar: não dá para mostrar em inglês depois</td></tr>
+  <tr><td>Push no celular</td><td>não existe</td></tr>
+</table></div>
+
+<h2>2. Proposta: um catálogo, três tabelas</h2>
+<div class="wrap"><table>
+  <tr><th>Peça</th><th>O que é</th></tr>
+  <tr class="new"><td>catálogo de avisos (código)</td><td>um só, para o sino e o e-mail: cada tipo diz o tema, os canais, se pode ser desligado, como agrupa, e o texto em cada idioma</td></tr>
+  <tr class="new"><td class="mono">notification</td><td>um aviso para uma pessoa</td></tr>
+  <tr class="new"><td class="mono">push_subscription</td><td>cada aparelho que aceitou receber push (seção 4)</td></tr>
+  <tr class="new"><td class="mono">notification_preference</td><td>o que a pessoa mudou do padrão: tema, canal (no site, e-mail, push), ligado ou não. Absorve a <code>user_email_preference</code> da conta (as novidades viram o tema <code>news</code>)</td></tr>
+  <tr><td><code>interaction</code> <code>mute</code></td><td>silenciar uma anunciante, sem deixar de seguir</td></tr>
+  <tr><td class="mono">email_log</td><td>continua: o registro de cada e-mail enviado. O envio passa pela fila (<code>email.send</code>)</td></tr>
+</table></div>
+
+<h3>A tabela <code>notification</code></h3>
+<div class="wrap"><table>
+  <tr><th>Coluna</th><th>O que guarda</th></tr>
+  <tr><td class="mono">user_id</td><td>quem recebe</td></tr>
+  <tr><td class="mono">site_id</td><td>o sino de qual site; vazio = aviso da conta, aparece nos dois (documento aprovado, sanção)</td></tr>
+  <tr><td class="mono">kind</td><td>o tipo, do catálogo (<code>like:received</code>, <code>comment:reply</code>, <code>trip:nearby</code>…)</td></tr>
+  <tr><td class="mono">actor_id</td><td>quem causou, se foi uma pessoa</td></tr>
+  <tr><td class="mono">subject_id</td><td>a coisa de que fala (a mídia, o comentário, a viagem): para agrupar e para sumir com o aviso se a coisa for apagada</td></tr>
+  <tr><td class="mono">params</td><td>os valores que o texto precisa (cidade, datas, trecho); o catálogo confere o formato de cada tipo</td></tr>
+  <tr><td class="mono">created_at · read_at</td><td>quando chegou e quando foi lido</td></tr>
+  <tr><td class="mono">pushed_at</td><td>quando saiu o push, se saiu</td></tr>
+</table></div>
+<p><b>O texto não fica na linha.</b> Ele é montado na hora de mostrar, no idioma de quem lê, a partir do <code>kind</code> e dos <code>params</code>. É o que permite o inglês e o espanhol. O <code>params</code> é JSON porque ninguém busca aviso pelo que está dentro dele; tudo o que é buscado é coluna.</p>
+<div class="wrap"><table>
+  <tr><th>kind</th><th>site</th><th>recebe</th><th>actor</th><th>subject</th><th>params</th><th>como aparece</th></tr>
+  <tr><td class="mono">like:received</td><td>KinksPRO</td><td>ana</td><td>joao_sp</td><td>mídia 300</td><td>—</td><td>joao_sp e mais 5 curtiram sua foto</td></tr>
+  <tr><td class="mono">comment:reply</td><td>KinksPRO</td><td>joao_sp</td><td>ana</td><td>comentário 88</td><td>trecho</td><td>ana respondeu: “obrigada!”</td></tr>
+  <tr><td class="mono">trip:nearby</td><td>KinksPRO</td><td>joao_sp</td><td>ana</td><td>viagem 12</td><td>cidade, datas</td><td>ana estará em Campinas de 10 a 12/1</td></tr>
+  <tr><td class="mono">kyc:approved</td><td>— (os dois)</td><td>ana</td><td>—</td><td>—</td><td>—</td><td>Aprovamos o seu documento</td></tr>
+</table></div>
+
+<h2>3. Temas e preferências</h2>
+<p>Ninguém configura 54 tipos: a tela mostra temas. Avisos de conta e de moderação sempre chegam, como ficou decidido na conta; o resto ela escolhe.</p>
+<div class="wrap"><table>
+  <tr><th>Tema</th><th>Exemplos</th><th>No site</th><th>E-mail</th><th>Push</th><th>Desliga?</th></tr>
+  <tr><td>Conta e segurança</td><td>e-mail confirmado, documento aprovado, troca de e-mail, sanção</td><td>sempre</td><td>sempre</td><td>sempre</td><td>não</td></tr>
+  <tr><td>Moderação</td><td>mídia removida, anúncio aprovado, chamado respondido</td><td>sempre</td><td>sempre</td><td>sempre</td><td>não</td></tr>
+  <tr><td>Curtidas</td><td>curtiram sua foto, curtiram seu comentário</td><td>ligado</td><td>desligado</td><td>ligado, no máximo 1 por hora</td><td>sim</td></tr>
+  <tr><td>Comentários</td><td>comentou na sua foto, respondeu seu comentário</td><td>ligado</td><td>desligado</td><td>ligado</td><td>sim</td></tr>
+  <tr><td>Seguidores</td><td>começou a seguir você</td><td>ligado</td><td>desligado</td><td>ligado, no máximo 1 por hora</td><td>sim</td></tr>
+  <tr><td>Mensagens</td><td>mensagem nova, pedido de mensagem</td><td>ligado</td><td>só se ficar 6 h sem ler</td><td>ligado</td><td>sim</td></tr>
+  <tr><td>Perguntas</td><td>pergunta nova (para ela), resposta (para quem perguntou)</td><td>ligado</td><td>desligado</td><td>ligado</td><td>sim</td></tr>
+  <tr><td>Depoimentos</td><td>depoimento recebido, publicado, respondido</td><td>ligado</td><td>ligado</td><td>ligado</td><td>sim</td></tr>
+  <tr><td>Marcações</td><td>marcou você numa foto, aceitou a marcação</td><td>ligado</td><td>ligado</td><td>ligado</td><td>sim</td></tr>
+  <tr><td>Stories de quem você segue</td><td>story novo</td><td>ligado</td><td>desligado</td><td>desligado</td><td>sim</td></tr>
+  <tr><td>Viagens de quem você segue</td><td>vem para a sua cidade</td><td>ligado</td><td>desligado</td><td>ligado</td><td>sim</td></tr>
+  <tr><td>Novidades do site</td><td>ranking do mês, convites, campanhas</td><td>ligado</td><td>ligado (caixa marcada no cadastro)</td><td>desligado</td><td>sim</td></tr>
+</table></div>
+<p class="note">E-mail ligado por padrão só no que pede uma ação dela (aceitar depoimento, aceitar marcação) e nas novidades, como decidido na conta.</p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">NOTIFICAÇÕES · KINKSPRO</div>
+  <div style="font-size:14px;line-height:2;margin-top:8px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Curtidas</span><span class="note">No site ● &nbsp; E-mail ○ &nbsp; Push ●</span></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Comentários</span><span class="note">No site ● &nbsp; E-mail ○ &nbsp; Push ●</span></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Mensagens</span><span class="note">No site ● &nbsp; E-mail após 6 h ● &nbsp; Push ●</span></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Viagens de quem você segue</span><span class="note">No site ● &nbsp; E-mail ○ &nbsp; Push ●</span></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Novidades do KinksPRO</span><span class="note">No site ● &nbsp; E-mail ● &nbsp; Push ○</span></div>
+    <div class="note" style="margin-top:6px">Conta e moderação: sempre ativos</div>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>notification_preference</code></th></tr>
+  <tr><td class="mono">user_id · site_id</td><td>pessoa e site</td></tr>
+  <tr><td class="mono">topic · channel</td><td>o tema e o canal (<code>site</code>, <code>email</code>, <code>push</code>)</td></tr>
+  <tr><td class="mono">enabled</td><td>ligado ou não</td></tr>
+  <tr><td class="mono">changed_at · changed_from</td><td>quando e de onde (cadastro, configurações, link do e-mail): o que a <code>user_email_preference</code> já guardava</td></tr>
+</table></div>
+</div>
+<p class="note">Só existe linha quando a pessoa muda o padrão. A caixa de novidades do cadastro vira uma linha <code>news</code> / <code>email</code>.</p>
+
+<h2>4. Push no celular</h2>
+<p class="lede">Dono, 21/12: “gostei dessa opção push, já considerar desde agora”. O site já pode ser instalado na tela inicial (<code>manifest.json</code> com <code>standalone</code> e um <code>sw.js</code>); falta o service worker receber o push.</p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">TELA BLOQUEADA</div>
+  <div style="border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px">
+    <div class="note" style="font-weight:700">KINKSPRO · agora</div>
+    <div><b>Nova mensagem</b></div>
+    <div class="note">Toque para abrir</div>
+  </div>
+  <p class="note" style="margin-top:8px">Aviso discreto (padrão): sem nome e sem trecho.</p>
+  <div style="border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;font-size:14px">
+    <div class="note" style="font-weight:700">KINKSPRO · agora</div>
+    <div><b>joao_sp</b></div>
+    <div>Que lindo esse ensaio</div>
+  </div>
+  <p class="note" style="margin-top:8px">Com “mostrar detalhes no aviso” ligado.</p>
+</div>
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>push_subscription</code></th></tr>
+  <tr><td class="mono">user_id · site_id</td><td>pessoa e site (cada site é um endereço, com o seu push)</td></tr>
+  <tr><td class="mono">endpoint · p256dh · auth</td><td>o endereço e as chaves que o navegador entrega</td></tr>
+  <tr><td class="mono">device_label</td><td>“iPhone · Safari”, para ela reconhecer na lista de aparelhos</td></tr>
+  <tr><td class="mono">created_at · last_sent_at · failures</td><td>quando entrou, último envio, falhas seguidas</td></tr>
+  <tr><td class="mono">revoked_at</td><td>saiu: a pessoa desligou, ou o navegador disse que o endereço morreu</td></tr>
+</table></div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Só com o sim dela</td><td>dono, 21/12: “a pessoa precisa habilitar isso”. Nenhum push sai antes de ela aceitar duas vezes: a nossa pergunta e a do navegador. Os padrões da coluna Push valem só a partir daí, e logo depois do sim ela vê a lista (“Você vai receber: mensagens, comentários…”) com um “Ajustar”. Os detalhes no aviso também começam desligados</td></tr>
+  <tr><td>Onde funciona</td><td>Android e computador, direto no navegador. iPhone só com o site instalado na tela inicial (iOS 16.4 ou mais novo)</td></tr>
+  <tr><td>Quando pedir</td><td>nunca na primeira visita. Anunciante: no painel, logo depois da aprovação do anúncio (é quem mais precisa: mensagens, depoimentos). Cliente: no primeiro seguir ou na primeira mensagem. Sempre com uma pergunta nossa antes da do navegador: se a pessoa recusa no navegador, o site não pode perguntar de novo</td></tr>
+  <tr><td>Aviso discreto</td><td><span class="tag done">Fechado em 21/12</span> (dono: “sim, discreto”) padrão: o push diz só “Nova mensagem” ou “Nova notificação”, sem nome e sem trecho, porque aparece na tela bloqueada. Quem quiser liga “mostrar detalhes no aviso”</td></tr>
+  <tr><td>Quem envia</td><td>o worker, pela fila (<code>push.send</code>), com a biblioteca <code>web-push</code>. As chaves do push (VAPID) são credenciais como as do R2, não chave de ligar recurso</td></tr>
+  <tr><td>Aparelho morto</td><td>o navegador responde que o endereço não existe mais: a linha ganha <code>revoked_at</code> e para de receber</td></tr>
+  <tr><td>Tocar no aviso</td><td>abre a página certa (a conversa, a foto, a pergunta) e marca o aviso como lido</td></tr>
+  <tr><td>Desligar (dono, 21/12: “e ela pode desligar nas configurações”)</td><td>três jeitos, todos nas configurações: (1) uma chave geral “Push neste aparelho”, que desliga tudo de uma vez (a linha ganha <code>revoked_at</code> e o navegador cancela a inscrição); (2) a coluna Push de cada tema; (3) a lista de aparelhos com push, com “remover” para cada um, inclusive um aparelho que ela não usa mais. Ligar de novo pede o sim do navegador outra vez</td></tr>
+</table></div>
+
+<h2>5. O sino</h2>
+<ul>
+  <li><b>Por site:</b> o sino do KinksPRO mostra os avisos do KinksPRO e os da conta.</li>
+  <li><b>Agrupar:</b> avisos do mesmo tipo sobre a mesma coisa viram uma linha (“joao_sp e mais 5 curtiram sua foto”), como hoje; a regra de cada tipo fica no catálogo.</li>
+  <li><b>Silenciar:</b> quem silenciou uma anunciante não recebe aviso dela, mas continua seguindo.</li>
+  <li><b>Coisa apagada:</b> comentário, pergunta ou foto apagados levam junto os avisos sobre eles, pelo <code>subject_id</code>.</li>
+  <li><b>Prazo:</b> aviso lido some depois de 90 dias; não lido, depois de 180.</li>
+</ul>
+
+<h2>6. O que sai</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td class="mono">Notification (title, message, type, isRead, linkUrl, relatedId, kind)</td><td><code>notification</code>: sem texto gravado; <code>type</code> some (o tema vem do catálogo); <code>read_at</code> no lugar de <code>isRead</code>; o link é montado pelo catálogo</td></tr>
+  <tr><td>dois catálogos (sino e e-mail)</td><td>um catálogo</td></tr>
+  <tr><td class="mono">user_email_preference</td><td><code>notification_preference</code></td></tr>
+  <tr><td class="mono">EmailLog</td><td><code>email_log</code></td></tr>
+  <tr><td class="mono">EmailJobRun</td><td>a fila do pg-boss (parte de trabalhos)</td></tr>
+</table></div>
+
+<h2>7. Texto dos avisos em três idiomas</h2>
+<p><span class="tag done">Fechado em 21/12</span> Mesma regra do texto fixo do site (moderação, seção 9): o texto de cada aviso, do e-mail e do push mora nos arquivos de tradução do código, em português, inglês e espanhol, com variação por site onde muda. O catálogo aponta para a chave; os <code>params</code> preenchem os espaços.</p>
+
+<h2>8. Para depois</h2>
+<ul>
+  <li>A lista completa de tipos, migrada dos 54 + 68 de hoje.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: jurídico, para ver depois</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+<style>
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .mock .row { display:flex; gap:14px; font-size:14px; align-items:center; flex-wrap:wrap; }
+  .mock .row b { font-size:15px; }
+  .mock .thumb { width:44px; height:56px; border-radius:6px; background:#d9d2c4; flex:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: jurídico, para ver depois</h1>
+<p class="lede">Dono, 21/12: “tudo que você mencionar advogado, privacidade ou termos de uso, guarde em um lugar separado para vermos depois”. As páginas de cada área só apontam para cá.</p>
+
+<h2>Privacidade e guarda de dados</h2>
+<div class="wrap"><table>
+  <tr><th>#</th><th>Ponto</th><th>O que perguntar ou decidir</th><th>De onde veio</th></tr>
+  <tr><td>1</td><td><b>Prazos de guarda das visitas</b></td><td>Visita e combinação sem prazo; <code>page_view</code> sem prazo por enquanto (dono, 21/12). O Marco Civil (art. 15) pede no mínimo 6 meses de registro de acesso com IP, data e hora. Confirmar se guardar sem prazo é aceitável.</td><td><a href="visit.md">visit.md</a>, <a href="diagram.html">diagram.html</a></td></tr>
+  <tr><td>2</td><td><b>IP de quem não tem conta</b></td><td>O IP de visitante anônimo fica guardado sem prazo, inclusive de quem não aceitou o aviso de 18 anos. Ver frente à LGPD e à regra europeia, se o site abrir em inglês e espanhol.</td><td><a href="visit.md">visit.md</a></td></tr>
+  <tr><td>3</td><td><b>Registro legal de 6 meses</b></td><td>Se a visita virar “esta combinação por este IP”, o registro de 6 meses fica só com o primeiro e o último horário por IP. Basta?</td><td><a href="visit.md">visit.md</a> (não fechado)</td></tr>
+  <tr><td>4</td><td><b>Política de privacidade</b></td><td>Hoje diz que o IP é só para fins judiciais e não cita a identificação de aparelho. Precisa citar prazos, IP e identificação de aparelho antes de o motor novo entrar no ar.</td><td><a href="visit.md">visit.md</a>, memória da identificação de aparelho</td></tr>
+  <tr><td>5</td><td><b>Documento e vídeo da verificação</b></td><td>Onde ficam e por quanto tempo. Proposto: 90 dias sem verificar, enquanto a conta estiver ativa, 5 anos depois de encerrar, e o registro sem imagem para sempre. A LGPD não fixa prazo; o ECA Digital exige a verificação.</td><td><a href="account.html">account.html</a>, memória dos buckets do R2</td></tr>
+  <tr><td>6</td><td><b>Mensagens</b></td><td>O que a política diz sobre as mensagens; por quanto tempo o texto fica guardado depois de apagado; quando o admin pode ler (proposta: só conversa denunciada, e cada leitura fica registrada).</td><td><a href="interaction.html">interaction.html</a></td></tr>
+  <tr><td>7</td><td><b>Denúncias e provas</b></td><td>Por quanto tempo guardar a denúncia e as provas enviadas no chamado.</td><td><a href="moderation.html">moderation.html</a></td></tr>
+  <tr><td>8</td><td><b>Telefones de clientes</b></td><td>A lista de telefones relatados pelas anunciantes guarda dado de terceiros, que não têm conta no site.</td><td><a href="moderation.html">moderation.html</a></td></tr>
+</table></div>
+
+<h2>Consentimento e cadastro</h2>
+<div class="wrap"><table>
+  <tr><th>#</th><th>Ponto</th><th>O que perguntar ou decidir</th><th>De onde veio</th></tr>
+  <tr><td>9</td><td><b>Caixa de novidades marcada</b></td><td>A caixa de receber novidades vem marcada no cadastro (dono, 21/12), como hoje. Confirmar se pode.</td><td><a href="account.html">account.html</a></td></tr>
+  <tr><td>10</td><td><b>Versão aceita dos termos</b></td><td>Termos de uso e política com versão e data, em cada idioma e site; a conta guarda qual versão a pessoa aceitou.</td><td><a href="content.html">content.html</a></td></tr>
+</table></div>
+
+<h2>Conteúdo e denúncia</h2>
+<div class="wrap"><table>
+  <tr><th>#</th><th>Ponto</th><th>O que perguntar ou decidir</th><th>De onde veio</th></tr>
+  <tr><td>11</td><td><b>Denúncia sem conta</b></td><td>Denúncia sem conta, com e-mail, só para Legalidade (menor, violência, exposição de terceiros). O Marco Civil (art. 21) trata da retirada de conteúdo íntimo depois do aviso da vítima: prazo e forma de resposta.</td><td><a href="moderation.html">moderation.html</a></td></tr>
+</table></div>
+
+<h2>Cobrança</h2>
+<div class="wrap"><table>
+  <tr><th>#</th><th>Ponto</th><th>O que perguntar ou decidir</th><th>De onde veio</th></tr>
+  <tr><td>12</td><td><b>Destaque pago identificado</b></td><td>Como marcar o destaque pago para o visitante saber que é publicidade (o Código de Defesa do Consumidor pede publicidade identificável).</td><td><a href="feed.html">feed.html</a></td></tr>
+  <tr><td>13</td><td><b>Termos de venda</b></td><td>Termos para a compra de anúncio e destaque: arrependimento em compra online (7 dias), devolução quando o anúncio sai do ar por moderação, renovação automática.</td><td><a href="feed.html">feed.html</a></td></tr>
+  <tr><td>14</td><td><b>Nota fiscal e imposto</b></td><td>Como emitir recibo ou nota de cada venda, e o enquadramento da receita (com o advogado e o contador).</td><td><a href="feed.html">feed.html</a></td></tr>
+  <tr><td>15</td><td><b>Cobrar de quem anuncia</b></td><td>Confirmar que cobrar valor fixo por visibilidade, sem participação no que a anunciante recebe, não esbarra no art. 230 do Código Penal. A Fatal Model se apresenta como classificado: vende o anúncio, a negociação corre por fora, e os termos dizem que ela não cobra sobre o serviço entre as pessoas.</td><td><a href="billing.html">billing.html</a></td></tr>
+  <tr><td>16</td><td><b>Cobrar de quem procura</b></td><td>Se vender ao cliente o acesso a contatos (“contatos exclusivos”, como a Fatal Model) muda esse enquadramento, ou se só vender ver sem publicidade é mais seguro.</td><td><a href="billing.html">billing.html</a></td></tr>
+  <tr><td>17</td><td><b>Venda de conteúdo</b></td><td>Se um dia a anunciante vender foto e vídeo pelo site: dinheiro de terceiros passando por nós, idade de quem compra, estorno.</td><td><a href="billing.html">billing.html</a></td></tr>
+  <tr><td>18</td><td><b>Nome discreto na fatura</b></td><td>Se pode e como usar um nome que não entregue o site na fatura e no Pix, sem que a pessoa deixe de reconhecer a cobrança.</td><td><a href="billing.html">billing.html</a></td></tr>
+  <tr><td>19</td><td><b>Primeira compra com desconto</b></td><td>A Fatal Model cobra R$ 10,99 no primeiro mês e renova por R$ 39,90. Como avisar a renovação por um valor maior.</td><td><a href="billing.html">billing.html</a></td></tr>
+  <tr><td>20</td><td><b>ECA Digital e a idade de quem visita</b></td><td>O título de uma reclamação no Reclame Aqui (não li o texto) diz que a Photo Acompanhantes passou a exigir reconhecimento facial de clientes por causa da lei. Ver o que a lei pede de um site adulto para o visitante, e se a casca 18+ de hoje basta.</td><td><a href="billing.html">billing.html</a></td></tr>
+  <tr><td>21</td><td><b>Postagem automática em nome dela</b></td><td>O site publica mídia do acervo da anunciante sem ela apertar o botão. Os termos precisam dizer que ela autoriza, que pode desligar a qualquer hora e quem responde por uma mídia publicada assim. Ver também o anúncio que parece ativo sem ela estar atendendo.</td><td><a href="billing.html">billing.html</a>, seção 10</td></tr>
+  <tr><td>22</td><td><b>Termos e privacidade em cinco idiomas</b></td><td>Com o site em inglês, espanhol, alemão e francês, os termos de uso e a política de privacidade também ganham tradução. Qual versão vale se houver diferença entre elas, e se a tradução precisa de revisão antes de ir ao ar. Hoje ficam em <code>/info/termos-de-uso</code> e <code>/info/politica-de-privacidade</code>; no motor novo, a proposta é <code>/terms</code> e <code>/privacy</code>.</td><td><a href="addresses.html">addresses.html</a>, seção 13</td></tr>
+  <tr><td>23</td><td><b>Anúncios de outros países</b></td><td>Com os sites como diretórios globais (dono, 22/12), a anunciante pode estar em qualquer país. O que cada país permite num anúncio adulto muda; e quem anuncia ou visita da Europa traz o GDPR junto com a LGPD. Também: guardar documento estrangeiro (passaporte) na verificação, e por quanto tempo.</td><td><a href="addresses.html">addresses.html</a>, seção 12</td></tr>
+  <tr><td>24</td><td><b>Regulamento do Awards em cinco idiomas</b></td><td>O regulamento do prêmio passa a ter versão em inglês, espanhol, alemão e francês. Qual versão vale numa disputa sobre resultado, presença na festa ou desclassificação, e se a tradução automática basta ou precisa de revisão antes de publicar.</td><td><a href="awards.html">awards.html</a>, seção 7</td></tr>
+  <tr><td>25</td><td><b>Regulamento da indicação</b></td><td>A promessa da comissão (20% do lucro líquido do site nos conteúdos avulsos que a indicada vender, desde o primeiro mês; 50% para 3 pessoas) só existe no texto da tela <code>/me/referrals</code>. Precisa de regulamento: o que conta como venda e lucro líquido, quando e como paga, recibo e imposto de quem recebe, e o que acontece se uma das contas sair.</td><td><a href="videos-referrals.html">videos-referrals.html</a></td></tr>
+</table></div>
+
+<h2>Como esta página cresce</h2>
+<p>Cada vez que uma área do motor novo esbarrar em advogado, privacidade ou termos de uso, o ponto entra aqui com a origem, e a página da área só traz o link.</p>
+</main>
+</body>
+</html>

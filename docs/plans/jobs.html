@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: trabalhos em segundo plano</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: trabalhos em segundo plano</h1>
+<p class="lede">Proposta de 21/12, depois da pergunta do dono: “o controle de job e processamento já foi levado em consideração?”. Vale para o motor inteiro, não só para a mídia.</p>
+
+<h2>1. Como é hoje</h2>
+<p>Cada tipo de trabalho tem o seu jeito de entrar na fila, de tentar de novo e de guardar erro.</p>
+<div class="wrap"><table>
+  <tr><th>Trabalho</th><th>Quem roda</th><th>Onde fica o controle</th></tr>
+  <tr><td>Processar mídia</td><td>worker de mídia, acordado por chamada interna, mais uma varredura de pendentes</td><td>6 colunas <code>processing_*</code> em <code>Media</code></td></tr>
+  <tr><td>Análise da IA</td><td>laço próprio no worker, a cada 30 s, com teto por dia</td><td>10 colunas <code>scan_*</code>, <code>enrich_*</code>, <code>se_*</code> em <code>MediaVision</code></td></tr>
+  <tr><td>Ligações entre contas</td><td>laço horário, fila reservada com <code>SKIP LOCKED</code></td><td>tabela <code>AccountLinkQueue</code></td></tr>
+  <tr><td>E-mails agendados</td><td>laço horário no site</td><td>tabela <code>EmailJobRun</code> (“já rodou hoje”)</td></tr>
+  <tr><td>Fim de suspensão vencida</td><td>intervalo de 60 s no worker</td><td>nenhum</td></tr>
+  <tr><td>Prazo do vídeo, selo, remoção de depoimento</td><td>laço horário no site, na hora e na meia hora</td><td>nenhum</td></tr>
+  <tr><td>Migração de armazenamento</td><td>parada</td><td>tabela <code>StorageJob</code> (antiga)</td></tr>
+</table></div>
+<p class="note">Consequência: não existe uma tela que mostre tudo o que está na fila, o que falhou e por quê. E cada novo trabalho inventa o seu controle.</p>
+
+<h2>2. Proposta: uma fila e um executor</h2>
+<p class="note">A lista de colunas abaixo foi a primeira versão, com tabela própria. Com o pg-boss (seção 3), a fila é a dele; os tipos de tarefa e o resto da proposta continuam.</p>
+<p>Todo trabalho que não roda na hora do clique vira uma linha em <code>job</code>. O worker que já existe (processo separado do site) pega as linhas e executa. O site só põe na fila.</p>
+<div class="wrap"><table>
+  <tr><th>Coluna</th><th>O que é</th></tr>
+  <tr><td class="mono">id</td><td>número da tarefa</td></tr>
+  <tr><td class="mono">kind</td><td>o que fazer: processar mídia, gerar cópia de um site, ler a foto, checar IA e nudez, traduzir texto, enviar e-mail, recalcular ligações…</td></tr>
+  <tr><td class="mono">target_id · site_id</td><td>sobre o quê (a mídia, a conta, o texto) e para qual site, quando importa</td></tr>
+  <tr><td class="mono">payload</td><td>detalhes que só aquele tipo usa</td></tr>
+  <tr><td class="mono">unique_key</td><td>impede duas tarefas iguais na fila, e o mesmo e-mail duas vezes no mesmo período</td></tr>
+  <tr><td class="mono">status</td><td>esperando, rodando, feito, falhou, cancelado</td></tr>
+  <tr><td class="mono">priority · run_after</td><td>ordem, e “não antes de” (agendamento e espera entre tentativas)</td></tr>
+  <tr><td class="mono">attempts · max_attempts</td><td>tentativas feitas e limite</td></tr>
+  <tr><td class="mono">locked_by · locked_at</td><td>qual processo pegou e quando; se ele morrer, a tarefa volta para a fila</td></tr>
+  <tr><td class="mono">created_at · started_at · finished_at · duration_ms</td><td>tempos</td></tr>
+  <tr><td class="mono">error · log</td><td>o erro da última tentativa e o registro do que aconteceu</td></tr>
+</table></div>
+
+<h3>Tarefas que se repetem</h3>
+<p>O agendador fica dentro do worker, sem nada de fora (decisão do dono de 15/11). A cada hora, dia ou semana ele só põe uma tarefa na fila, com uma chave do período (por exemplo, resumo mensal de dezembro). A chave impede repetir. Isso substitui o <code>EmailJobRun</code> e os laços soltos.</p>
+
+<h3>O que sai das outras tabelas</h3>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Sai</th><th>Fica</th></tr>
+  <tr><td class="mono">media</td><td>situação, erro, registro, rota e tempo do processamento</td><td><code>processed_at</code> e <code>site_copies</code>: o resultado</td></tr>
+  <tr><td class="mono">media_analysis</td><td>situação, erro, tentativas e próxima tentativa da leitura e da checagem</td><td><code>read_at</code>, <code>checked_at</code> e os resultados (24 colunas, eram 30)</td></tr>
+  <tr><td class="mono">AccountLinkQueue · EmailJobRun · StorageJob</td><td>as três tabelas</td><td>viram tipos de <code>job</code></td></tr>
+</table></div>
+
+<div class="card">
+  <span class="tag ilus">exemplo ilustrativo</span>
+  <p><b>Uma foto enviada para os dois anúncios</b></p>
+  <div class="wrap"><table>
+    <tr><th>kind</th><th>site</th><th>Depende de</th><th>status</th></tr>
+    <tr><td class="mono">media.process</td><td>—</td><td>—</td><td>feito em 4 s</td></tr>
+    <tr><td class="mono">media.site_copy</td><td>KinksPRO</td><td>processar</td><td>feito</td></tr>
+    <tr><td class="mono">media.site_copy</td><td>Dose VIP</td><td>processar</td><td>feito</td></tr>
+    <tr><td class="mono">media.read</td><td>—</td><td>processar</td><td>feito</td></tr>
+    <tr><td class="mono">media.check</td><td>—</td><td>ler</td><td>falhou 1 vez, espera 10 min</td></tr>
+    <tr><td class="mono">text.translate</td><td>—</td><td>ler</td><td>esperando (en, es)</td></tr>
+  </table></div>
+  <p class="note">Quando uma tarefa termina, ela mesma põe a seguinte na fila. Uma tela do admin lista tudo, com filtro por tipo e por situação, e um botão de tentar de novo.</p>
+</div>
+
+<h3>Quanto pesa</h3>
+<p>Com 4.695 mídias novas por mês, a mídia gera umas 30 mil tarefas por mês; os e-mails, uns 10 mil. Tarefa feita é apagada depois de 30 dias; tarefa que falhou fica até alguém olhar.</p>
+
+<h2>3. Feito à mão ou pg-boss</h2>
+<p class="lede">Revisto em 21/12, depois de “não vale a pena usar o pg-boss?”. Conferido na documentação e nas versões publicadas (pgboss.io e GitHub), em 21/12.</p>
+<div class="wrap"><table>
+  <tr><th>O que a fila precisa</th><th>Tabela própria</th><th>pg-boss</th></tr>
+  <tr><td>Tentar de novo com espera crescente</td><td>escrever</td><td>pronto (<code>retryLimit</code>, <code>retryDelay</code>, <code>retryBackoff</code>)</td></tr>
+  <tr><td>Perceber que o worker morreu no meio</td><td>escrever</td><td>pronto (prazo por tarefa e batimento)</td></tr>
+  <tr><td>Tarefas que se repetem (hora, dia, mês)</td><td>escrever</td><td>pronto (cron)</td></tr>
+  <tr><td>Não repetir a mesma tarefa ou e-mail</td><td>chave única</td><td>pronto (chave única, “throttle”, “debounce”)</td></tr>
+  <tr><td>Cadeia: processar → cópias → ler → checar → traduzir</td><td>cada tarefa põe a seguinte</td><td>pronto (fluxos com dependência)</td></tr>
+  <tr><td>Falhas para olhar e mandar de novo</td><td>tela nossa</td><td>fila de falhas e “redrive” na biblioteca; painel gratuito para ver e tentar de novo uma a uma (seção 4)</td></tr>
+  <tr><td>Apagar tarefa feita depois de um tempo</td><td>escrever</td><td>pronto (padrão 7 dias; ajustável para 30)</td></tr>
+  <tr><td>Onde mora</td><td>tabela <code>job</code> no nosso esquema</td><td>esquema próprio <code>pgboss</code>, no mesmo banco; nenhum serviço novo</td></tr>
+  <tr><td>Nomes</td><td>os nossos</td><td>os da biblioteca nas colunas; os nomes das filas (<code>media.process</code>…) são os nossos</td></tr>
+  <tr><td>Conexão</td><td>a do Prisma</td><td>pool próprio (padrão 10 conexões; dá para baixar para 2 ou 3)</td></tr>
+  <tr><td>Requisitos</td><td>nenhum</td><td>Node 22.12+ e Postgres 13+; o projeto usa Node 24</td></tr>
+  <tr><td>Risco</td><td>o código é nosso</td><td>um mantenedor só; licença MIT; muito ativa (12.43.0 em 17/12/2026)</td></tr>
+</table></div>
+<p><b>Mudei a recomendação: vale usar o pg-boss.</b> Quase tudo o que a tabela própria teria de escrever (tentativas, worker morto, cron, retenção, cadeia, painel de falhas) já vem pronto e testado, no mesmo Postgres, sem serviço novo. O que fica nosso é o principal: os tipos de tarefa e o código de cada uma. Se um dia for preciso trocar, a troca fica no executor.</p>
+<p class="note">Cuidados: o pg-boss usa conexão própria, fora do Prisma (configurar poucas conexões); o agendador roda só no worker, que é um processo só.</p>
+
+<h2>4. O painel: gratuito ou pago</h2>
+<p class="lede">Conferido em pgboss.io/dashboard e pgboss.io/pro em 21/12, depois de “o dashboard pelo que entendi só tem na versão paga”.</p>
+<p>O painel <code>@pg-boss/dashboard</code> é gratuito, MIT, e o código está no repositório aberto. O <b>Pro</b> é uma assinatura à parte (US$ 100 por mês ou US$ 1.000 por ano) construída em cima dele.</p>
+<div class="wrap"><table>
+  <tr><th>Painel gratuito</th><th>Só no Pro</th></tr>
+  <tr><td>visão geral, filas (pausar e retomar), agendamentos, instâncias</td><td>saúde da fila ao longo do tempo (vazão, espera, tempo para esvaziar)</td></tr>
+  <tr><td>lista de tarefas com filtro por situação e fila, e o detalhe de cada uma</td><td>operações em lote e em várias filas, inclusive mandar de volta a fila de falhas</td></tr>
+  <tr><td>tentar de novo, cancelar, retomar e apagar uma tarefa; enviar tarefa à mão</td><td>alertas por e-mail ou webhook e página de status</td></tr>
+  <tr><td>um login compartilhado, ou nenhum se for montado dentro do nosso app</td><td>usuários, papéis, login único e registro de quem fez o quê</td></tr>
+  <tr><td>gráfico das filas, se as estatísticas forem ligadas</td><td>métricas para Prometheus, logs em JSON, suporte do autor</td></tr>
+</table></div>
+<p><b>Para nós:</b> o painel gratuito pode ser montado dentro do <code>/admin</code> (a biblioteca dá a função que atende a página, e a autenticação fica com o nosso login de admin), sem processo nem porta a mais e sem variável de ambiente nova. Ele não registra quem mexeu; atrás do admin, só o dono mexe. Do que é pago, o que faria falta é o alerta: dá para cobrir com uma tarefa nossa que, a cada hora, conta as falhas e manda um e-mail ao admin.</p>
+
+<h3>Onde o painel roda: container próprio ou dentro do /admin</h3>
+<p class="lede">Conferido em pgboss.io/dashboard em 21/12, depois de “eu consigo rodar em um container dedicado?”.</p>
+<div class="wrap"><table>
+  <tr><th></th><th>Container próprio no Coolify</th><th>Dentro do <code>/admin</code></th></tr>
+  <tr><td>Como sobe</td><td>imagem <code>node:24</code> com <code>@pg-boss/dashboard</code> instalado; a documentação traz o Dockerfile e o Compose prontos</td><td>a página do painel é servida por uma rota do site, com a função que a biblioteca dá</td></tr>
+  <tr><td>Endereço</td><td>um subdomínio próprio, com HTTPS pelo Traefik</td><td><code>/admin/jobs</code></td></tr>
+  <tr><td>Login</td><td>um usuário e senha só, do próprio painel; dá para limitar ao seu IP no Traefik</td><td>o nosso login de admin</td></tr>
+  <tr><td>Configuração no Coolify</td><td>4 variáveis, uma vez: banco, usuário, senha e o endereço público (sem ele, atrás do Traefik, as ações falham com erro 400)</td><td>nenhuma</td></tr>
+  <tr><td>Efeito no site</td><td>nenhum: processo separado; o deploy do site não mexe nele</td><td>quase nenhum: só trabalha quando o admin abre a tela</td></tr>
+  <tr><td>Banco</td><td>até 10 conexões próprias; o ideal é um usuário do banco só para ele, com prazo de consulta</td><td>idem</td></tr>
+  <tr><td>Atualizar</td><td>trocar a versão da imagem</td><td>atualizar o pacote junto com o site</td></tr>
+</table></div>
+<h2>5. O worker em outro servidor</h2>
+<p class="lede">Depois de “eu posso ter o container dedicado rodando em outro servidor? ele consegue processar imagem e vídeo?” (21/12). O painel só mostra e mexe na fila; quem processa imagem e vídeo é o worker, com o nosso código (ffmpeg e sharp). Os dois podem rodar em outro servidor.</p>
+<div class="wrap"><table>
+  <tr><th>O worker precisa de</th><th>Hoje</th><th>Em outro servidor</th></tr>
+  <tr><td>o original</td><td>o navegador envia direto ao R2 (<code>kpro-raw</code>) e o worker baixa de lá</td><td>igual: o R2 é acessível de qualquer lugar</td></tr>
+  <tr><td>gravar as cópias</td><td>envia ao R2 (<code>kpro-pub</code>)</td><td>igual</td></tr>
+  <tr><td>disco temporário e ffmpeg</td><td><code>/tmp</code> do container; ffmpeg já vem na imagem</td><td>igual, no container de lá</td></tr>
+  <tr><td>o banco</td><td>mesmo servidor</td><td>pela rede: o Postgres precisa aceitar a conexão só desse servidor, por rede privada ou firewall, com TLS</td></tr>
+  <tr><td>saber que há trabalho</td><td>o site chama o worker pelo endereço local</td><td>não precisa: o worker olha a fila do pg-boss a cada 2 s</td></tr>
+  <tr><td>avisar o site para limpar o cache</td><td>chamada pelo endereço local</td><td>chamada ao site pela internet, com token; ou o site lê uma fila de “limpar cache”</td></tr>
+</table></div>
+<p><b>Ganho:</b> o ffmpeg deixa de disputar processador e memória com o site, que hoje precisa de núcleo reservado e já teve falta de memória. Vídeo pesado passa a ser problema só do servidor de mídia.</p>
+<p><b>Custo:</b> mais um servidor para pagar e cuidar, e o banco aberto para ele (com proteção).</p>
+<h3>Container próprio no mesmo servidor</h3>
+<p class="lede">Dono, 21/12: “só de estar em outro container separado do app Next.js eu já ganho, mesmo que esteja no mesmo servidor”.</p>
+<div class="wrap"><table>
+  <tr><th></th><th>Hoje: processo separado, mesmo container</th><th>Container próprio, mesmo servidor</th><th>Outro servidor</th></tr>
+  <tr><td>Travar ou cair</td><td>não derruba o site</td><td>não derruba o site</td><td>não derruba o site</td></tr>
+  <tr><td>Falta de memória</td><td>o limite de memória é do container inteiro: o site pode ser o escolhido para morrer</td><td>cada um tem o seu limite; só o worker morre</td><td>separado</td></tr>
+  <tr><td>Processador</td><td>ffmpeg com prioridade baixa, mas sem teto</td><td>teto fixo (por exemplo, 2 núcleos)</td><td>separado</td></tr>
+  <tr><td>Deploy</td><td>deploy do site reinicia o worker no meio de um vídeo</td><td>cada um tem o seu</td><td>cada um tem o seu</td></tr>
+  <tr><td>Custo</td><td>nenhum</td><td>nenhum</td><td>mais um servidor</td></tr>
+</table></div>
+<p>Em 31/10 o dono preferiu o worker dentro do container do site porque um serviço à parte exigiria um segundo build do Next a cada push, no mesmo servidor de 4 núcleos, ou arriscaria o Prisma de um ficar diferente do outro. No motor novo isso some se o worker for um programa pequeno, sem Next, gerado do mesmo commit que o site.</p>
+<p><b>Recomendo começar assim:</b> container próprio no mesmo servidor, com teto de processador e memória. Mudar para outro servidor depois é só trocar onde o container roda.</p>
+<h2>6. O worker do motor novo</h2>
+<p><b>Decidido em 21/12</b> (dono: “sim, vamos criar esse worker pequeno separado do app Next.js”): o worker é um programa Node pequeno, sem Next, em container próprio no mesmo servidor, com teto de processador e memória. A fila é o pg-boss.</p>
+
+<h3>A arquitetura</h3>
+<figure class="card" style="margin:16px 0">
+<div class="wrap"><svg viewBox="0 0 1300 700" role="img" aria-label="Três containers no mesmo servidor: o site responde ao clique e põe tarefas na fila do pg-boss no Postgres; o worker pega as tarefas, usa o R2, a IA e o e-mail, grava o resultado e avisa o site pelo banco; o painel mostra a fila." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="190" y="140" width="880" height="545" rx="12" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="6 5"/>
+<text x="210" y="673" font-size="13" font-weight="700" fill="currentColor" fill-opacity=".7">Servidor (Coolify), o mesmo de hoje</text>
+<rect x="20" y="30" width="150" height="80" rx="8" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="95.0" y="64" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">Quem visita</text>
+<text x="95.0" y="84" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">navegador</text>
+<rect x="20" y="540" width="150" height="80" rx="8" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="95.0" y="574" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">Você (admin)</text>
+<text x="95.0" y="594" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">navegador</text>
+<rect x="1100" y="20" width="180" height="100" rx="8" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="1190.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">Cloudflare R2</text>
+<text x="1190.0" y="74" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">kpro-raw: originais</text>
+<text x="1190.0" y="93" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">kpro-pub: cópias · CDN</text>
+<rect x="1110" y="380" width="170" height="44" rx="8" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="1195.0" y="396" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">Gemini</text>
+<text x="1195.0" y="416" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">ler e checar a foto</text>
+<rect x="1110" y="440" width="170" height="44" rx="8" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="1195.0" y="456" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">Sightengine</text>
+<text x="1195.0" y="476" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">2ª opinião de IA</text>
+<rect x="1110" y="500" width="170" height="44" rx="8" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="1195.0" y="516" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">E-mail</text>
+<text x="1195.0" y="536" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">SMTP</text>
+<line x1="170" y1="50" x2="1100" y2="50" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="635" y="42" text-anchor="middle" font-size="12.5" fill="currentColor">envia o original direto ao R2 (link assinado)</text>
+<line x1="1100" y1="95" x2="170" y2="95" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="635" y="113" text-anchor="middle" font-size="12.5" fill="currentColor">fotos e vídeos pelo CDN (pub.altmediahost.com)</text>
+<rect x="205" y="185" width="40" height="455" rx="6" fill="#f5f2eb" stroke="currentColor" stroke-opacity=".55"/>
+<text transform="translate(229 412) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Traefik · HTTPS</text>
+<polyline points="95,110 95,225 205,225" fill="none" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="103" y="152" text-anchor="start" font-size="12.5" fill="currentColor">kinkspro.com</text>
+<text x="103" y="168" text-anchor="start" font-size="12.5" fill="currentColor">dosevip.com</text>
+<line x1="245" y1="225" x2="290" y2="225" stroke="currentColor" marker-end="url(#ah)"/>
+<line x1="170" y1="580" x2="205" y2="580" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="95" y="640" text-anchor="middle" font-size="12.5" fill="currentColor">subdomínio + login</text>
+<line x1="245" y1="580" x2="290" y2="580" stroke="currentColor" marker-end="url(#ah)"/>
+<rect x="290" y="185" width="190" height="90" rx="8" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="385.0" y="215" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">site</text>
+<text x="385.0" y="234" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">Next.js · apps/web</text>
+<text x="385.0" y="253" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">responde ao clique</text>
+<rect x="290" y="540" width="190" height="80" rx="8" fill="#e5f4ea" stroke="#1d6b3a" stroke-opacity="1" stroke-width="1.8"/>
+<text x="385.0" y="574" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d6b3a">painel</text>
+<text x="385.0" y="594" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">@pg-boss/dashboard</text>
+<rect x="895" y="300" width="160" height="170" rx="8" fill="#e5f4ea" stroke="#1d6b3a" stroke-opacity="1" stroke-width="1.8"/>
+<text x="975.0" y="351" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d6b3a">worker</text>
+<text x="975.0" y="370" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">apps/worker</text>
+<text x="975.0" y="389" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">Node, sem Next</text>
+<text x="975.0" y="408" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">teto de CPU e memória</text>
+<text x="975.0" y="427" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">ffmpeg · sharp</text>
+<rect x="580" y="200" width="220" height="440" rx="10" fill="#faf8f3" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="690" y="224" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">Postgres 17</text>
+<rect x="595" y="240" width="190" height="150" rx="6" fill="#ffffff" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+<text x="690.0" y="300" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">tabelas do motor</text>
+<text x="690.0" y="319" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">user · ad · media</text>
+<text x="690.0" y="338" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">media_analysis …</text>
+<rect x="595" y="420" width="190" height="205" rx="6" fill="#e5f4ea" stroke="#1d6b3a" stroke-opacity="1" stroke-width="1.8"/>
+<text x="690.0" y="517" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d6b3a">esquema pgboss</text>
+<text x="690.0" y="536" text-anchor="middle" font-size="12.5" font-weight="400" fill="currentColor" fill-opacity=".75">filas e tarefas</text>
+<line x1="480" y1="230" x2="595" y2="230" stroke="currentColor" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="537" y="222" text-anchor="middle" font-size="12.5" fill="currentColor">lê e grava</text>
+<polyline points="385,275 385,470 595,470" fill="none" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="490" y="462" text-anchor="middle" font-size="12.5" fill="currentColor">põe tarefa na fila</text>
+<line x1="480" y1="580" x2="595" y2="580" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="537" y="572" text-anchor="middle" font-size="12.5" fill="currentColor">mostra e mexe</text>
+<line x1="895" y1="330" x2="785" y2="330" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="840" y="322" text-anchor="middle" font-size="12.5" fill="currentColor">grava o resultado</text>
+<line x1="895" y1="450" x2="785" y2="450" stroke="currentColor" marker-end="url(#ah)"/>
+<text x="840" y="428" text-anchor="middle" font-size="12.5" fill="currentColor">pega tarefa</text>
+<text x="840" y="442" text-anchor="middle" font-size="12.5" fill="currentColor">a cada 2 s</text>
+<polyline points="975,300 975,168 385,168 385,185" fill="none" stroke="#1d6b3a" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="680" y="160" text-anchor="middle" font-size="12.5" fill="#1d6b3a">avisa o site para limpar o cache (NOTIFY pelo banco)</text>
+<polyline points="1055,320 1190,320 1190,120" fill="none" stroke="currentColor" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="1198" y="228" text-anchor="start" font-size="12.5" fill="currentColor">baixa o original</text>
+<text x="1198" y="244" text-anchor="start" font-size="12.5" fill="currentColor">grava as cópias</text>
+<polyline points="1055,430 1085,430" fill="none" stroke="currentColor"/>
+<line x1="1085" y1="402" x2="1085" y2="522" stroke="currentColor"/>
+<line x1="1085" y1="402" x2="1110" y2="402" stroke="currentColor" marker-end="url(#ah)"/>
+<line x1="1085" y1="462" x2="1110" y2="462" stroke="currentColor" marker-end="url(#ah)"/>
+<line x1="1085" y1="522" x2="1110" y2="522" stroke="currentColor" marker-end="url(#ah)"/>
+</svg></div>
+<figcaption class="note" style="margin-top:8px">O site só responde ao clique e põe tarefas na fila. O worker, num container próprio no mesmo servidor, pega as tarefas, baixa o original do R2, grava as cópias, chama a IA e o e-mail, grava o resultado no banco e avisa o site para limpar o cache. O painel mostra a fila. Em verde, o que entra de novo. Site e worker saem do mesmo commit e usam os mesmos pacotes (<code>packages/db</code>, <code>packages/media</code>, <code>packages/jobs</code>).</figcaption>
+</figure>
+
+<h3>Como fica no repositório</h3>
+<div class="wrap"><table>
+  <tr><th>Pasta</th><th>O que é</th><th>Quem usa</th></tr>
+  <tr><td class="mono">apps/web</td><td>o site em Next.js</td><td>—</td></tr>
+  <tr><td class="mono">apps/worker</td><td>o worker: liga o pg-boss, registra cada fila e roda as tarefas; sem páginas, só um endereço de saúde para o Coolify</td><td>—</td></tr>
+  <tr><td class="mono">packages/db</td><td>o esquema do banco e o cliente</td><td>site e worker, do mesmo commit: os dois nunca ficam com bancos diferentes</td></tr>
+  <tr><td class="mono">packages/media</td><td>processamento de imagem e vídeo (ffmpeg, sharp, marca d'água)</td><td>worker</td></tr>
+  <tr><td class="mono">packages/jobs</td><td>nomes das filas e o formato de cada tarefa</td><td>site (põe na fila) e worker (executa)</td></tr>
+</table></div>
+
+<h3>Como sobe</h3>
+<ul>
+  <li><b>Imagem:</b> Node 24 enxuto, o ffmpeg estático que o projeto já usa e só as dependências do worker. Não roda build do Next, então o build é curto.</li>
+  <li><b>Coolify:</b> duas aplicações do mesmo repositório e do mesmo commit, cada uma com o seu Dockerfile. O teto de processador e memória fica na configuração do worker.</li>
+  <li><b>Configuração:</b> as mesmas chaves que o site já tem (banco, R2, IA, e-mail). Nenhuma variável nova para ligar recurso.</li>
+  <li><b>Avisar o site para limpar o cache:</b> pelo próprio banco (<code>NOTIFY</code>): o worker avisa, o site escuta. Sem token e sem endereço entre os dois.</li>
+</ul>
+
+<h3>O que roda nele</h3>
+<div class="wrap"><table>
+  <tr><th>Fila</th><th>O que faz</th><th>Hoje</th></tr>
+  <tr><td class="mono">media.process</td><td>processa o original: tamanhos, vídeo curto, capa</td><td>worker atual</td></tr>
+  <tr><td class="mono">media.site_copy</td><td>gera a cópia com a marca d'água de um site</td><td>novo</td></tr>
+  <tr><td class="mono">media.read · media.check</td><td>leitura da foto e checagem de IA e nudez</td><td>laço da análise no worker atual</td></tr>
+  <tr><td class="mono">text.translate</td><td>traduz legenda, bio e textos da IA</td><td>novo</td></tr>
+  <tr><td class="mono">email.send</td><td>envia um e-mail do catálogo</td><td>dentro do site</td></tr>
+  <tr><td class="mono">account.links</td><td>recalcula as ligações entre contas</td><td>laço horário no site</td></tr>
+  <tr><td>agendadas</td><td>e-mails do dia, da semana e do mês; prazo do vídeo; fim de suspensão; selo; alerta de falhas para o admin</td><td>laço horário no site e intervalo no worker</td></tr>
+</table></div>
+<p class="note">O site fica só com o que responde ao clique. Tudo o que pode esperar alguns segundos vai para a fila.</p>
+
+<h3>Três containers</h3>
+<p><b>Decidido em 21/12</b> (dono: “e outro container para o pg-boss dashboard”). O painel não vai para dentro do <code>/admin</code>.</p>
+<div class="wrap"><table>
+  <tr><th>Container</th><th>O que roda</th><th>Configuração no Coolify</th></tr>
+  <tr><td>site</td><td><code>apps/web</code> (Next.js)</td><td>as chaves de hoje</td></tr>
+  <tr><td>worker</td><td><code>apps/worker</code>, com teto de processador e memória</td><td>as mesmas chaves do site</td></tr>
+  <tr><td>painel</td><td><code>@pg-boss/dashboard</code>, imagem Node 24 pronta da documentação, num subdomínio com HTTPS</td><td><code>DATABASE_URL</code> (de preferência um usuário do banco só para ele), <code>PGBOSS_DASHBOARD_AUTH_USERNAME</code>, <code>PGBOSS_DASHBOARD_AUTH_PASSWORD</code>, <code>PGBOSS_DASHBOARD_SITE_URL</code></td></tr>
+</table></div>
+<p class="note">O painel não processa nada: só mostra a fila e deixa tentar de novo, cancelar ou apagar uma tarefa. Um login só, compartilhado; dá para limitar ao IP do dono no Traefik.</p>
+</main>
+</body>
+</html>

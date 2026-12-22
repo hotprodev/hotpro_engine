@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: combinação, visita e páginas, com casos reais</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Combinação, visita e páginas, com casos reais</h1>
+<p class="lede">Motor novo · segunda versão, 21/12/2026 · dados do banco local (espelho de produção, 14/07 a 14/12/2026), contas e endereços mascarados.</p>
+<p>Esta versão segue as suas direções de hoje: a combinação não guarda nada de rede, a visita não tem dia nem janela de 30 minutos, e nada é apagado. Primeiro armazenar; os prazos ficam para depois.</p>
+
+<div class="wrap">
+<table>
+  <tr><th>Tabela</th><th>Uma linha é</th><th>Linha nova quando</th><th>Prazo</th></tr>
+  <tr class="who"><td><code>combination</code></td><td>quem</td><td>muda conta, cookie, navegador, sistema, hardware, fuso ou comprovante</td><td>sem limite</td></tr>
+  <tr class="when"><td><code>visit</code></td><td>esta combinação por este IP</td><td>o IP muda</td><td>sem limite</td></tr>
+  <tr class="page"><td><code>page_view</code></td><td>uma página aberta, com horário</td><td>a cada página</td><td>sem limite</td></tr>
+  <tr class="who"><td><code>cookie</code></td><td>um navegador, com o idioma dele</td><td>o servidor cria um cookie e ele volta</td><td>sem limite</td></tr>
+  <tr class="who"><td><code>cookie_origin</code></td><td>de onde este navegador chegou</td><td>a cada chegada vinda de fora</td><td>sem limite</td></tr>
+  <tr class="who"><td><code>cookie_flag</code></td><td>uma marca de comportamento deste navegador</td><td>a marca aparece pela primeira vez nesse cookie</td><td>sem limite</td></tr>
+  <tr class="dev"><td><code>cookie_visitor</code></td><td>este cookie pertence a este aparelho</td><td>cookie novo, ou junção</td><td>sem limite</td></tr>
+  <tr class="dev"><td><code>visitor</code></td><td>um aparelho</td><td>cookie novo sem aparelho conhecido</td><td>sem limite</td></tr>
+</table>
+</div>
+
+<h2>1. As tabelas e como se ligam</h2>
+<div class="wrap">
+<svg viewBox="0 0 1000 710" role="img" aria-label="Diagrama: as páginas apontam para a visita, a visita para a combinação, a combinação para o cookie. No cookie penduram a origem, as marcas, as impressões digitais e a ligação com o visitante.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b665e"/>
+    </marker>
+  </defs>
+  <rect x="30" y="20" width="215" height="96" rx="10" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="44" y="46" font-size="14" font-weight="700" fill="#7a4b12">cookie_origin</text>
+  <text x="44" y="75" font-size="13" fill="#1c1b19">cookie_id · at · entry_path</text>
+  <text x="44" y="97" font-size="13" fill="#1c1b19">referrer_url · traffic_source</text>
+  <rect x="275" y="20" width="215" height="96" rx="10" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="289" y="46" font-size="14" font-weight="700" fill="#7a4b12">cookie_flag</text>
+  <text x="289" y="75" font-size="13" fill="#1c1b19">cookie_id · flag · count</text>
+  <text x="289" y="97" font-size="13" fill="#1c1b19">first_seen_at · last_seen_at</text>
+  <rect x="520" y="20" width="215" height="96" rx="10" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="534" y="46" font-size="14" font-weight="700" fill="#7a4b12">cookie_identifier</text>
+  <text x="534" y="75" font-size="13" fill="#1c1b19">cookie_id · provider · value</text>
+  <text x="534" y="97" font-size="13" fill="#1c1b19">components</text>
+  <rect x="765" y="20" width="205" height="96" rx="10" fill="#fbeaf1" stroke="#8a2f55" stroke-width="1.5"/>
+  <text x="779" y="46" font-size="14" font-weight="700" fill="#8a2f55">cookie_visitor</text>
+  <text x="779" y="75" font-size="13" fill="#1c1b19">cookie_id · visitor_id</text>
+  <text x="779" y="97" font-size="13" fill="#1c1b19">reason · linked_at · ended_at</text>
+  <rect x="30" y="172" width="215" height="96" rx="10" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="44" y="198" font-size="16" font-weight="700" fill="#7a4b12">cookie</text>
+  <text x="44" y="217" font-size="12" fill="#7a4b12">um navegador</text>
+  <text x="44" y="246" font-size="13" fill="#1c1b19">id · created_at · locale</text>
+  <rect x="765" y="172" width="205" height="96" rx="10" fill="#fbeaf1" stroke="#8a2f55" stroke-width="1.5"/>
+  <text x="779" y="198" font-size="16" font-weight="700" fill="#8a2f55">visitor</text>
+  <text x="779" y="217" font-size="12" fill="#8a2f55">um aparelho · conclusão nossa</text>
+  <text x="779" y="246" font-size="13" fill="#1c1b19">id · created_at</text>
+  <rect x="30" y="326" width="270" height="232" rx="10" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="44" y="352" font-size="16" font-weight="700" fill="#7a4b12">combination</text>
+  <text x="44" y="371" font-size="12" fill="#7a4b12">quem · sem nada de rede</text>
+  <text x="44" y="400" font-size="13" fill="#1c1b19">site_id</text>
+  <text x="44" y="422" font-size="13" fill="#1c1b19">user_id</text>
+  <text x="44" y="444" font-size="13" fill="#1c1b19">cookie_id</text>
+  <text x="44" y="466" font-size="13" fill="#1c1b19">browser_id</text>
+  <text x="44" y="488" font-size="13" fill="#1c1b19">os_id</text>
+  <text x="44" y="510" font-size="13" fill="#1c1b19">hardware_id</text>
+  <text x="44" y="532" font-size="13" fill="#1c1b19">timezone · human_proof_id</text>
+  <rect x="365" y="326" width="270" height="232" rx="10" fill="#e6f1f7" stroke="#134a6b" stroke-width="1.5"/>
+  <text x="379" y="352" font-size="16" font-weight="700" fill="#134a6b">visit</text>
+  <text x="379" y="371" font-size="12" fill="#134a6b">esta combinação por este IP</text>
+  <text x="379" y="400" font-size="13" fill="#1c1b19">combination_id</text>
+  <text x="379" y="422" font-size="13" fill="#1c1b19">ip</text>
+  <text x="379" y="444" font-size="13" fill="#1c1b19">network_id</text>
+  <text x="379" y="466" font-size="13" fill="#1c1b19">started_at · last_seen_at</text>
+  <text x="379" y="488" font-size="13" fill="#1c1b19">bot_id · acting_admin_id</text>
+  <text x="379" y="510" font-size="13" fill="#1c1b19">user_agent_id · header_set_id</text>
+  <rect x="700" y="326" width="270" height="232" rx="10" fill="#e5f4ea" stroke="#1d6b3a" stroke-width="1.5"/>
+  <text x="714" y="352" font-size="16" font-weight="700" fill="#1d6b3a">page_view</text>
+  <text x="714" y="371" font-size="12" fill="#1d6b3a">cada página · é o histórico</text>
+  <text x="714" y="400" font-size="13" fill="#1c1b19">visit_id</text>
+  <text x="714" y="422" font-size="13" fill="#1c1b19">at</text>
+  <text x="714" y="444" font-size="13" fill="#1c1b19">path</text>
+  <text x="714" y="462" font-size="11.5" fill="#6b665e">o idioma já está no caminho</text>
+  <rect x="30" y="606" width="270" height="86" rx="10" fill="#f1efea" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="44" y="632" font-size="14" font-weight="700" fill="#4a4a4a">catálogos do quem</text>
+  <text x="44" y="661" font-size="13" fill="#1c1b19">browser · os · hardware</text>
+  <text x="44" y="683" font-size="13" fill="#1c1b19">device_model</text>
+  <rect x="365" y="606" width="270" height="86" rx="10" fill="#f1efea" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="379" y="632" font-size="14" font-weight="700" fill="#4a4a4a">catálogos da visita</text>
+  <text x="379" y="661" font-size="13" fill="#1c1b19">network → asn · user_agent</text>
+  <text x="379" y="683" font-size="13" fill="#1c1b19">header_set · bot e faixas de IP</text>
+  <text x="130" y="466" font-size="11.5" fill="#6b665e">sem número de versão</text>
+  <text x="130" y="488" font-size="11.5" fill="#6b665e">sem número de versão</text>
+  <g stroke="#6b665e" stroke-width="1.4" fill="none">
+    <path d="M382 116 L382 144"/>
+    <path d="M627 116 L627 144"/>
+    <path d="M810 116 L810 144 L137 144"/>
+  </g>
+  <g stroke="#6b665e" stroke-width="1.4" fill="none" marker-end="url(#arr)">
+    <path d="M137 116 L137 170"/>
+    <path d="M920 116 L920 170"/>
+    <path d="M137 326 L137 270"/>
+    <path d="M365 398 L302 398"/>
+    <path d="M700 398 L637 398"/>
+    <path d="M165 558 L165 604"/>
+    <path d="M500 558 L500 604"/>
+  </g>
+  <text x="400" y="138" font-size="11.5" fill="#6b665e">tudo o que se sabe de um navegador pendura no cookie</text>
+</svg>
+</div>
+<div class="legend">
+  <span><i class="sw" style="background:#fbf1df;border:1px solid #7a4b12"></i>quem</span>
+  <span><i class="sw" style="background:#e6f1f7;border:1px solid #134a6b"></i>por onde</span>
+  <span><i class="sw" style="background:#e5f4ea;border:1px solid #1d6b3a"></i>quando e o quê</span>
+  <span><i class="sw" style="background:#f1efea;border:1px solid #4a4a4a"></i>catálogo (gravado uma vez)</span>
+  <span><i class="sw" style="background:#fbeaf1;border:1px solid #8a2f55"></i>aparelho (conclusão, pode mudar)</span>
+</div>
+
+<h3 style="margin-top:22px">O que saiu da visita em relação à primeira versão</h3>
+<div class="wrap">
+<table>
+  <tr><th>Campo</th><th>Para onde foi</th></tr>
+  <tr><td><code>entry_path</code></td><td>é a primeira <code>page_view</code> de cada ida</td></tr>
+  <tr><td><code>referrer_url</code>, <code>traffic_source</code></td><td><code>cookie_origin</code>, ligada ao cookie; não ficam na <code>page_view</code></td></tr>
+  <tr><td><code>locale</code></td><td>tabela <code>cookie</code>, o idioma atual do navegador</td></tr>
+  <tr><td><code>page_count</code></td><td>contagem das linhas da <code>page_view</code></td></tr>
+  <tr><td><code>sign_in_method</code>, entrada e saída da conta</td><td>tabela <code>user</code>, a última entrada</td></tr>
+</table>
+</div>
+
+<h2>2. Caso A · Android, conta logada, Wi-Fi e dados móveis</h2>
+<p>Uma conta, um cookie, 13 dias de julho. A pessoa alterna entre o chip (IPv6, endereço novo a cada acesso) e o Wi-Fi de casa (IPv4, sempre o mesmo), e o Chrome se atualizou no meio.</p>
+<div class="grid2">
+  <div class="wrap">
+  <table>
+    <tr><th>Quando</th><th>Por onde</th><th>Endereço</th><th>Visita</th></tr>
+    <tr><td>17/07 13:36</td><td class="movel">chip</td><td class="mono">2804:388:c3c1:c73e:…</td><td>1</td></tr>
+    <tr><td>19/07 18:56</td><td class="fixo">Wi-Fi</td><td class="mono">177.33.x.x</td><td class="fixo">2</td></tr>
+    <tr><td>20/07 14:38</td><td class="movel">chip</td><td class="mono">2804:38a:a071:41af:…</td><td>3</td></tr>
+    <tr><td>21/07 10:56</td><td class="movel">chip</td><td class="mono">2804:38a:a074:51a2:…</td><td>4</td></tr>
+    <tr><td>22/07 00:55</td><td class="fixo">Wi-Fi</td><td class="mono">177.33.x.x</td><td class="fixo">2</td></tr>
+    <tr><td>23/07 11:38</td><td class="movel">chip</td><td class="mono">2804:388:c3fd:7d43:…</td><td>5</td></tr>
+    <tr><td>24/07 17:52</td><td class="fixo">Wi-Fi</td><td class="mono">177.33.x.x</td><td class="fixo">2</td></tr>
+    <tr><td>25/07 22:14</td><td class="fixo">Wi-Fi</td><td class="mono">177.33.x.x</td><td class="fixo">2</td></tr>
+    <tr><td>26/07 17:28</td><td class="movel">chip</td><td class="mono">2804:38a:a09e:bf42:…</td><td>6</td></tr>
+    <tr><td>27/07 16:52</td><td class="movel">chip</td><td class="mono">2804:38a:a129:ffac:…</td><td>7</td></tr>
+    <tr><td>28/07 23:08</td><td class="movel">chip</td><td class="mono">2804:38a:a126:7b09:…</td><td>8</td></tr>
+    <tr><td>29/07 23:48</td><td class="fixo">Wi-Fi</td><td class="mono">177.33.x.x</td><td class="fixo">2</td></tr>
+  </table>
+  <p class="note">A coluna "Visita" mostra em qual linha da <code>visit</code> cada ida cai. As cinco idas pelo Wi-Fi caem todas na visita 2.</p>
+  </div>
+  <div>
+  <h3>Linhas no desenho novo</h3>
+  <div class="wrap">
+  <table>
+    <tr><th>Tabela</th><th class="n">Linhas</th><th>O que são</th></tr>
+    <tr class="who"><td><code>combination</code></td><td class="n"><b>1</b></td><td>a atualização do Chrome não cria outra</td></tr>
+    <tr class="when"><td><code>visit</code></td><td class="n"><b>8</b></td><td>7 endereços do chip e 1 do Wi-Fi</td></tr>
+    <tr class="page"><td><code>page_view</code></td><td class="n"><b>52</b></td><td>todas as páginas, com horário</td></tr>
+  </table>
+  </div>
+  <p class="note">Na primeira versão eram 12 visitas, uma por dia. No projeto atual também são 12 linhas.</p>
+  <p><b>O que o caso mostra.</b> O Wi-Fi de casa vira uma visita que é reaproveitada toda vez. O chip gera uma visita por acesso, porque a operadora troca o endereço sempre. As 12 idas continuam visíveis, pelas datas das 52 páginas.</p>
+  </div>
+</div>
+
+<h2>3. Caso B · Windows, conta logada, sempre em casa</h2>
+<p>Uma conta, um computador, uma operadora só, 12 dias de visita entre setembro e novembro.</p>
+<div class="grid2">
+  <div class="wrap">
+  <table>
+    <tr><th>Dia</th><th>Tipo</th><th>Endereço</th></tr>
+    <tr><td>05/09</td><td>IPv6</td><td class="mono">2804:3118:1085:e900:…4a3b</td></tr>
+    <tr><td>06/09</td><td>IPv4</td><td class="mono">170.84.x.x</td></tr>
+    <tr><td>09/09</td><td>IPv6</td><td class="mono">2804:3118:1085:e900:…e442</td></tr>
+    <tr><td>10/09</td><td>IPv6</td><td class="mono">2804:3118:1085:e900:…38c0</td></tr>
+    <tr><td>17/09 a 17/11</td><td>IPv4</td><td class="mono">170.84.x.x, 8 dias, final variando</td></tr>
+  </table>
+  <p class="note">3 endereços IPv6, todos na mesma rede da casa, e 9 endereços IPv4 diferentes.</p>
+  </div>
+  <div>
+  <h3>Linhas no desenho novo</h3>
+  <div class="wrap">
+  <table>
+    <tr><th>Tabela</th><th class="n">Linhas</th><th>O que são</th></tr>
+    <tr class="who"><td><code>combination</code></td><td class="n"><b>1</b></td><td>o computador, nessa conta</td></tr>
+    <tr class="when"><td><code>visit</code></td><td class="n"><b>12</b></td><td>um por endereço</td></tr>
+    <tr class="page"><td><code>page_view</code></td><td class="n"><b>38</b></td><td>todas as páginas, com horário</td></tr>
+  </table>
+  </div>
+  <p class="note">No projeto atual são 13 linhas de visita.</p>
+  <p><b>O que o caso mostra.</b> A combinação faz o trabalho dela: uma pessoa, uma linha. A visita quase não economiza aqui, 12 contra 13, porque esse plano de internet troca o IPv4 a cada poucos dias. O que o desenho ganha é a leitura: as 12 visitas penduradas numa combinação só dizem "mesma pessoa, 12 endereços, uma operadora".</p>
+  </div>
+</div>
+
+<h2>4. Caso C · iPhone, conta logada, aba anônima</h2>
+<p>A conta com mais cookies do banco, em 112 dias de visita. É o limite da tabela de combinação.</p>
+<div class="grid2">
+  <div class="wrap">
+  <table>
+    <tr><th>Tabela</th><th class="n">Linhas</th><th>Observação</th></tr>
+    <tr class="who worst"><td><code>combination</code></td><td class="n">1.618 ou mais</td><td>um por cookie</td></tr>
+    <tr class="when"><td><code>visit</code></td><td class="n">2.105</td><td>quase uma por ida (hoje são 2.111)</td></tr>
+    <tr class="page"><td><code>page_view</code></td><td class="n">7.970</td><td></td></tr>
+    <tr class="best"><td>visitante (nível de cima)</td><td class="n">2</td><td>juntando por conta e hardware</td></tr>
+  </table>
+  </div>
+  <div>
+  <p><b>O que o caso mostra.</b> Cada aba anônima chega com um cookie novo, e o cookie faz parte do quem. Nenhum desenho de combinação junta isso. Quem reduz as 1.618 a duas pessoas é o visitante: a tabela <code>cookie_visitor</code> e o comparador, que continuam em proposta.</p>
+  <p class="note">Dos 1.735 endereços dessa conta, 1.724 são IPv6 e 11 são IPv4.</p>
+  </div>
+</div>
+
+<h2>5. Caso D · visitante anônimo de uma vez só</h2>
+<p>O caso mais comum: 95% dos cookies de cinco meses apareceram num dia só.</p>
+<div class="wrap">
+<table>
+  <tr><th>Tabela</th><th class="n">Linhas</th></tr>
+  <tr class="who"><td><code>combination</code></td><td class="n">1</td></tr>
+  <tr class="when"><td><code>visit</code></td><td class="n">1</td></tr>
+  <tr class="page"><td><code>page_view</code></td><td class="n">uma por página; a mediana é 5</td></tr>
+</table>
+</div>
+<p><b>O que o caso mostra.</b> Para esse visitante são três linhas estreitas onde antes havia uma larga. Não economiza nem custa.</p>
+
+<h2>6. Caso E · quem não devolve o cookie <span class="tag ilus">ilustração, sem dado real</span></h2>
+<p>Robôs e raspadores não guardam cookie. A regra aprovada é que o cookie só vale quando volta num segundo pedido.</p>
+<div class="wrap">
+<table>
+  <tr><th>Situação</th><th class="n">combination</th><th class="n">visit</th><th class="n">page_view</th></tr>
+  <tr><td>Rastreador lê 1.000 páginas de um IP, sem devolver cookie</td><td class="n">1, sem cookie</td><td class="n">1</td><td class="n">1.000</td></tr>
+</table>
+</div>
+<p>Dois pontos que esse caso levanta, ambos <span class="tag open">em aberto</span>:</p>
+<ul>
+  <li><b>Como agrupar quem chega sem cookie.</b> A regra era por IP e user agent, e o IP saiu do quem. Uma saída é a combinação sem cookie ser identificada pelo robô confirmado, quando há, ou pelo navegador, sistema e IP da própria visita.</li>
+  <li><b>Volume.</b> Com a <code>page_view</code> sem limite, as páginas de robô podem passar as de gente. Não é problema para começar a armazenar; é o primeiro lugar para olhar quando o tamanho incomodar.</li>
+</ul>
+
+<h2>6b. A origem fica ligada ao cookie</h2>
+<p>Decisão sua de 21/12: <code>referrer_url</code> e <code>traffic_source</code> ficam ligados ao <code>cookie_id</code>, e não na <code>page_view</code>.</p>
+<div class="wrap">
+<table>
+  <tr><th>Tabela</th><th>Campos</th><th>Linha nova quando</th></tr>
+  <tr class="who"><td><code>cookie_origin</code></td><td><code>cookie_id</code>, <code>at</code>, <code>referrer_url</code>, <code>traffic_source</code>, <code>entry_path</code></td><td>o navegador chega vindo de fora do site</td></tr>
+</table>
+</div>
+<div class="grid2">
+<div class="card">
+  <h3>Por que uma linha por chegada</h3>
+  <p>A primeira linha de cada cookie é a origem de nascimento: como esse navegador conheceu o site. As seguintes guardam as voltas por outros caminhos. Em 30 dias, 43% de quem voltou em outro dia chegou com origem diferente (882 de 2.037).</p>
+  <div class="wrap"><table>
+    <tr><th>cookie_id</th><th>at</th><th>traffic_source</th><th>entry_path</th></tr>
+    <tr><td class="mono">500</td><td class="mono">03/11 21:10</td><td>busca</td><td class="mono">/</td></tr>
+    <tr><td class="mono">500</td><td class="mono">09/11 13:42</td><td>rede social</td><td class="mono">/perfil-x</td></tr>
+    <tr><td class="mono">500</td><td class="mono">20/11 22:05</td><td>rede social</td><td class="mono">/perfil-x</td></tr>
+  </table></div>
+  <p class="note">Exemplo ilustrativo. Chegada direta, sem origem, não gera linha.</p>
+</div>
+<div class="card">
+  <h3>O furo que isso fecha</h3>
+  <p>A origem só existe no primeiro pedido, quando o navegador ainda não tem cookie e recebe a tela de 18+. Depois do aceite, o pedido seguinte já vem de dentro do site, e a origem teria se perdido.</p>
+  <p>Ligada ao cookie, ela é guardada no instante em que o cookie é criado, viaja dentro dele, e vai para o banco quando o cookie volta. Robô que não devolve cookie não grava nada.</p>
+</div>
+</div>
+
+<h2>6c. As marcas de comportamento ficam ligadas ao cookie</h2>
+<p>Decisão sua de 21/12. As marcas previstas eram duas: raspagem e sondagem de áreas restritas. Elas saem da <code>page_view</code> e passam a descrever o navegador.</p>
+<div class="wrap">
+<table>
+  <tr><th>Tabela</th><th>Campos</th><th>Linha nova quando</th></tr>
+  <tr class="who"><td><code>cookie_flag</code></td><td><code>cookie_id</code>, <code>flag</code>, <code>count</code>, <code>first_seen_at</code>, <code>last_seen_at</code></td><td>a marca aparece pela primeira vez nesse cookie; depois só atualiza a contagem e o último horário</td></tr>
+</table>
+</div>
+<div class="wrap">
+<table>
+  <tr><th>cookie_id</th><th>flag</th><th class="n">count</th><th>first_seen_at</th><th>last_seen_at</th></tr>
+  <tr><td class="mono">7300</td><td>raspagem</td><td class="n">3</td><td class="mono">02/11 03:10</td><td class="mono">19/11 04:52</td></tr>
+  <tr><td class="mono">7300</td><td>sondagem</td><td class="n">1</td><td class="mono">02/11 03:14</td><td class="mono">02/11 03:14</td></tr>
+</table>
+</div>
+<p class="note">Exemplo ilustrativo. O detalhe página a página não se perde: a <code>page_view</code> continua guardando cada caminho com o horário, então dá para ver exatamente o que o navegador abriu em 02/11 às 03:10.</p>
+<h2>6d. O idioma fica no cookie, e o cookie ganha tabela</h2>
+<p>Decisão sua de 21/12. Até aqui o <code>cookie_id</code> aparecia em várias tabelas, mas não existia uma linha que fosse "o cookie". O idioma é um valor só por navegador, então precisa dessa linha.</p>
+<div class="wrap">
+<table>
+  <tr><th>Tabela</th><th>Campos</th><th>Como se comporta</th></tr>
+  <tr class="who"><td><code>cookie</code></td><td><code>id</code>, <code>created_at</code>, <code>locale</code></td><td>uma linha por navegador; o idioma é atualizado quando a pessoa troca</td></tr>
+</table>
+</div>
+<p class="note">O histórico de idioma não se perde. O endereço das páginas traz o idioma (<code>/en/...</code>, <code>/es/...</code>, português sem prefixo), então o <code>path</code> da <code>page_view</code> mostra em que idioma cada página foi vista.</p>
+<p>Com isso a <code>page_view</code> fica só com o essencial: <code>visit_id</code>, <code>at</code> e <code>path</code>. É a tabela que mais cresce, então linha menor ali é o que mais economiza.</p>
+
+<h2>7. O que mudou desde a primeira versão</h2>
+<div class="wrap">
+<table>
+  <tr><th>Ponto</th><th>Antes</th><th>Agora</th></tr>
+  <tr><td>Rede na combinação</td><td>em discussão</td><td><span class="tag done">fora</span> nem IP, nem rede, nem operadora</td></tr>
+  <tr><td>Janela de 30 minutos</td><td>abria visita nova</td><td><span class="tag done">fora</span> a visita não tem regra de tempo</td></tr>
+  <tr><td>Trocar de IP no meio da navegação</td><td>em aberto</td><td><span class="tag done">resolvido</span> IP novo é outra linha da mesma combinação</td></tr>
+  <tr><td>Prazos de limpeza</td><td>90 dias a 13 meses</td><td><span class="tag done">sem limite</span> primeiro armazenar</td></tr>
+</table>
+</div>
+
+<h2>8. O que continua em aberto</h2>
+<div class="card">
+  <h3><span class="tag done">1 · decidido</span> Navegador e sistema entram sem número de versão</h3>
+  <p>Decisão sua de 21/12. A combinação diz "Chrome no Android" e atravessa as atualizações. No caso A, o Chrome foi de 149 para 151 e a pessoa continua sendo uma combinação só. A versão exata fica no user agent da visita.</p>
+</div>
+<div class="card">
+  <h3><span class="tag done">2 · decidido</span> O user agent fica na visita</h3>
+  <p>Quando ele muda na mesma combinação e no mesmo IP, como numa atualização do Chrome, a linha da visita só é atualizada.</p>
+</div>
+<div class="card">
+  <h3><span class="tag done">3 · decidido</span> O comprovante de humano fica na combinação</h3>
+  <p>É o recibo assinado de que alguém clicou na tela de maiores de 18. É emitido uma vez por navegador e vale um ano, então faz parte do quem. A pessoa chega sem ele e ganha depois do clique: a combinação nasce com o campo vazio e é completada, sem virar outra.</p>
+</div>
+<div class="card">
+  <h3><span class="tag done">4 · decidido</span> Entrada e saída da conta ficam na tabela <code>user</code></h3>
+  <p>Guarda a última entrada: quando foi e por qual método.</p>
+</div>
+<div class="card">
+  <h3><span class="tag open">5</span> Quem chega sem cookie</h3>
+  <p>Sua direção: precisa ter cookie antes de liberar, como a tela de 18+ já faz hoje. Proposta a confirmar:</p>
+  <div class="wrap"><table>
+    <tr><th>Quem</th><th>Vira o quê no banco</th></tr>
+    <tr><td>Devolveu o cookie</td><td>combinação, visita e páginas</td></tr>
+    <tr><td>Robô de busca conferido</td><td>uma combinação pelo <code>bot_id</code>, com visita e páginas</td></tr>
+    <tr><td>Não devolveu cookie e não é robô conferido</td><td>nada; só um contador</td></tr>
+  </table></div>
+</div>
+<div class="card">
+  <h3><span class="tag open">6</span> Os que já estavam na lista</h3>
+  <p>As regras de junção do visitante e o comparador próprio; IP de anônimo guardado sem prazo (na <a href="legal.html">página jurídica</a>); as cinco perguntas do inventário.</p>
+</div>
+
+<h2>9. Visitante · estrutura fechada, regras em avaliação</h2>
+<p>Decisão sua de 21/12: a estrutura são duas tabelas. O visitante é um aparelho. A pessoa continua sendo a conta.</p>
+<div class="wrap">
+<table>
+  <tr><th>Tabela</th><th>Campos</th><th>Como se comporta</th></tr>
+  <tr class="dev"><td><code>visitor</code></td><td><code>id</code>, <code>created_at</code></td><td>nasce junto com o cookie novo</td></tr>
+  <tr class="dev"><td><code>cookie_visitor</code></td><td><code>cookie_id</code>, <code>visitor_id</code>, <code>reason</code>, <code>linked_at</code>, <code>ended_at</code></td><td>só recebe linhas; a que tem <code>ended_at</code> vazio é a que vale</td></tr>
+</table>
+</div>
+<p>Tudo o que fica antes do cookie é fato e nunca muda: páginas, visita, combinação. A ligação do cookie com o visitante é conclusão nossa, e é a única que se altera. Por isso uma junção errada se desfaz mudando uma linha, sem tocar no histórico.</p>
+
+<div class="card">
+  <h3>Como funciona, com o caso C</h3>
+  <p>O iPhone da anunciante já é o visitante 1. Ela abre uma aba anônima.</p>
+  <div class="wrap"><table>
+    <tr><th>Momento</th><th>O que o servidor faz</th></tr>
+    <tr><td>Abre a aba anônima</td><td>cria o cookie 9001 e um visitante provisório só para ele, o 877</td></tr>
+    <tr><td>Aceita a tela de 18+ e navega</td><td>grava combinação anônima, visita e páginas no cookie 9001</td></tr>
+    <tr><td>Entra na conta</td><td>nasce a combinação logada: a conta, o cookie 9001, Safari, iOS, o hardware do iPhone</td></tr>
+    <tr><td>Logo em seguida</td><td>a conta já tem cookie com esse hardware, navegador e sistema, e ele é do visitante 1: o cookie 9001 passa para o visitante 1</td></tr>
+  </table></div>
+  <div class="wrap"><table>
+    <tr><th>cookie_id</th><th>visitor_id</th><th>reason</th><th>linked_at</th><th>ended_at</th></tr>
+    <tr><td class="mono">9001</td><td class="mono">877</td><td>cookie novo</td><td class="mono">14:02</td><td class="mono">14:05</td></tr>
+    <tr class="best"><td class="mono">9001</td><td class="mono">1</td><td>mesma conta e mesmo hardware</td><td class="mono">14:05</td><td>vazio</td></tr>
+  </table></div>
+  <p class="note">As páginas que ela viu antes de entrar estão no mesmo cookie, então passam para o visitante 1 junto. Os números 9001, 877 e 1 são ilustrativos.</p>
+</div>
+
+<h3>Regras de junção, ainda em avaliação</h3>
+<div class="wrap">
+<table>
+  <tr><th>Regra</th><th>Situação</th><th>O que se sabe</th></tr>
+  <tr><td>Mesma conta, mesmo hardware, mesmo navegador e sistema</td><td><span class="tag open">em avaliação</span></td><td>resolve os casos C e G; medição logo abaixo</td></tr>
+  <tr><td>Mesmo id do Fingerprint Pro</td><td><span class="tag open">em avaliação</span></td><td>é o juiz, limitado a 1.000 consultas por mês</td></tr>
+  <tr><td>Mesmo hardware, mesmo IP, menos de 30 minutos</td><td><span class="tag open">candidata</span></td><td>pegaria o caso F; arriscada no iPhone</td></tr>
+  <tr><td>Comparador próprio</td><td><span class="tag open">depois</span></td><td>espera um mês de coleta</td></tr>
+</table>
+</div>
+<p>A regra medida a seguir é a primeira: <b>mesma conta, mesmo hardware, mesmo navegador e sistema</b>.</p>
+
+<h3>Quantas junções dessa regra parecem erradas</h3>
+<p>Contas logadas, cinco meses. Uma junção é suspeita quando dois cookies do mesmo grupo aparecem com menos de 10 minutos de diferença em operadoras diferentes, o que um aparelho só não faz.</p>
+<div class="wrap">
+<table>
+  <tr><th></th><th class="n">iPhone</th><th class="n">Android</th><th class="n">Computador</th></tr>
+  <tr><td>Grupos em que a regra juntou 2 cookies ou mais</td><td class="n">178</td><td class="n">109</td><td class="n">61</td></tr>
+  <tr><td>Cookies juntados</td><td class="n">2.424</td><td class="n">545</td><td class="n">232</td></tr>
+  <tr class="worst"><td>Grupos suspeitos: ao mesmo tempo em duas operadoras</td><td class="n">2</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>Grupos com dois fusos diferentes</td><td class="n">8</td><td class="n">2</td><td class="n">0</td></tr>
+</table>
+</div>
+<p class="note">O teste só pega o erro que deixa rastro. Dois aparelhos iguais, na mesma conta e na mesma rede de casa, passam sem ser vistos. E o hardware do projeto atual é copiado da primeira medição, o que deixa os grupos mais limpos do que serão no motor novo. Leia como "não achei sinal de erro em 346 de 348 grupos", e não como "a regra acerta 99%".</p>
+
+<div class="grid2">
+<div class="card">
+  <h3>Caso C · uma anunciante verificada, um iPhone, abas anônimas</h3>
+  <div class="wrap"><table>
+    <tr><th></th><th class="n">Linhas</th></tr>
+    <tr><td>Cookies</td><td class="n">1.618</td></tr>
+    <tr class="best"><td>Visitantes com a regra</td><td class="n">2</td></tr>
+  </table></div>
+  <p><b>A regra resolve.</b> A conta é a mesma em todas as abas, e o hardware também. Hoje essa conta leva 35 pontos de suspeita por "muitos aparelhos" e "muitos IPs", sem ser fraude.</p>
+</div>
+<div class="card">
+  <h3>Caso G · uma conta, celular e computador</h3>
+  <div class="wrap"><table>
+    <tr><th></th><th class="n">Celular</th><th class="n">Computador</th></tr>
+    <tr><td>Cookies</td><td class="n">2</td><td class="n">1</td></tr>
+    <tr><td>Dias de visita</td><td class="n">138</td><td class="n">83</td></tr>
+    <tr class="best"><td>Visitantes com a regra</td><td class="n">1</td><td class="n">1</td></tr>
+  </table></div>
+  <p><b>Fica como deve.</b> Uma pessoa, dois aparelhos, dois visitantes ligados pela conta. Das 2.211 contas que visitaram logadas, 190 usaram celular e computador.</p>
+</div>
+</div>
+
+<div class="card">
+  <h3>Caso F · cinco contas, um computador <span class="tag open">a regra não pega</span></h3>
+  <p>Cinco contas de cliente com o mesmo nome, criadas em três dias, no mesmo computador com Windows, na Índia. Todas as 13 visitas entram direto na página do Podolatrix 2026. Hoje nenhuma tem marca de suspeita.</p>
+  <div class="wrap"><table>
+    <tr><th>Quando</th><th>Conta</th><th>Cookie</th></tr>
+    <tr><td>30/10 14:38</td><td>3</td><td>2</td></tr>
+    <tr><td>30/10 14:39</td><td>5</td><td>3</td></tr>
+    <tr><td>30/10 14:43</td><td>4</td><td>4</td></tr>
+    <tr><td>30/10 14:44</td><td>1</td><td>5</td></tr>
+    <tr><td>30/10 14:46</td><td>2</td><td>1</td></tr>
+    <tr><td>03/11 03:12</td><td>1</td><td>5</td></tr>
+    <tr><td>03/11 03:12</td><td>4</td><td>4</td></tr>
+    <tr><td>03/11 03:13</td><td>3</td><td>2</td></tr>
+  </table></div>
+  <div class="wrap"><table>
+    <tr><th>Regra</th><th class="n">Visitantes</th></tr>
+    <tr class="worst"><td>Mesma conta e mesmo hardware</td><td class="n">5</td></tr>
+    <tr class="best"><td>O certo</td><td class="n">1</td></tr>
+  </table></div>
+  <p><b>O que o caso mostra.</b> As contas são diferentes, então a regra não tem por onde juntar. É o caso que mais importa para fraude, e o desenho novo ajuda a vê-lo: são cinco combinações com o mesmo hardware, todas com visita no mesmo IP, em minutos.</p>
+  <p>Isso sugere uma terceira regra candidata: <b>mesmo hardware, mesmo IP, com menos de 30 minutos de diferença</b>. Nos cinco meses ela ligaria 41 pares de contas: 20 em computador, 13 em Android e 8 em iPhone. Não tenho como dizer quantos estão certos, porque não há gabarito. No iPhone é a mais arriscada, porque dois aparelhos do mesmo modelo no mesmo Wi-Fi têm hardware e IP iguais.</p>
+</div>
+
+<p class="note">Fontes: tabela de visitas do banco local, contas sem perfil de admin. Casos A e B: uma conta e um cookie cada; as linhas do desenho novo foram contadas pelos endereços diferentes de cada caso. Caso C: a conta com mais cookies entre os iPhones. As porcentagens por plataforma estão em visit.md.</p>
+
+</main>
+</body>
+</html>

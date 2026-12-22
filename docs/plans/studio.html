@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: Estúdio</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n { text-align: right; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; min-width: 0; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .bar { background: #1c1b19; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+  .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar .btn.ghost { background: transparent; color: #fff; border-color: #6b665e; }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .fake { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .langs span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+  .mock th, .mock td { padding: 6px 8px; }
+  .mock th { letter-spacing: 0; }
+  table.names td:first-child code { overflow-wrap: normal; }
+  .post { white-space: pre-line; font-size: 13px; background: #f7f5f0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: Estúdio</h1>
+<p class="lede">Dono, 22/12: “estudio vamos migrar”. Entre os dois estúdios de hoje, a escolha foi “Só o Studio 2”. Esta página mostra o que o Studio 2 faz, de onde tira cada dado hoje e de onde vai tirar no motor novo. <span class="tag open">Proposta, com as respostas do dono de 22/12</span></p>
+
+<h3>Respostas do dono</h3>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Resposta</th><th>O que muda</th></tr>
+  <tr><td><b>Qual estúdio migra</b></td><td><span class="tag sim">decidido 22/12</span> “Só o Studio 2”</td><td>O Studio 2 vira o Estúdio do motor novo. Três coisas ficam no projeto atual e não migram: o Estúdio antigo (“Montar”), as tabelas <code>StudioPiece</code> e <code>StudioAudio</code> e o editor do vídeo do topo dentro do Awards (seções 1 e 6)</td></tr>
+  <tr><td><b>De onde vêm os números</b></td><td><span class="tag sim">decidido 22/12</span> “studio deveria ler o kinksscore nao esta tabela” e “esses dados poderiam estar na config”</td><td>A ordem e os números da cena saem da <code>ranking_entry</code> do mês, o KinkScore. O que não faz parte do KinkScore sai da cena. A tabela <code>site_count</code> não existe: os totais dos meses fechados ficam numa chave da configuração (seção 3)</td></tr>
+</table></div>
+
+<div class="card">
+  <b>A proposta em uma tela</b>
+  <ul style="margin:8px 0 0">
+    <li>O Estúdio continua sem tabela própria. Ele lê dados e entrega vídeo e texto, e nada do que faz precisa ficar guardado. É assim hoje.</li>
+    <li>A ordem e os números da cena saem do KinkScore: a <code>ranking_entry</code> do mês, a mesma linha que o painel da anunciante, o aviso do mês e o <code>/about</code> leem (decidido, 22/12; seção 3).</li>
+    <li>Páginas vistas, visitantes, contas novas, vídeos e stories novos saem da cena. A série de 12 meses passa a ser a das visitas aos anúncios.</li>
+    <li>Nenhuma tabela nova. Os totais dos meses fechados ficam numa chave da configuração, como o <code>/sobre</code> já faz hoje.</li>
+    <li>O resto do que ele lê sai de tabelas já desenhadas: leitura da IA, links, mídias e prêmio (seção 2).</li>
+    <li>No topo do Estúdio, o admin escolhe o site e o idioma. O ranking e os números são os do site, e os textos das cenas e do post saem no idioma escolhido (seção 4).</li>
+    <li>O vídeo do topo do Awards continua saindo do Tema, como hoje.</li>
+  </ul>
+</div>
+
+<h2>1. Como é hoje</h2>
+<h3>As três ferramentas de vídeo</h3>
+<div class="wrap"><table>
+  <tr><th>Ferramenta</th><th>O que faz</th><th>Código</th><th>O que guarda</th><th>Último movimento</th><th>Motor novo</th></tr>
+  <tr><td><b>Estúdio</b><br><code>/admin/studio</code></td><td>“Montar”, uma mesa de blocos. Outros três tipos de peça foram planejados e nunca ficaram prontos</td><td class="n">~13 mil linhas</td><td><code>StudioPiece</code>: nenhuma peça salva. A biblioteca de som foi para a <code>Media</code> (8 trilhas), e a <code>StudioAudio</code> ficou com 1 linha</td><td>30/09</td><td><span class="tag nao">fica</span></td></tr>
+  <tr class="best"><td><b>Studio 2</b><br><code>/admin/studio2</code></td><td>Top 12, Novidades e Tema</td><td class="n">~12,6 mil linhas</td><td>Nada. Só lê dados, e o vídeo é baixado ou enviado ao Awards</td><td>19/12, com 16 commits desde outubro</td><td><span class="tag sim">migra</span></td></tr>
+  <tr><td><b>Editor do vídeo do topo</b><br><code>/admin/awards/[id]/studio</code></td><td>Montava o vídeo do topo de um prêmio</td><td class="n">~2,6 mil linhas</td><td>A receita no prêmio (<code>heroVideoSpec</code>)</td><td>30/09</td><td><span class="tag nao">fica</span></td></tr>
+</table></div>
+<p class="note">Nenhum código do Studio 2 usa as peças nem a biblioteca de som do Estúdio antigo.</p>
+
+<h3>O que o Studio 2 faz</h3>
+<div class="wrap"><table>
+  <tr><th>Peça</th><th>O que sai</th><th>Como escolhe quem entra</th></tr>
+  <tr><td><b>Top 12</b></td><td>Vídeo 9:16 em quatro cenas e o texto do post do X:
+    <ul style="margin:4px 0 0">
+      <li>abertura com holofote;</li>
+      <li>números do mês na rede das 12 estrelas;</li>
+      <li>os 12 com vídeo;</li>
+      <li>encerramento “Aqui o fetiche tem valor”.</li>
+    </ul></td><td>Mês fechado (o padrão) ou o mês em andamento. Ordem pelo KinksPRO Score do mês</td></tr>
+  <tr><td><b>Novidades</b></td><td>Vídeo 9:16 com quem entrou no ar no mês e o texto do post</td><td>Todos entram. Quem não tem vídeo entra com foto em câmera lenta. Ordem pelo score</td></tr>
+  <tr><td><b>Tema</b></td><td>Mural de fotos e vídeos sobre uma palavra, ou com as inscritas de um prêmio. Sai em 9:16, 16:9 ou nos dois, com o texto do post</td><td>A busca usa a leitura da IA de cada mídia. O admin liga e desliga cada pessoa e troca a mídia. O vídeo pode ir direto para o topo de um prêmio</td></tr>
+</table></div>
+<p class="note">Tudo roda no navegador do admin:</p>
+<ul class="note">
+  <li>A prévia e o MP4 saem do mesmo desenho.</li>
+  <li>A música é um arquivo do computador do admin e nunca sobe para o servidor.</li>
+  <li>O vídeo pronto é baixado.</li>
+</ul>
+<p class="note">O servidor só lê dados. A única gravação é o envio do vídeo do topo ao prêmio.</p>
+
+<h2>2. De onde ele lê, hoje e no motor novo</h2>
+<div class="wrap"><table>
+  <tr><th>Dado</th><th>Hoje</th><th>No motor novo</th><th>Onde foi decidido</th></tr>
+  <tr><td>Ordem do Top 12 e do Novidades</td><td>KinksPRO Score calculado na hora (<code>scoresDoMes</code>), uma conta só para o Top 12, o Novidades, o Tema, o <code>/sobre</code> e o aviso do dia 1º. Entram visitas, cliques em links, contatos, pessoas que curtiram, curtidas e depoimentos do mês, sem contas banidas</td><td>A posição na <code>ranking_entry</code> com <code>ranking = score_month</code>. Quem grava é o worker; o mês aberto é refeito a cada hora, e o fechado não muda mais</td><td><a href="feed.html">feed.html</a></td></tr>
+  <tr><td>Números da cena: visitas aos anúncios, cliques nos links, contatos, curtidas e depoimentos do mês</td><td>Uma consulta para cada um: <code>TrackEventSummary</code>, <code>MediaLike</code> e <code>Review</code></td><td>As partes da <code>ranking_entry</code> do mês, somadas (seção 3)</td><td><span class="tag sim">decidido 22/12</span></td></tr>
+  <tr><td>Páginas vistas e visitantes do site, kinksters e admiradores novos, vídeos e stories novos</td><td>Umami e contagens nas tabelas</td><td>Saem da cena, porque não fazem parte do KinkScore (seção 3)</td><td><span class="tag sim">decidido 22/12</span></td></tr>
+  <tr><td>Quem entrou no ar no mês (Novidades)</td><td>Conta criada no mês, com perfil aprovado e no ar</td><td>A mesma regra, com <code>user</code> e <code>ad</code></td><td><a href="account.html">account.html</a>, <a href="profile.html">profile.html</a></td></tr>
+  <tr><td>Busca do Tema</td><td><code>MediaVision</code> e um vocabulário tirado do <code>attr-registry.ts</code></td><td><code>media_analysis.option_ids</code> (serviços do catálogo reconhecidos na mídia), mais as etiquetas e a descrição em <code>media_text</code>. As chaves que o admin acrescenta à busca são opções do catálogo</td><td><a href="media.html">media.html</a>, <a href="profile.html">profile.html</a></td></tr>
+  <tr><td>Inscritas de um prêmio</td><td><code>AwardParticipant</code> e <code>AwardSubmissionMedia</code></td><td><code>award_participant</code> e <code>award_entry_media</code></td><td><a href="awards.html">awards.html</a></td></tr>
+  <tr><td>Conversão de cada mídia (ordem na troca de mídia)</td><td>A mesma conta do <code>/me/stories</code></td><td>A mesma conta de desempenho que a anunciante vê no painel dela</td><td>Painel da anunciante, ainda sem página</td></tr>
+  <tr><td>Último acesso</td><td>A maior <code>Visit.lastSeen</code> da conta</td><td>A última visita da conta</td><td><a href="visit.md">visit.md</a></td></tr>
+  <tr><td>X e Instagram, no texto do post e na escolha automática</td><td><code>PerfilURL</code>. O X tem duas chaves, <code>twitter</code> e <code>x</code>, e o código precisa juntar as duas</td><td><code>user_link</code>, com uma rede só para o X</td><td><a href="profile.html">profile.html</a></td></tr>
+  <tr><td>Fotos e vídeos de cada pessoa, e o original</td><td><code>Media</code>, com o original no R2</td><td><code>media</code> e <code>ad_media</code></td><td><a href="media.html">media.html</a></td></tr>
+</table></div>
+
+<h2>3. Os números da cena, do KinkScore</h2>
+<p>Dono, 22/12: “studio deveria ler o kinksscore nao esta tabela”. A cena dos números do Top 12 passa a ler a mesma linha que dá a ordem: a <code>ranking_entry</code> do mês (<a href="feed.html">feed.html</a>, seção 8). Cada linha guarda os pontos e as partes da conta de um anúncio. Somadas, as partes dão os números do site no mês.</p>
+<div class="wrap"><table>
+  <tr><th>Número da cena hoje</th><th>No motor novo</th></tr>
+  <tr><td>Visitas aos perfis</td><td><span class="tag sim">fica</span> soma das visitas</td></tr>
+  <tr><td>Cliques em links</td><td><span class="tag sim">fica</span> soma dos links</td></tr>
+  <tr><td>Contatos</td><td><span class="tag sim">fica</span> soma dos contatos</td></tr>
+  <tr><td>Curtidas</td><td><span class="tag sim">fica</span> soma das curtidas</td></tr>
+  <tr><td>Depoimentos</td><td><span class="tag sim">fica</span> soma dos depoimentos</td></tr>
+  <tr><td>Páginas vistas e visitantes do site</td><td><span class="tag nao">sai</span> não fazem parte do KinkScore</td></tr>
+  <tr><td>Kinksters novos e admiradores novos</td><td><span class="tag nao">sai</span> o Novidades continua mostrando quem entrou</td></tr>
+  <tr><td>Vídeos e stories novos</td><td><span class="tag nao">sai</span></td></tr>
+  <tr><td>Série de 12 meses (hoje, páginas vistas)</td><td><span class="tag talvez">muda</span> vira a série das visitas aos anúncios, mês a mês</td></tr>
+</table></div>
+<ul>
+  <li>O mês aberto é refeito pelo worker a cada hora, e o fechado não muda mais (<a href="feed.html">feed.html</a>). A atualização de hora em hora já está dentro do ranking. O Estúdio não conta nada sozinho.</li>
+  <li>Os números da cena batem com o ranking e com o painel de cada anunciante, porque saem da mesma linha.</li>
+  <li>Para a soma dar o total do site, toda anunciante com ponto no mês precisa ter linha na <code>ranking_entry</code>, não só as primeiras. Fica como regra da tabela.</li>
+  <li>As “pessoas que curtiram” não vão para a cena. Somadas, a mesma pessoa que curtiu duas anunciantes contaria duas vezes.</li>
+  <li><b>A série de 12 meses lê uma chave da configuração</b> com os totais de cada mês fechado: visitas, links, contatos, curtidas e depoimentos. É gravada uma vez, quando o mês fecha, e não muda mais. O <code>/sobre</code> faz isso hoje com os números do Umami (<code>umami.closed-months</code>). É o bastante para uma tela usada uma vez por mês.</li>
+</ul>
+
+<div class="mock">
+  <div class="site"><code>ranking_entry</code>, KinksPRO, novembro de 2026, com nomes fictícios e números inventados</div>
+  <div class="wrap"><table>
+    <tr><th>position</th><th>anúncio</th><th>points</th><th>visitas</th><th>links</th><th>contatos</th><th>pessoas</th><th>curtidas</th><th>depoim.</th></tr>
+    <tr><td>1</td><td>ana</td><td class="n">4.360</td><td class="n">2.900</td><td class="n">120</td><td class="n">90</td><td class="n">40</td><td class="n">310</td><td class="n">6</td></tr>
+    <tr><td>2</td><td>bia</td><td class="n">3.780</td><td class="n">2.400</td><td class="n">95</td><td class="n">110</td><td class="n">35</td><td class="n">260</td><td class="n">3</td></tr>
+    <tr><td>3</td><td>carla</td><td class="n">3.190</td><td class="n">2.100</td><td class="n">60</td><td class="n">70</td><td class="n">30</td><td class="n">280</td><td class="n">4</td></tr>
+    <tr><td>…</td><td>…</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td colspan="3"><b>Soma de todas as linhas</b></td><td class="n"><b>240.100</b></td><td class="n"><b>4.870</b></td><td class="n"><b>9.320</b></td><td class="n">—</td><td class="n"><b>5.240</b></td><td class="n"><b>64</b></td></tr>
+  </table></div>
+  <p class="note">As 12 primeiras linhas dão o Top 12. A linha da soma dá a cena dos números. Pontos = visitas + links × 2 + contatos × 5 + pessoas × 10 + curtidas + depoimentos × 10.</p>
+</div>
+
+<h3>O <code>/about</code> fica para depois</h3>
+<p>Hoje o <code>/sobre</code> também mostra páginas vistas e visitantes do site, vindos do Umami. Eles ficam na memória, com o mês fechado guardado na <code>SystemConfig</code>. Isso não é do Estúdio, e fica para quando chegarmos no <code>/about</code> (<a href="content.html">content.html</a>). Lá deve valer o mesmo: o mês em andamento na memória, refeito a cada hora, e os meses fechados numa chave da configuração.</p>
+
+<h2>4. Sites e idiomas</h2>
+<p>Hoje está tudo em português, e só para o KinksPRO:</p>
+<ul>
+  <li>Os textos das cenas e do post estão escritos no código.</li>
+  <li>O link do post é fixo em kinkspro.com.</li>
+  <li>O mês vira à meia-noite de São Paulo.</li>
+</ul>
+<p><b>Proposta:</b></p>
+<ul>
+  <li>No topo do Estúdio, o admin escolhe o site e o idioma.
+    <ul>
+      <li>O ranking, os números e as pessoas são os do site.</li>
+      <li>Os textos saem no idioma escolhido.</li>
+    </ul>
+  </li>
+  <li>Os textos das cenas, do post e os nomes dos meses vão para os arquivos de tradução, como os das outras telas. As linhas da abertura do Tema continuam editáveis na hora.</li>
+  <li>A frase do encerramento (“Aqui o fetiche tem valor”) é sua. Nos outros idiomas, a tradução passa por você antes de valer.</li>
+  <li>O link do post leva ao site no idioma do post: kinkspro.com em português, kinkspro.com/en em inglês.</li>
+  <li>Os números são escritos do jeito de cada idioma: “850 mil” em português, “850K” em inglês.</li>
+  <li>O mês vira no fuso do site.</li>
+</ul>
+
+<div class="mock">
+  <div class="site">Estúdio · Top 12 · exemplo com nomes fictícios</div>
+  <div class="bar"><span>Top 12 · Novembro de 2026</span><span><span class="btn">KinksPRO ▾</span> <span class="btn">Português ▾</span></span></div>
+  <div class="grid2">
+    <div>
+      <p class="note" style="margin:10px 0 0">Português</p>
+      <div class="post">Parabéns aos TOP de Novembro🎄
+
+Liga o som 🔊 e acesse ➡️https://kinkspro.com
+
+Ana @ana
+Bia
+Carla @carla</div>
+    </div>
+    <div>
+      <p class="note" style="margin:10px 0 0">English</p>
+      <div class="post">Congrats to November's TOP🎄
+
+Turn the sound on 🔊 and visit ➡️https://kinkspro.com/en
+
+Ana @ana
+Bia
+Carla @carla</div>
+    </div>
+  </div>
+  <p class="note">Bia entra só com o nome porque não tem X cadastrado, como hoje: mencionar um @ errado marca outra pessoa. O Top de novembro sai em dezembro, por isso a árvore no lugar do troféu.</p>
+</div>
+
+<h2>5. Endereços e código</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><code>/admin/studio2</code> (capa)</td><td><code>/admin/studio</code></td></tr>
+  <tr><td><code>/admin/studio2/top</code></td><td><code>/admin/studio/top</code></td></tr>
+  <tr><td><code>/admin/studio2/news</code></td><td><code>/admin/studio/newcomers</code></td></tr>
+  <tr><td><code>/admin/studio2/theme</code></td><td><code>/admin/studio/theme</code></td></tr>
+</table></div>
+<p class="note">O admin não ganha redirecionamento: os endereços antigos não existem no projeto novo.</p>
+
+<h3>Peças emprestadas de outros módulos</h3>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td>Gravador de vídeo em <code>features/awards/lib/hero-reel-encode</code>, o mesmo do editor antigo do vídeo do topo</td><td><code>video-encoder</code>, dentro do Estúdio</td></tr>
+  <tr><td>mediabunny: os tipos vêm do pacote, mas o que roda é uma cópia mais antiga em <code>public/libs</code>. A cópia pede <code>bitrate</code> onde o tipo diz <code>quality</code></td><td>Uma versão só, a do pacote</td></tr>
+  <tr><td>Música em <code>features/news/lib/trilha</code></td><td><code>music-track</code>, dentro do Estúdio. Continua lendo um arquivo do computador</td></tr>
+  <tr><td>@ do X em <code>features/news/lib/x-handle</code>, juntando <code>twitter</code> e <code>x</code></td><td>Lê a <code>user_link</code></td></tr>
+  <tr><td>Vocabulário da busca em <code>features/awards/lib/poster-vocab</code>, tirado do <code>attr-registry.ts</code></td><td>As opções do catálogo</td></tr>
+  <tr><td>Conversão em <code>lib/stories/media-performance</code></td><td>A conta de desempenho da mídia</td></tr>
+  <tr><td>Envio do vídeo do topo em <code>features/awards/lib/hero-video-upload</code></td><td>O envio de mídia do Awards</td></tr>
+</table></div>
+<p>Regras medidas hoje que viram testes no motor novo:</p>
+<ul>
+  <li>A prévia e o MP4 saem da mesma função de desenho.</li>
+  <li>No Tema:
+    <ul>
+      <li>toda pessoa escolhida aparece;</li>
+      <li>o mesmo vídeo não fica duas vezes na tela;</li>
+      <li>ninguém sai antes de duas pausas inteiras.</li>
+    </ul>
+  </li>
+  <li>Número no vídeo fica parado e grande o bastante para ler.</li>
+</ul>
+<p>As telas do Estúdio passam para os componentes da frente de telas, como o resto do admin.</p>
+
+<h2>6. Migração</h2>
+<ul>
+  <li>Nenhum dado do Estúdio migra, porque hoje ele não guarda nada.</li>
+  <li>Ficam para trás:
+    <ul>
+      <li>as tabelas <code>StudioPiece</code> (0 linhas) e <code>StudioAudio</code> (1 linha);</li>
+      <li>as 8 trilhas de som do Estúdio antigo na <code>Media</code>;</li>
+      <li>o Estúdio antigo;</li>
+      <li>o editor do vídeo do topo do Awards e a receita <code>heroVideoSpec</code> (<a href="awards.html">awards.html</a>, seção 5).</li>
+    </ul>
+  </li>
+  <li>Os vídeos do topo já enviados ao prêmio migram com o Awards.</li>
+  <li><b>A série de 12 meses precisa do passado.</b> O script de migração grava na chave da configuração os totais dos 12 meses fechados antes da virada. Eles saem do resumo por perfil e dia de hoje, que tem 23 meses (desde fevereiro de 2025), e das curtidas e dos depoimentos. Sem isso, o primeiro Top 12 depois da virada não teria a série.</li>
+  <li><b>Teste:</b> refeito no motor novo, o Top 12 de novembro de 2026 sai com as mesmas 12 pessoas e na mesma ordem. Os números da cena batem com a soma do KinkScore de novembro calculado hoje.</li>
+</ul>
+
+<h2>7. Em aberto</h2>
+<ul>
+  <li><b>Páginas vistas e visitantes do <code>/about</code></b>: ficam para a frente do <code>/about</code>, do mesmo jeito (mês em andamento na memória, meses fechados numa chave da configuração). <span class="tag open">Para depois</span></li>
+</ul>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li><code>src/app/(fast)/admin/studio2/</code>: <code>page.tsx</code>, <code>top/page.tsx</code>, <code>news/page.tsx</code>, <code>theme/actions.ts</code>, <code>post.ts</code>, <code>estudios.ts</code>, <code>cenas.ts</code>, <code>dados.ts</code></li>
+  <li><code>src/features/studio/</code> e <code>src/app/(fast)/admin/studio/</code> (Estúdio antigo; tipos de peça em <code>lib/registro.ts</code>)</li>
+  <li><code>src/core/prisma/schema.prisma</code>, modelos <code>StudioPiece</code> e <code>StudioAudio</code> (linhas 3113 a 3213)</li>
+  <li><code>src/lib/analytics/umami-sobre.ts</code>, <code>src/app/(fast)/sobre/_lib/read.ts</code>, <code>src/instrumentation-node.ts</code>, <code>src/lib/track/summary.ts</code> e <code>src/lib/track/kink-score.ts</code></li>
+  <li>Banco local, espelho de produção, em 22/12: <code>StudioPiece</code> 0, <code>StudioAudio</code> 1, trilhas de som do sistema na <code>Media</code> 8</li>
+  <li><code>git log</code> das três pastas</li>
+  <li><a href="feed.html">feed.html</a>, <a href="interaction.html">interaction.html</a>, <a href="media.html">media.html</a>, <a href="profile.html">profile.html</a>, <a href="account.html">account.html</a>, <a href="visit.md">visit.md</a>, <a href="awards.html">awards.html</a></li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: cobrança e o que vender</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .opt { border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:6px 0; font-size:14px; display:flex; justify-content:space-between; gap:12px; }
+  .opt.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .kpi { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin:8px 0; }
+  .kpi div { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .kpi b { display:block; font-size:20px; }
+  .kpi span { font-size:12px; color: var(--muted); }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: cobrança e o que vender</h1>
+<p class="lede">Pesquisa de 22/12 a pedido do dono: “gostaria de continuar oferecendo serviços gratuitos para manter os anúncios ativos, mas quero pensar em serviços ou produtos adicionais que podemos vender para os anunciantes”. <span class="tag open">Para pensar, nada decidido</span></p>
+
+<h2>1. Como os sites do ramo cobram</h2>
+<p class="note">Os três maiores no segmento “Acompanhantes” do Reclame Aqui são Fatal Model, Skokka e Photo Acompanhantes. Os sites bloqueiam leitura automática; li o que estava aberto (páginas do próprio site, textos das empresas no Reclame Aqui, imprensa). Nenhum publica os valores fora da área logada.</p>
+<div class="wrap"><table>
+  <tr><th>Site</th><th>Anúncio básico</th><th>O que vende</th></tr>
+  <tr><td><b>Fatal Model</b><br><span class="note">o maior do Brasil</span></td>
+      <td>Grátis: fotos, vídeos e stories, verificação por documento e mídia de comparação. Em 2024, 64% dos anúncios eram grátis (32 mil)</td>
+      <td>
+        <ul style="margin:0;padding-left:18px">
+          <li><b>A ordem da lista é vendida por pontos:</b> planos e pacotes de pontos (detalhe abaixo)</li>
+          <li>Troca de cidade: um voucher pago por troca (R$ 120 em 2024)</li>
+          <li>Em 2024 a imprensa citava gasto de até R$ 494,90 por mês, troca de nome paga e “esconder a idade” pago. O “esconder a idade” acabou em 03/09/2026</li>
+        </ul>
+        Os termos dizem que a plataforma é grátis, que não cobra sobre o que acontece entre as pessoas e que os planos premium são opcionais.<br>
+        <b>Também cobra de quem procura</b> (tabela abaixo).<br>
+        <span class="note">Outra frente: a Fatal Fans, venda de conteúdo com marca separada. Escala dita pela empresa: 50 mil anunciantes ativos e R$ 70 milhões de faturamento em 2023, e projeção de R$ 180 a 200 milhões em 2026.</span>
+      </td></tr>
+  <tr><td><b>Skokka</b></td>
+      <td>Grátis, com verificação por vídeo e álbum de fotos para todos</td>
+      <td>
+        <ul style="margin:0;padding-left:18px">
+          <li>Promoções pagas com créditos: TOP, Supertop, Highlight e etiqueta “novidade”</li>
+          <li><b>Verificação destacada</b> (moldura azul e faixa de verificado): só junto com o TOP. Todos são verificados, e só quem paga tem a verificação em destaque</li>
+        </ul>
+        Ninguém troca de cidade: apaga o anúncio e cria outro, e a promoção já paga se perde. É proibido vender conteúdo e pôr link para OnlyFans, Telegram e afins.
+      </td></tr>
+  <tr><td><b>SimpleEscort</b><br><span class="note">empresa espanhola</span></td>
+      <td>Grátis, com limite de anúncios por dia e verificação de identidade antes do primeiro</td>
+      <td>
+        <ul style="margin:0;padding-left:18px">
+          <li><b>Turbo e Super Turbo</b>: o anúncio sobe ao topo nas faixas de horário escolhidas (manhã, tarde, noite, madrugada), de 1 a 7 dias, com desconto para mais dias. O Super Turbo tem também foto dupla de capa, etiqueta e cor. A promessa é de 3 a 20 vezes mais contatos</li>
+          <li><b>Créditos</b> em pacotes</li>
+          <li><b>Conta PRO</b> mensal, “o valor de alguns cafés”: dobro de anúncios grátis, aprovação mais rápida e posição melhor, duplicar anúncio, selo PRO, calendário com a hora em que o anúncio vai subir, até 30% de desconto em créditos, envio de créditos para outra conta, estatística de visitas (só no PRO) e suporte por WhatsApp</li>
+        </ul>
+      </td></tr>
+  <tr><td><b>Photo Acompanhantes</b>, <b>GP Acompanhantes</b></td>
+      <td>Pago para ficar no ar</td>
+      <td>Só por relatos em reclamações, sem conferir: na GP, a empresa respondeu que só anúncio pago fica ativo; na Photo, uma anunciante fala em R$ 300 a cada 15 dias. Os sites pedem verificação contra robô e não abriram.</td></tr>
+  <tr><td><b>LeoList</b><br><span class="note">Canadá, referência de fora</span></td>
+      <td>Classificado com seções grátis</td>
+      <td>
+        <ul style="margin:0;padding-left:18px">
+          <li>“Page1”: sobe sozinho antes de sair da primeira página</li>
+          <li>Repostagem agendada</li>
+          <li>Anúncio verificado: verificar é grátis</li>
+          <li>Destaque por categoria e região</li>
+          <li>Banner na lateral, na capa e no rodapé, sob consulta</li>
+        </ul>
+        Paga-se com Bitcoin ou vale-presente, e toda compra é final.
+      </td></tr>
+</table></div>
+<p class="note">Não abriram (bloqueio de leitura automática): Eros, Slixa, Tryst, AdultWork, o site da Skokka e o da Photo. Fontes no fim da página.</p>
+
+<h3>Como a Fatal Model vende a posição</h3>
+<p class="note">Central de ajuda da Fatal Model, coleção “Planos, assinaturas e desempenho do anúncio”, lida em 22/12/2026. Os valores só aparecem no painel de quem anuncia.</p>
+<p><b>A regra:</b> a posição na lista da cidade é a soma dos pontos ativos. Quem tem mais pontos aparece mais acima.</p>
+<ul>
+  <li>Os pontos vêm dos planos e de pacotes de pontos comprados à parte.</li>
+  <li>Planos se somam: comprar um plano por cima do outro soma os pontos.</li>
+  <li>Um simulador mostra os pontos das outras anunciantes da região e em que posição ela ficaria, inclusive numa cidade para onde vai viajar.</li>
+  <li>O anúncio grátis fica abaixo de todos os que têm pontos.</li>
+</ul>
+<div class="wrap"><table>
+  <tr><th>Produto</th><th>Pontos</th><th>O que mais dá</th><th>Duração</th></tr>
+  <tr><td><b>Subir Agora</b></td><td>4.000</td><td>Topo nas horas escolhidas. Só pode comprar quem está com os outros planos ativos (menos na primeira compra)</td><td>1 a 5 horas</td></tr>
+  <tr><td><b>Super Top</b></td><td>2.000</td><td>Card diferente, fotos e vídeos navegáveis direto na lista, descrição maior</td><td>em dias</td></tr>
+  <tr><td><b>Top</b></td><td>1.000</td><td>Card maior na lista</td><td>em dias (ex.: 7)</td></tr>
+  <tr><td><b>Diamante</b></td><td>500</td><td>O anúncio aparece como recomendação <b>dentro do perfil de outras anunciantes</b> da cidade</td><td>3, 7 ou 30 dias, ou mensal com desconto a partir do 2º mês</td></tr>
+  <tr><td><b>Telefone na Listagem</b></td><td>200</td><td>Botão verde de WhatsApp no card da lista, sem abrir o perfil</td><td>3, 7 ou 30 dias, ou mensal</td></tr>
+  <tr><td><b>Pontos avulsos</b></td><td>pacotes</td><td>Só pontos, sem mudar o card</td><td>3, 7 ou 30 dias</td></tr>
+</table></div>
+<ul>
+  <li><b>Telefone:</b> até pouco tempo, o número só aparecia todos os dias para quem tinha 1.000 pontos. A regra caiu; hoje aparece no perfil para todos.</li>
+  <li><b>O que é grátis para quem anuncia:</b> a aba Desempenho (visitas e cliques no telefone) e o simulador.</li>
+  <li><b>Regras da compra:</b>
+    <ul>
+      <li>o prazo corre mesmo com o perfil desativado;</li>
+      <li>não há troca de plano pagando a diferença;</li>
+      <li>devolução só pelo suporte, caso a caso;</li>
+      <li>a troca de cidade pede localização do aparelho e reconhecimento facial.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>A Fatal Model também cobra de quem procura</h3>
+<p class="note">Página de planos para clientes (<code>fatalmodel.com/consumer/plans</code>), lida em 22/12/2026. A página promete que o nome da empresa não aparece na fatura.</p>
+<div class="wrap"><table>
+  <tr><th>Plano</th><th>O que dá</th><th>Valores</th></tr>
+  <tr><td><b>Basic</b></td><td>Fotos e vídeos das anunciantes sem publicidade no meio. Quem não paga vê publicidade</td><td>Pix: R$ 8,90 por 180 dias · cartão: R$ 1,99 por mês</td></tr>
+  <tr><td><b>Premium</b><br><span class="note">“recomendado”</span></td><td>Tudo do Basic, mais:
+    <ul style="margin:0;padding-left:18px">
+      <li>contato de “acompanhantes exclusivos”</li>
+      <li>fotos e vídeos sem limite</li>
+      <li><b>escrever avaliação</b></li>
+      <li>histórico de anúncios vistos</li>
+      <li>etiqueta de novidade na cidade</li>
+      <li>listas de favoritos</li>
+    </ul></td>
+    <td>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>Pix sem cadastro: R$ 4,99 por 24 horas</b></li>
+        <li>30 dias: R$ 10,99 na primeira compra (R$ 5,99 no cartão), depois renova por R$ 39,90</li>
+        <li>90 dias: R$ 79,90 (Pix ou boleto)</li>
+      </ul></td></tr>
+  <tr><td><b>Black</b></td><td>Tudo do Premium, mais:
+    <ul style="margin:0;padding-left:18px">
+      <li>as avaliações dele com mais peso e com o selo Fatal Black</li>
+      <li>perfil de “cliente Black” que as anunciantes veem (ele escolhe se mostra)</li>
+      <li>suporte prioritário</li>
+    </ul></td><td>R$ 119,90 por mês, no cartão</td></tr>
+</table></div>
+
+<h2>2. O que se repete</h2>
+<ul>
+  <li><b>Anúncio grátis, visibilidade paga.</b> É o modelo dos três maiores. Cobrar para ficar no ar sobrou nos menores.</li>
+  <li><b>No maior, a lista inteira é um leilão.</b> Na Fatal Model a ordem é a soma dos pontos comprados, e quem não paga fica embaixo. Na SimpleEscort e na Skokka, o pago fica no topo e o resto segue a ordem normal.</li>
+  <li><b>Visibilidade em três formas:</b>
+    <ul>
+      <li><i>subir</i>: topo da lista, às vezes na hora escolhida;</li>
+      <li><i>aparência</i>: cor, moldura, etiqueta, foto dupla;</li>
+      <li><i>lugar</i>: destaque numa cidade e numa categoria.</li>
+    </ul>
+  </li>
+  <li><b>Dois jeitos de pagar:</b> créditos pré-pagos, com desconto por pacote, e assinatura mensal. A assinatura vende ferramentas (estatística, duplicar anúncio, agenda, suporte), não só visibilidade.</li>
+  <li><b>Verificar é grátis em todos.</b> Um deles vende a verificação <i>em destaque</i>.</li>
+  <li><b>O maior cobra dos dois lados.</b> A Fatal Model vende ao cliente:
+    <ul>
+      <li>ver sem publicidade;</li>
+      <li>contatos “exclusivos”;</li>
+      <li>escrever avaliação;</li>
+      <li>histórico e favoritos;</li>
+      <li>status de cliente.</li>
+    </ul>
+    A porta de entrada é uma compra de impulso: 24 horas por R$ 4,99 no Pix, sem cadastro, com cobrança discreta.</li>
+  <li><b>As reclamações mais comuns:</b>
+    <ul>
+      <li>“paguei e não vi resultado”;</li>
+      <li>não dá para saber em que posição se está perto de quem não paga;</li>
+      <li>a taxa de troca de cidade pesa em quem viaja;</li>
+      <li>o que foi pago se perde quando o anúncio é removido ou a conta é bloqueada.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>3. O que já damos de graça e os outros cobram</h2>
+<div class="wrap"><table>
+  <tr><th>Nosso, grátis hoje</th><th>Quem cobra algo parecido</th></tr>
+  <tr><td>Números (<code>/me/metrics</code>): visitas, cliques, contatos, posição no mês</td><td>SimpleEscort: estatística de visitas só na conta PRO. Na Fatal Model também é grátis</td></tr>
+  <tr><td>Agenda de viagens: o anúncio aparece na cidade de destino nas datas da viagem</td><td>Fatal Model: voucher pago por troca de cidade. Skokka: apagar e criar outro anúncio</td></tr>
+  <tr><td>Sobe quem posta mídia nova</td><td>SimpleEscort e Skokka vendem a subida</td></tr>
+  <tr><td>Verificação por documento e vídeo, com selo para todos</td><td>Skokka vende o destaque da verificação</td></tr>
+  <tr><td>Artes de divulgação, moldura de story, página de links (<code>altmodel.bio</code>)</td><td>Nenhum dos que li tem</td></tr>
+</table></div>
+<p>Isso é argumento para a anunciante vir e ficar. A proposta é <b>não tirar nada disso do grátis</b> e vender só o que for novo.</p>
+
+<h2>4. Ideias para vender</h2>
+<div class="wrap"><table>
+  <tr><th>#</th><th>Ideia</th><th>Como seria</th><th>Opinião</th></tr>
+  <tr><td colspan="4" class="note"><b>Visibilidade</b></td></tr>
+  <tr><td>1</td><td><b>Destaque pago</b></td><td>Faixa da home e topo do feed por cidade e filtro, com vagas contadas e marcado como destaque. Já desenhado na <a href="feed.html">seção 7 do feed.html</a></td><td><span class="tag sim">Recomendo, primeiro</span></td></tr>
+  <tr><td>2</td><td><b>Destaque da viagem</b></td><td>Durante a viagem, o anúncio fica no bloco “Em destaque” da cidade de destino. A viagem continua grátis; o destaque dela é que é pago. É o mesmo produto do 1, com o lugar e as datas vindos da viagem</td><td><span class="tag sim">Recomendo</span></td></tr>
+  <tr><td>3</td><td>Vender a ordem da lista</td><td>Como os pontos da Fatal Model ou o Turbo: quem paga sobe na lista normal, por horas ou dias</td><td><span class="tag nao">Não recomendo</span> quebra o “sobe quem posta”, que é justo e é o que mais traz visita. Vira leilão entre anunciantes e é a origem do “paguei e não vi resultado”. O pago fica num bloco à parte, marcado</td></tr>
+  <tr><td>4</td><td>Card mais rico</td><td>Para quem tem destaque pago: card maior, fotos e vídeos navegáveis no próprio card (como o Super Top)</td><td><span class="tag talvez">Talvez</span> só dentro do bloco “Em destaque”, marcado, sem parecer selo de verificado</td></tr>
+  <tr><td>4b</td><td>Contato no card</td><td>Botão de WhatsApp no card do feed, sem abrir o anúncio (como o Telefone na Listagem)</td><td><span class="tag talvez">Talvez</span> tira a visita do anúncio, que é onde contamos o interesse; e o contato direto pode ser mais útil grátis para todos</td></tr>
+  <tr><td>4c</td><td>Aparecer no anúncio das outras</td><td>Recomendação paga dentro do anúncio de outra anunciante da cidade (como o Diamante)</td><td><span class="tag nao">Não recomendo</span> o anúncio é dela; pôr concorrente pago ali tira cliente de quem também anuncia aqui</td></tr>
+  <tr><td colspan="4" class="note"><b>Ferramentas, numa assinatura mensal (“Pro”)</b></td></tr>
+  <tr><td>5</td><td><b>Números a mais</b></td><td>O básico de hoje fica grátis. O Pro soma: de onde vêm as visitas (plano já salvo em 06/11), horários em que procuram por ela, comparação com a média da cidade e do filtro</td><td><span class="tag sim">Recomendo</span></td></tr>
+  <tr><td>6</td><td><b>Postagem automática</b></td><td>Agendar story e, se ela quiser, deixar o site postar sozinho do acervo dela, no melhor horário, usando a subida do dia. Ideia do dono, 22/12; detalhada na seção 10</td><td><span class="tag sim">Recomendo, com os freios da seção 10</span></td></tr>
+  <tr><td>7</td><td>Mais espaço</td><td>Mais vídeos, vídeos mais longos ou em qualidade maior. Tem custo real de armazenamento e de conversão de vídeo</td><td><span class="tag talvez">Talvez</span></td></tr>
+  <tr><td>8</td><td>Suporte mais rápido</td><td>Resposta em menos tempo no chamado</td><td><span class="tag talvez">Talvez</span> denúncia e moderação nunca dependem de pagar</td></tr>
+  <tr><td colspan="4" class="note"><b>Serviços e produtos</b></td></tr>
+  <tr><td>9</td><td>Kit de divulgação a mais</td><td>Artes extras, modelos exclusivos da página de links, vídeo curto de divulgação montado com as mídias dela</td><td><span class="tag talvez">Talvez</span></td></tr>
+  <tr><td>10</td><td>Ensaio com fotógrafo parceiro</td><td>Indicação de fotógrafos e vídeo por cidade, com comissão</td><td><span class="tag talvez">Talvez, mais tarde</span></td></tr>
+  <tr><td colspan="4" class="note"><b>Receita que não vem da anunciante</b></td></tr>
+  <tr><td>11</td><td><b>Anúncio de empresas</b></td><td>Motéis (o guia de motéis já existe), sex shops, casas e clubes: destaque no guia e espaço marcado como publicidade no site</td><td><span class="tag sim">Recomendo</span> traz receita sem cobrar de quem anuncia</td></tr>
+  <tr><td>12</td><td>Venda de conteúdo</td><td>Como a Fatal Fans: a anunciante vende foto e vídeo pelo site</td><td><span class="tag nao">Não agora</span> é quase outra empresa: dinheiro de terceiros passando pelo site, estorno, idade de quem compra. A Skokka proíbe</td></tr>
+  <tr><td colspan="4" class="note"><b>Quem procura (o que a Fatal Model faz)</b></td></tr>
+  <tr><td>13</td><td>Ver sem publicidade</td><td>Só existe se houver publicidade de empresas (ideia 11): quem paga não vê</td><td><span class="tag talvez">Talvez, junto com a 11</span></td></tr>
+  <tr><td>14</td><td>Cliente Pro</td><td>Coisas novas para quem procura, como alerta de anunciante nova na cidade antes dos outros e listas de favoritos com nome</td><td><span class="tag talvez">Talvez</span> sem tirar do grátis o que já foi desenhado: seguir, curtir e o aviso da cidade principal</td></tr>
+  <tr><td>15</td><td>Avaliar só pagando</td><td>Escrever depoimento passa a exigir plano</td><td><span class="tag nao">Não recomendo</span> o depoimento conta no KinkScore (×10). Pagar para avaliar põe dinheiro dentro do ranking</td></tr>
+  <tr><td>16</td><td>Selo de cliente</td><td>Como o “cliente Black”: a anunciante vê que ele é assinante</td><td><span class="tag nao">Não como compra</span> o que a anunciante quer saber é se o cliente é confiável. Isso vem de verificação e de denúncia, não de pagamento; vale como ideia à parte, grátis</td></tr>
+  <tr><td>17</td><td>Contato só para quem paga</td><td>Algumas anunciantes mostram o contato só a assinantes</td><td><span class="tag nao">Não agora</span> diminui o alcance dela e põe o site entre os dois</td></tr>
+</table></div>
+
+<h3>Nunca vender</h3>
+<ul>
+  <li><b>A verificação ou o selo de verificado.</b> A confiança do cliente é o que dá valor ao resto.</li>
+  <li><b>Posição nos rankings e nos Awards:</b> KinkScore, Top da Semana e votos não mudam com pagamento.</li>
+  <li><b>Taxa para trocar cidade, nome ou idade.</b> É a maior fonte de reclamação no ramo, e para nós a viagem já resolve a cidade.</li>
+  <li><b>Moderação mais branda</b> para quem paga.</li>
+</ul>
+
+<h2>5. Como cobrar</h2>
+<div class="wrap"><table>
+  <tr><th>Forma</th><th>Prós</th><th>Contras</th><th>Opinião</th></tr>
+  <tr><td><b>Compra avulsa por Pix</b><br>cada destaque pago na hora</td><td>Simples; o Pix é o que todo mundo usa; sem saldo parado</td><td>Paga-se a cada compra</td><td><span class="tag sim">Recomendo para começar</span></td></tr>
+  <tr><td>Créditos pré-pagos</td><td>Desconto por pacote; compra rápida depois</td><td>Saldo parado: precisa de regra para devolver, vencer e o que acontece com conta bloqueada (reclamação comum da Skokka)</td><td><span class="tag nao">Não agora</span></td></tr>
+  <tr><td>Assinatura mensal</td><td>Receita que se repete; combina com o Pro (ideias 5 a 8)</td><td>Renovação automática, cancelamento e cobrança recorrente</td><td><span class="tag talvez">Quando houver o Pro</span></td></tr>
+</table></div>
+<p><b>Cobrança discreta:</b> o nome que aparece na fatura e no Pix não pode entregar o site, para quem anuncia e para quem procura. A Fatal Model usa isso como argumento de venda.</p>
+<p><b>Relatório de cada compra:</b> no fim do destaque, ela vê visitas, cliques e contatos do período, perto das duas semanas antes. Isso responde à reclamação mais comum do ramo (“paguei e não vi resultado”) e usa números que já contamos.</p>
+
+<h3>Exemplo: destacar uma viagem</h3>
+<p class="note">Valores e números ilustrativos. Nome fictício.</p>
+<div class="grid2">
+<div class="card mock">
+  <div class="site">KINKSPRO · /me · AGENDA DE VIAGENS</div>
+  <div style="font-weight:700;font-size:15px">Destacar sua viagem a Curitiba</div>
+  <div class="note">12/01 a 15/01 · você aparece no topo do feed de Curitiba, no bloco “Em destaque”</div>
+  <div class="opt on"><span>A viagem inteira (4 dias)</span><b>R$ xx</b></div>
+  <div class="opt"><span>Só o fim de semana (2 dias)</span><b>R$ xx</b></div>
+  <div class="note">Vagas em Curitiba nessas datas: 2 de 3 livres</div>
+  <div style="margin-top:10px"><span class="btn main">Pagar com Pix</span></div>
+  <p class="note" style="margin-top:10px">O destaque aparece marcado como destaque, acima da lista normal. Não muda sua posição no KinkScore nem no Top da Semana.</p>
+</div>
+<div class="card mock">
+  <div class="site">KINKSPRO · /me · RELATÓRIO DO DESTAQUE</div>
+  <div style="font-weight:700;font-size:15px">bia · topo do feed em Curitiba</div>
+  <div class="note">12/01 a 15/01 · perto dos 4 dias antes da viagem</div>
+  <div class="kpi">
+    <div><b>184</b><span>visitas (antes: 61)</span></div>
+    <div><b>39</b><span>cliques nos links (antes: 12)</span></div>
+    <div><b>14</b><span>contatos (antes: 4)</span></div>
+  </div>
+  <div class="note">Seu card apareceu 2.310 vezes no bloco “Em destaque”.</div>
+</div>
+</div>
+
+<h2>6. O que isso pede do motor</h2>
+<ul>
+  <li><b>Produto, compra e pagamento</b>: o que está à venda por site (tipo, duração, valor), a compra de cada pessoa (situação, valor, quando foi paga, devolução) e a confirmação do Pix. O <code>highlight</code> do feed já tem a coluna para apontar a compra.</li>
+  <li><b>O relatório da compra</b> lê os mesmos números do <code>/me/metrics</code>, recortados pelo período e pelo lugar do destaque.</li>
+  <li><b>Anúncio de empresas</b> (ideia 11) usa o guia de motéis e os parceiros: um destaque com a empresa no lugar do anúncio.</li>
+</ul>
+
+<h2>7. Em aberto</h2>
+<ul>
+  <li><b>Meio de pagamento</b> que aceite o ramo adulto: muitos intermediários de Pix e cartão recusam. É a primeira coisa a confirmar antes de desenhar a compra.</li>
+  <li><b>Valores</b> de cada produto: testar com poucas vagas e ajustar.</li>
+  <li><b>Os dois sites:</b> se o Dose VIP vende os mesmos produtos, e se a compra num site vale no outro.</li>
+  <li><b>Cobrar de quem procura:</b> se entra, e quando. Hoje a maior parte de quem procura não tem conta. Uma compra de 24 horas sem cadastro, como a da Fatal Model, funciona sem conta, mas ainda assim precisa de um jeito de lembrar quem pagou.</li>
+  <li><b>Pontos jurídicos</b> da cobrança: na <a href="legal.html">página jurídica</a>.</li>
+</ul>
+
+<h2>8. Limite de story para quem é grátis</h2>
+<p class="lede">Ideia do dono, 22/12: “para quem é grátis podemos limitar para 1 story por dia”. <span class="tag open">Em discussão</span></p>
+<p>Hoje, publicar ou republicar um story muda o <code>lastMediaAt</code> do anúncio (<code>publicarMedia.ts</code>), e o feed ordena por ele. Então limitar story é também limitar quantas vezes o anúncio sobe.</p>
+
+<h3>Como é hoje</h3>
+<p class="note">Publicações de story (novas e republicações) nos 30 dias até 22/12.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Número</th></tr>
+  <tr><td>Publicações</td><td>11.972, de 249 anunciantes: 2.862 novas e <b>9.110 republicações (76%)</b></td></tr>
+  <tr><td>Dias com publicação (anunciante × dia)</td><td>2.219: com 1 publicação, 837; com 2, 392; de 3 a 5, 438; 6 ou mais, 552. O recorde é 81 num dia</td></tr>
+  <tr><td>Concentração</td><td>as 10 que mais publicam fazem 51% de tudo, e as 25 primeiras, 73%. A anunciante do meio publica 1,6 por dia em que posta</td></tr>
+  <tr><td>As 8 que mais publicam</td><td>mais de 10 por dia, <b>96% republicação</b>, uma a cada 18 minutos (mediana). Ficam no topo do feed o dia todo</td></tr>
+  <tr><td>Quem está começando</td><td>114 anunciantes estrearam em 90 dias; 60 publicaram mais de 1 no primeiro dia (mediana 2)</td></tr>
+</table></div>
+<p>A regra “sobe quem posta” já virou “sobe quem republica a cada 18 minutos”. Isso é um problema hoje, com ou sem cobrança, e a ideia do limite resolve. O que muda entre as opções é <b>o que se limita</b>.</p>
+
+<h3>As opções</h3>
+<div class="wrap"><table>
+  <tr><th>Opção</th><th>Como fica</th><th>O que corta</th><th>Ponto fraco</th></tr>
+  <tr><td><b>A. 1 story por dia</b><br>(a ideia como veio)</td><td>Quem é grátis publica 1 story por dia, novo ou republicado. O pago publica mais</td><td>81% das publicações (9.753 de 11.972). 183 das 249 anunciantes passaram de 1 em algum dia, e 1.289 stories novos não teriam entrado</td><td>Corta conteúdo novo, que é o que o cliente vem ver. A novata levaria 15 dias para encher a vitrine (o começo completo da seção 9 resolve isso). E se cada story pago sobe o anúncio, é vender a ordem da lista (ideia 3)</td></tr>
+  <tr class="best"><td><b>B. 1 subida por dia</b></td><td>Story novo continua livre. Só a primeira publicação do dia sobe o anúncio no feed; as outras entram na vitrine e na home sem mexer na ordem. Vale para todos, pagando ou não</td><td>Só as subidas repetidas, que são quase tudo das 8 que republicam a cada 18 minutos</td><td>A cobrança não vem do limite; vem do destaque e do Pro (mais vagas na vitrine, ideia 7)</td></tr>
+  <tr><td><b>C. 1 republicação por dia</b></td><td>Story novo livre e sobe; republicar, só 1 vez por dia no grátis</td><td>A maior parte das 9.110 republicações</td><td>Quem tem muito material novo ainda sobe várias vezes por dia</td></tr>
+</table></div>
+<p><b>Recomendo a B.</b> Ela devolve ao “sobe quem posta” o sentido de justiça e não perde conteúdo nem trava a novata. Também não abre a porta de vender a ordem. O “por dia” seria <b>24 horas desde a última subida</b>, e não meia-noite. Com virada à meia-noite, todo mundo corre para publicar às 00:00.</p>
+<p>Se a preferência for a A, com mais subidas para quem paga, isso é o que o “Subir Agora” da Fatal Model vende. É uma decisão de produto que muda a seção 2 do feed, e cabe ao dono.</p>
+
+<h3>Exemplo: o aviso na hora de publicar (opção B)</h3>
+<div class="grid2">
+<div class="card mock">
+  <div class="site">KINKSPRO · PUBLICAR STORY</div>
+  <div style="font-weight:700;font-size:15px">✓ Story publicado</div>
+  <div class="note" style="margin:4px 0 8px">Já está na sua vitrine e na home.</div>
+  <div class="opt"><span>Seu anúncio subiu no feed hoje às 14:05</span></div>
+  <div class="note">A próxima subida fica livre amanhã às 14:05. Pode continuar publicando; os stories novos entram na vitrine na hora.</div>
+</div>
+<div class="card mock">
+  <div class="site">KINKSPRO · PUBLICAR STORY</div>
+  <div style="font-weight:700;font-size:15px">✓ Story publicado e anúncio no topo</div>
+  <div class="note" style="margin:4px 0 8px">Primeira publicação depois de 24 horas.</div>
+  <div class="opt on"><span>Seu anúncio subiu no feed agora</span></div>
+  <div class="note">A próxima subida fica livre amanhã neste horário.</div>
+</div>
+</div>
+
+<h2>9. Começo completo para a novata</h2>
+<p class="lede">Ideia do dono, 22/12: “dar acesso full à novata na primeira semana e depois passar para grátis”, e logo depois: “ou 2 semanas full”. <span class="tag open">Em discussão</span></p>
+
+<h3>O que os números dizem</h3>
+<p class="note">Anunciantes que estrearam entre 150 e 30 dias antes de 22/12, para dar 30 dias de acompanhamento.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Número</th></tr>
+  <tr><td>Estreantes</td><td>136, cerca de 8 por semana</td></tr>
+  <tr><td>Primeira semana</td><td>mediana de 3 publicações, em 2 dias diferentes. 24 publicaram mais de 7</td></tr>
+  <tr><td>Continuaram (publicaram de novo entre o 8º e o 30º dia)</td><td>87 de 136 (64%)</td></tr>
+  <tr><td>Quem foi ativa na 1ª semana (5 publicações ou mais)</td><td><b>43 de 50 continuaram (86%)</b></td></tr>
+  <tr><td>Quem foi pouco ativa (menos de 5)</td><td>44 de 86 continuaram (51%)</td></tr>
+</table></div>
+<p class="note">É correlação: quem já chega engajada publica mais e fica. Mas mostra onde está a perda: metade das pouco ativas some depois da primeira semana. O começo completo é para que mais novatas passem por esse começo ativo e vejam o resultado.</p>
+
+<h3>7 ou 14 dias</h3>
+<p class="note">Estreantes entre 150 e 45 dias antes de 22/12 (123), para dar 45 dias de acompanhamento.</p>
+<div class="wrap"><table>
+  <tr><th>O que acontece depois da estreia</th><th>Anunciantes</th></tr>
+  <tr><td>Publicaram na 2ª semana</td><td>62 de 123 (50%), mediana de 1 publicação</td></tr>
+  <tr><td><b>Sumiram depois da 1ª semana</b> (nada na 2ª semana nem até o 45º dia)</td><td><b>35 (28%)</b></td></tr>
+  <tr><td>Sumiram depois da 2ª semana</td><td>10 (8%)</td></tr>
+  <tr><td>Ficaram quietas na 2ª semana e voltaram depois</td><td>26 (21%)</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th></th><th>7 dias</th><th>14 dias</th></tr>
+  <tr><td>Quando acaba</td><td>Bem no ponto em que 28% somem: a volta ao grátis coincide com a perda e pode parecer a causa</td><td>Depois do ponto de perda. O resumo do 7º dia vira incentivo no meio do caminho, não despedida</td></tr>
+  <tr><td>Tempo para ver resultado</td><td>Pouco para quem publica devagar (mediana de 3 na 1ª semana)</td><td>O dobro, para a mesma pessoa</td></tr>
+  <tr><td>Pessoas ao mesmo tempo</td><td>cerca de 8</td><td>cerca de 16. A faixa “Novas na cidade” fica mais cheia em São Paulo</td></tr>
+  <tr><td>Pressa para comprar</td><td>Maior</td><td>Menor: ela se acostuma com o Pro por mais tempo. Isso pode ajudar ou atrapalhar a venda</td></tr>
+</table></div>
+<p><b>Recomendo 14 dias.</b> O momento mais arriscado é o fim da primeira semana. Com 7 dias, o corte para o grátis cai justo ali. Como são poucas pessoas ao mesmo tempo, dar uma semana a mais custa pouco.</p>
+
+<h3>Como ficaria</h3>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td><b>Quem ganha</b> <span class="tag sim">decidido em 22/12</span></td><td>Só a novata: quem tem o primeiro anúncio aprovado depois que a cobrança começa. Quem já anuncia no dia da virada não ganha. Quem já anunciou antes e volta também não, porque o começo completo é preso à pessoa (linha “Uma vez por pessoa”)</td></tr>
+  <tr><td><b>Quando começa</b></td><td>No dia em que o anúncio é aprovado e vai ao ar, não no cadastro: a aprovação pode levar dias</td></tr>
+  <tr><td><b>Quanto dura</b></td><td>14 dias corridos (comparação acima). Não pausa se ela tirar o anúncio do ar</td></tr>
+  <tr><td><b>O que entra</b></td><td>
+    <ul style="margin:0;padding-left:18px">
+      <li>tudo do Pro, sem o limite de quem é grátis (seção 8);</li>
+      <li>uma etiqueta “Nova” no card;</li>
+      <li>um lugar em <b>“Novas na cidade”</b>, uma faixa à parte.</li>
+    </ul>
+    O destaque pago fica fora: ele tem vagas contadas, e a novata não pode tirar a vaga de quem pagou</td></tr>
+  <tr><td><b>Uma vez por pessoa</b></td><td>Presa à pessoa verificada (documento da verificação) e às contas ligadas a ela, não ao cadastro. Conta nova da mesma pessoa não ganha outro começo completo</td></tr>
+  <tr><td><b>Sem cartão, sem cobrança automática</b></td><td>No 15º dia ela volta sozinha ao grátis. Quem quiser continuar com o Pro compra. Sem renovação escondida, que é uma das reclamações do ramo</td></tr>
+  <tr><td><b>O que passa do grátis</b></td><td>Nada é apagado. O que passar do limite do grátis sai da vitrine e fica no acervo, e ela escolhe o que volta</td></tr>
+  <tr><td><b>Avisos</b></td><td>No 7º dia, o resumo da primeira semana. No 12º, “faltam 2 dias”. No 14º, o resumo das duas semanas: visitas, cliques e contatos. Os três entram no catálogo de avisos (<a href="notifications.html">notifications.html</a>)</td></tr>
+</table></div>
+
+<h3>Exemplo</h3>
+<p class="note">Números ilustrativos. Nome fictício.</p>
+<div class="grid2">
+<div class="card mock">
+  <div class="site">KINKSPRO · /me</div>
+  <div style="font-weight:700;font-size:15px">Seu começo completo · faltam 3 dias</div>
+  <div class="note" style="margin:4px 0 8px">Até 05/01. Depois você continua no grátis, sem cobrança.</div>
+  <div class="opt"><span>Stories sem limite</span><b>✓</b></div>
+  <div class="opt"><span>Etiqueta “Nova” e faixa “Novas na cidade”</span><b>✓</b></div>
+  <div class="opt"><span>Números completos: de onde vêm as visitas</span><b>✓</b></div>
+</div>
+<div class="card mock">
+  <div class="site">KINKSPRO · AVISO DO 14º DIA</div>
+  <div style="font-weight:700;font-size:15px">dani, suas duas primeiras semanas</div>
+  <div class="kpi">
+    <div><b>412</b><span>visitas</span></div>
+    <div><b>57</b><span>cliques nos links</span></div>
+    <div><b>19</b><span>contatos</span></div>
+  </div>
+  <div class="note">A partir de amanhã você segue no grátis. Para manter o Pro: <span class="btn main">Ver o Pro</span></div>
+</div>
+</div>
+
+<h3>Em aberto</h3>
+<ul>
+  <li><b>Os dois sites:</b> quem anuncia no KinksPRO e no Dose VIP ganha um começo completo em cada site, ou um só?</li>
+  <li><b>Depende do que é o Pro:</b> o começo completo mostra o que o Pro tem. Enquanto o Pro não estiver definido, ele é só a etiqueta e a faixa de novas.</li>
+</ul>
+
+<h2>10. Postagem automática</h2>
+<p class="lede">Ideia do dono, 22/12: um serviço de IA que vê os dias e horários com mais movimento e posta sozinho as mídias do acervo dela, conforme o potencial de conversão de cada uma. <span class="tag open">Em discussão</span></p>
+
+<h3>O que os números dizem</h3>
+<p class="note">Visitas e contatos que contaram, nos 28 dias até 21/12. Postagens de story nos 30 dias até 22/12.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Número</th></tr>
+  <tr><td>Movimento por hora</td><td>Visitas quase planas <b>das 10h à meia-noite</b>, de 15,9 mil a 19,7 mil por hora. O vale é das 3h às 6h, com 5,6 mil a 7,5 mil. Os contatos rendem mais das 11h às 17h: 5,9 por 100 visitas às 16h, contra 4,8 à meia-noite</td></tr>
+  <tr><td>Movimento por dia da semana</td><td>Segunda é o maior dia (57,5 mil visitas) e sábado o menor (45,6 mil), 21% abaixo</td></tr>
+  <tr><td>O que uma postagem rende</td><td>Postagem isolada, sem outra 24 h antes ou depois: nas 24 h seguintes o anúncio tem, na mediana, <b>1,63 vez as visitas de um dia sem postar</b>, e cerca de 3 contatos. São 416 postagens de 159 anunciantes</td></tr>
+  <tr><td>A hora da postagem</td><td><b>Muda pouco:</b> de 1,48 vez (6h às 9h) a 1,76 vez (18h às 21h). Até de madrugada rende 1,66. Republicação isolada rende parecido (1,69), mas são só 28 casos</td></tr>
+  <tr><td>Quantos dias ela posta</td><td>A anunciante do meio posta em <b>5 dos 30 dias</b>. 149 de 248 postam em 7 dias ou menos; 24 postam quase todo dia</td></tr>
+  <tr><td>Acervo</td><td>Das 248 que postaram no mês, a do meio tem cerca de 26 mídias de story; 118 têm 30 ou mais, e 50 têm menos de 7. Outras 176 pessoas têm acervo e não postaram no mês (não conferi quantas estão com o anúncio no ar)</td></tr>
+  <tr><td>Conversão de cada mídia</td><td><b>Já existe uma estimativa,</b> a da <code>/me/stories</code> (“Melhor conversão”), que o Estúdio também usa (<code>media-performance.ts</code>). Cada publicação ganha 72 horas de vitrine, com peso que cai hora a hora. O que o dia rendeu acima do normal (a mediana dos dias sem post nas 4 semanas anteriores) é dividido entre as publicações daquele dia. É estimado, não medido: não gravamos quem abriu cada story. Duas mídias postadas no mesmo dia ficam com a mesma nota, e em 62% dos dias com post saiu mais de uma</td></tr>
+  <tr><td>A análise de julho, no mesmo arquivo</td><td>Em dias com um único post, a hora só desloca o efeito: postado de manhã, rende mais no mesmo dia (2,24 vezes); postado à noite, rende menos no dia (1,75) e mais no seguinte (1,93 contra 1,58). Do 3º dia em diante, tanto faz a hora. Bate com a medida acima</td></tr>
+</table></div>
+
+<h3>O que isso muda na ideia</h3>
+<ul>
+  <li><b>O valor está em não passar dia sem postar, mais que no horário exato.</b> A anunciante do meio fica 25 dias do mês sem postar, e o dia com postagem rende cerca de 1,6 vez. Isso não prova causa: ela pode postar justo nos dias em que também divulga em outro lugar.</li>
+  <li><b>O horário pesa pouco no site como um todo,</b> mas pode pesar numa cidade ou para uma anunciante. A postagem automática começa pelo movimento da cidade e passa a usar o dela quando houver dados.</li>
+  <li><b>O “potencial de conversão” já tem nota:</b> a da <code>/me/stories</code>. A postagem automática escolhe por ela.</li>
+  <li><b>A postagem automática melhora a própria nota.</b> Com uma mídia por dia, cada dia tem um dono só, e a conta deixa de dividir o resultado entre várias mídias. Quanto mais tempo ligada, mais certa fica a escolha.</li>
+  <li><b>Mídia que nunca foi postada não tem nota.</b> Para ela, a escolha usa a leitura de cada mídia pela IA (descrição, etiquetas, nível adulto), para variar o tipo de foto.</li>
+</ul>
+
+<h3>Como ficaria</h3>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td><b>O que faz</b></td><td>Todo dia em que ela não postou, publica uma mídia do acervo dela no melhor horário livre. Usa <b>a mesma subida diária da seção 8</b> (opção B): não compra subida a mais, só usa a dela na melhor hora. Por isso não é vender a ordem da lista (ideia 3)</td></tr>
+  <tr><td><b>Quando ela posta à mão</b></td><td>A postagem dela vale como a do dia, e a automática fica para o dia seguinte</td></tr>
+  <tr><td><b>Que mídia</b></td><td>Só mídia aprovada e não removida. Não repete a mesma em 30 dias; com acervo pequeno, o intervalo encurta. Prefere as de melhor conversão na <code>/me/stories</code>. De vez em quando posta uma que nunca saiu, para ela ganhar nota. Varia o tipo (rosto, corpo, vídeo) pela leitura da IA</td></tr>
+  <tr><td><b>Que horário</b></td><td>O site espalha as postagens de todas dentro do horário bom. Sem isso, todas caem às 19h e uma empurra a outra para baixo na mesma hora. Só o site consegue fazer isso, porque conhece a agenda de todas</td></tr>
+  <tr><td><b>Viagem</b></td><td>Durante a viagem, conta o movimento da cidade de destino</td></tr>
+  <tr><td><b>“Estou atendendo”</b></td><td>A cada 7 dias ela confirma com um toque; sem confirmação, a postagem automática pausa. Sem esse freio, um anúncio parado parece ativo, e o cliente chama quem não está atendendo</td></tr>
+  <tr><td><b>Ela no controle</b></td><td>Vê as próximas 7 postagens, troca a mídia, pula um dia, tira uma mídia da lista e desliga quando quiser. Recebe um resumo por semana nos avisos, não um aviso por postagem</td></tr>
+  <tr><td><b>Mínimo para ligar</b></td><td>7 mídias no acervo, uma semana sem repetir. Hoje, 50 das 248 ativas não chegam lá</td></tr>
+  <tr><td><b>Onde entra</b></td><td>No <b>Pro</b>: é um serviço de todo dia e combina com assinatura. O “melhor horário da sua cidade” fica grátis nos Números, como a Fatal Model faz com o Desempenho. O grátis mostra; o Pro faz sozinho</td></tr>
+</table></div>
+
+<h3>Exemplo</h3>
+<p class="note">Números ilustrativos. Nome fictício.</p>
+<div class="grid2">
+<div class="card mock">
+  <div class="site">KINKSPRO · /me · POSTAGEM AUTOMÁTICA</div>
+  <div style="font-weight:700;font-size:15px">✨ Próximas postagens</div>
+  <div class="opt"><span>Ter 23/12 · 19:40 · foto, lingerie vermelha</span><span class="btn">Trocar</span></div>
+  <div class="opt"><span>Qua 24/12 · 15:10 · vídeo de 12 s</span><span class="btn">Trocar</span></div>
+  <div class="opt"><span>Qui 25/12 · pulado por você</span><span class="btn">Desfazer</span></div>
+  <div class="note" style="margin-top:8px">Estou atendendo: confirmado até 29/12. <span class="btn main">Confirmar de novo</span></div>
+</div>
+<div class="card mock">
+  <div class="site">KINKSPRO · RESUMO DA SEMANA</div>
+  <div style="font-weight:700;font-size:15px">✨ bia, sua semana com a postagem automática</div>
+  <div class="kpi">
+    <div><b>7</b><span>dias com postagem</span></div>
+    <div><b>318</b><span>visitas</span></div>
+    <div><b>14</b><span>contatos</span></div>
+  </div>
+  <div class="note">O que mais trouxe contato: o vídeo de 12 s, quarta às 15:10. Você postou à mão em 2 dias; nos outros 5, postamos por você.</div>
+</div>
+</div>
+
+<h3>O que pede do motor</h3>
+<ul>
+  <li><b>Levar a conta da <code>/me/stories</code></b> para o motor novo, e afiná-la. O registro de cada visita já tem a hora, então dá para medir por hora em vez de por dia. Gravar quem abriu cada story, quando a interação tiver isso (“quem viu o story”), troca a estimativa por medida.</li>
+  <li><b>Tabela <code>scheduled_post</code>:</b> anúncio (<code>ad_id</code>), mídia, hora marcada, estado (marcada, publicada, pulada, trocada) e por que foi escolhida.</li>
+  <li><b>Tabela <code>auto_post_setting</code>:</b> ligada ou não, mídias fora da lista, dias sem repetir e a última confirmação do “estou atendendo”.</li>
+  <li><b>Um job do pg-boss</b> a cada 5 minutos publica o que venceu, pelo mesmo caminho da publicação à mão.</li>
+</ul>
+
+<h3>Em aberto</h3>
+<ul>
+  <li><b>Foto velha no feed:</b> as 8 que mais publicam já fazem 96% de republicação. Com a automática para todos, o feed pode encher de mídia repetida. Os 30 dias sem repetir bastam, ou a republicação precisa de um teto por mês?</li>
+  <li><b>Valor:</b> dentro do Pro ou vendida à parte.</li>
+  <li><b>Termos:</b> o site postando em nome dela foi para a <a href="legal.html">legal.html</a> (item 21).</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li>Fatal Model: <a href="https://www.fatalmodel.com/terms">termos</a>, <a href="https://www.fatalmodel.com/">página inicial</a>, <a href="https://fatalmodel.com/consumer/plans">planos para clientes</a> e <a href="https://centraldeajuda.fatalmodel.com/pt-BR/collections/19642369-planos-assinaturas-e-desempenho-do-anuncio">central de ajuda: planos, assinaturas e desempenho</a> (lidos em 22/12/2026)</li>
+  <li>Repórter Brasil, republicado no <a href="https://iclnoticias.com.br/?p=37138">ICL Notícias</a> e no <a href="https://outraspalavras.net/outrasmidias/fatal-model-a-extorsao-do-trabalho-sexual-uberizado/">Outras Palavras</a> (13/11/2024): valores da Fatal Model e reclamações</li>
+  <li><a href="https://www.baguete.com.br/noticias/quem-e-a-empresa-por-tras-da-fatal-fans">Baguete</a> (15/07/2026) e <a href="https://www.meioemensagem.com.br/midia/os-planos-do-fatal-model-ao-investir-na-criacao-de-conteudo">Meio &amp; Mensagem</a> (15/12/2025): Fatal Fans e faturamento</li>
+  <li>SimpleEscort: <a href="https://br.simpleescort.com/products/">página de produtos</a> (lida em 22/12/2026) e <a href="https://www.reclameaqui.com.br/empresa/simpleescort1/conteudos/conheca-os-planos-turbo-e-super-turbo-da-simpleescort-e-ganhe-visibilidade_x5wiXBwiK8SqSd48">texto da empresa no Reclame Aqui</a> (27/08/2025)</li>
+  <li>Skokka no Reclame Aqui: <a href="https://www.reclameaqui.com.br/empresa/skokka/conteudos/conheca-a-nova-verificacao-destacada-do-skokka_6ubJS6l1BesdBAW3">verificação destacada</a> (17/06/2026), <a href="https://www.reclameaqui.com.br/empresa/skokka/conteudos/venda-de-conteudo-no-skokka-entenda-nossa-politica_dhrYP07nqHRydc9v">venda de conteúdo</a> (15/09/2026), <a href="https://www.reclameaqui.com.br/empresa/skokka/faq/mudanca-de-cidade-no-skokka_UYMyxyhvcR8eUD-x">mudança de cidade</a> (11/09/2025)</li>
+  <li>LeoList: <a href="https://www.leolist.cc/advertise">anuncie</a> e <a href="https://www.leolist.cc/refundpolicy">devolução</a></li>
+  <li><a href="https://www.reclameaqui.com.br/segmentos/conteudo-sensivel/acompanhantes">Segmento Acompanhantes do Reclame Aqui</a></li>
+  <li>Só pelo resumo da busca, sem abrir: <a href="https://www.reclameaqui.com.br/gp-acompanhantes/dificuldade-de-acesso-ao-perfil-no-site-gp-acompanhantes-apos-cadastro_UBI86B5SHpdp2W5Z/">reclamação da GP Acompanhantes</a> e reclamações da Photo Acompanhantes</li>
+</ul>
+</main>
+</body>
+</html>

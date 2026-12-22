@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: interação</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+<style>
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .mock .row { display:flex; gap:14px; font-size:14px; align-items:center; flex-wrap:wrap; }
+  .mock .row b { font-size:15px; }
+  .mock .thumb { width:44px; height:56px; border-radius:6px; background:#d9d2c4; flex:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: interação</h1>
+<p class="lede">Proposta de 21/12 (dono: “seguir pela interação”). Revê o plano de 22/11, que punha tudo numa tabela só.</p>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Cópia local do banco de produção, até 14/12. “30 dias” = 14/11 a 14/12.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Tabela hoje</th><th>Linhas</th><th>30 dias</th></tr>
+  <tr><td>Visualização de perfil</td><td class="mono">TrackEvent (view)</td><td>1.249.629 desde 30/09</td><td>611.665</td></tr>
+  <tr><td>Clique em link</td><td class="mono">TrackEvent (link)</td><td>52.193</td><td>26.001</td></tr>
+  <tr><td>Clique no WhatsApp</td><td class="mono">TrackEvent</td><td>38.289</td><td>20.370</td></tr>
+  <tr><td>Clique no Telegram</td><td class="mono">TrackEvent</td><td>15.355</td><td>8.893</td></tr>
+  <tr><td>Curtida em mídia</td><td class="mono">MediaLike</td><td>33.216 (830 pessoas)</td><td>7.958</td></tr>
+  <tr><td>Voto do Awards</td><td class="mono">AwardVote + AwardVoteAttempt</td><td>11.663 votos; 13.156 tentativas; 2.244 anulados; 9.751 sem conta</td><td>—</td></tr>
+  <tr><td>Depoimento</td><td class="mono">Review</td><td>713 (636 publicados, 55 removidos, 16 recusados por ela)</td><td>150</td></tr>
+  <tr><td>Comentário na galeria do Awards</td><td class="mono">AwardGalleryComment, …Like, …Report</td><td>15 comentários, 11 curtidas</td><td>8</td></tr>
+  <tr><td>Relato de telefone de cliente</td><td class="mono">PhoneReport</td><td>1.039 (817 telefones)</td><td>239</td></tr>
+  <tr><td>Voto em suíte de motel</td><td class="mono">VenueSuiteVote</td><td>27; nenhum código usa</td><td>—</td></tr>
+  <tr><td>Seguir, favoritar, denunciar conteúdo</td><td class="mono">Follow, Favorite, ContentReport</td><td>0</td><td>0</td></tr>
+  <tr><td>Resumos diários</td><td class="mono">PerfilDailyStat, PerfilDailyStatLink, TrackEventSummary</td><td>59.668 + 49.050 + 221.495</td><td>—</td></tr>
+</table></div>
+<p>A prova de cada ato é repetida na própria linha: a <code>TrackEvent</code> tem 26 colunas (IP, rede, ASN, país, navegador, cabeçalhos, comprovante…) e a <code>AwardVoteAttempt</code> tem dezenas.</p>
+
+<h2>2. O plano de 22/11, revisto</h2>
+<p>Em 22/11 ficou: todo ato numa tabela só (<code>InteractionOthers</code>), com o conteúdo de cada tipo num campo JSON, sem exceção. Três coisas mudaram desde então:</p>
+<ol>
+  <li><b>A visita grava todo mundo</b>, e cada visita fixa cookie, conta, IP e aparelho. A prova de um ato vira só o <code>visit_id</code>: as colunas repetidas somem.</li>
+  <li><b>A visualização mora na <code>page_view</code></b>, decidida na parte da visita.</li>
+  <li><b>Tabelas claras:</b> JSON esconde o formato, e o banco não confere nada dentro dele.</li>
+</ol>
+<div class="wrap"><table>
+  <tr><th>Do plano de 22/11</th><th>Agora</th></tr>
+  <tr><td>Um lugar só para os atos; a fraude lê uma tabela</td><td>fica</td></tr>
+  <tr><td>Nada é apagado: desfazer marca a hora</td><td>fica</td></tr>
+  <tr><td>Resumo diário por perfil</td><td>fica, por anúncio</td></tr>
+  <tr><td>Conteúdo de cada tipo em JSON</td><td>sai: colunas com tipo</td></tr>
+  <tr><td>Depoimento e comentário como linhas da tabela única</td><td>ganham tabela própria: têm texto e vida (ela aceita, a pessoa edita, o admin remove)</td></tr>
+  <tr><td>Denúncias e relatos na tabela única</td><td>saem: são casos com etapas, vão para a parte de moderação</td></tr>
+</table></div>
+<p><b>Critério:</b> tabela própria só quando o ato tem conteúdo e vida própria. Ato que é só “quem, o quê, quando, de onde” fica em <code>interaction</code>.</p>
+
+<h2>3. Proposta: três tabelas e um resumo</h2>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>O que é</th><th>Linha nova quando</th></tr>
+  <tr class="new"><td class="mono">interaction</td><td>um ato rápido: curtir, clicar no WhatsApp, no Telegram ou num link, votar no Awards, curtir comentário</td><td>a cada ato</td></tr>
+  <tr class="new"><td class="mono">review</td><td>depoimento</td><td>a cada depoimento</td></tr>
+  <tr class="new"><td class="mono">comment</td><td>comentário e resposta</td><td>a cada comentário</td></tr>
+  <tr class="new"><td class="mono">ad_daily_count</td><td>resumo por anúncio, dia e tipo</td><td>uma vez por dia, por tarefa agendada</td></tr>
+</table></div>
+<p class="note">Visualização continua na <code>page_view</code>. Por volta de 65 mil linhas de <code>interaction</code> por mês (cliques e curtidas), mais uns 25 mil por temporada de votos.</p>
+
+<h3>A tabela <code>interaction</code></h3>
+<div class="wrap"><table>
+  <tr><th>Coluna</th><th>O que guarda</th></tr>
+  <tr><td class="mono">kind</td><td><code>like</code>, <code>whatsapp_click</code>, <code>telegram_click</code>, <code>link_click</code>, <code>award_vote</code>, <code>comment_like</code>, <code>follow</code>, <code>block</code>, <code>story_view</code>, <code>share</code></td></tr>
+  <tr><td class="mono">site_id</td><td>em qual site aconteceu</td></tr>
+  <tr><td class="mono">visit_id</td><td>de onde partiu: cookie, conta, IP, aparelho e comprovante estão na visita. A visita ligada a um ato fica guardada enquanto o ato existir (regra já escrita na visita).</td></tr>
+  <tr><td class="mono">user_id</td><td>quem, se tinha conta; voto sem conta fica vazio</td></tr>
+  <tr><td class="mono">ad_id</td><td>o anúncio onde aconteceu (no <code>follow</code>, o anúncio seguido); vazio no voto do Awards</td></tr>
+  <tr><td class="mono">media_id · user_link_id · award_entry_id · comment_id · target_user_id</td><td>o alvo, conforme o tipo: a mídia curtida, o link clicado, a inscrição votada, o comentário curtido, a pessoa bloqueada. Cada tipo tem as suas colunas obrigatórias, e o banco confere.</td></tr>
+  <tr><td class="mono">at</td><td>quando</td></tr>
+  <tr><td class="mono">counted · not_counted_reason</td><td>se contou; senão, por quê (repetido, sem comprovante, passou do limite). Substitui a <code>AwardVoteAttempt</code>.</td></tr>
+  <tr><td class="mono">ended_at · ended_by</td><td>desfez (descurtiu) e quem desfez: a própria pessoa ou ela, quando remove um seguidor; nada é apagado</td></tr>
+  <tr><td class="mono">ignored_at · ignored_by · ignored_reason</td><td>anulado pelo admin, por fraude</td></tr>
+</table></div>
+<p class="note">A categoria do voto vem da inscrição, e a fase vem da data. Uma curtida valendo por pessoa e mídia, garantida por índice no banco.</p>
+
+<h3>As tabelas <code>review</code> e <code>comment</code></h3>
+<div class="grid2">
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>review</code> (depoimento)</th></tr>
+  <tr><td class="mono">site_id · ad_id</td><td>onde e sobre qual anúncio</td></tr>
+  <tr><td class="mono">author_id · visit_id</td><td>quem escreveu e de onde</td></tr>
+  <tr><td class="mono">text · rating · services</td><td>texto, nota, serviços</td></tr>
+  <tr><td class="mono">published_at</td><td>o autor publicou</td></tr>
+  <tr><td class="mono">accepted_at · rejected_at</td><td>ela aceitou ou recusou</td></tr>
+  <tr><td class="mono">reply · replied_at</td><td>a resposta pública dela, embaixo do depoimento (seção 9)</td></tr>
+  <tr><td class="mono">removed_at · removed_by · removed_reason</td><td>o admin removeu</td></tr>
+  <tr><td class="mono">spam_reason · spam_released_at · spam_released_by</td><td>a regra de spam segurou e alguém liberou</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>comment</code></th></tr>
+  <tr><td class="mono">site_id · media_id</td><td>onde e em qual foto ou vídeo</td></tr>
+  <tr><td class="mono">user_id · visit_id</td><td>quem e de onde</td></tr>
+  <tr><td class="mono">parent_id</td><td>o comentário de cima, quando é resposta</td></tr>
+  <tr><td class="mono">reply_to_user_id</td><td>a quem a resposta se dirige (o @nome)</td></tr>
+  <tr><td class="mono">text · created_at</td><td>texto e hora</td></tr>
+  <tr><td class="mono">held_reason · released_at · released_by</td><td>o filtro segurou e o admin liberou</td></tr>
+  <tr><td class="mono">deleted_at · deleted_by · deleted_reason</td><td>apagado pelo autor, pela dona da foto ou pelo admin</td></tr>
+</table></div>
+</div>
+<p class="note">Um depoimento por autor e anúncio, como hoje é um por autor e pessoa.</p>
+
+<h3>Comentários em toda foto e vídeo (pedido do dono, 21/12)</h3>
+<p><span class="tag done">Fechado em 21/12</span> Dono: “perfeito”.</p>
+<p>Dono: “todos possam comentar fotos e vídeos, dar like em comentários e comentar os comentários, igual o Instagram”. Hoje só a galeria do Awards tem comentário (15 no total).</p>
+<div class="card" style="max-width:560px">
+  <div class="mock"><div class="row"><span class="thumb" style="width:64px;height:80px"></span><span>♥ <b>120</b></span><span>💬 <b>4</b></span></div></div>
+  <div style="font-size:14px;margin-top:12px;line-height:1.7">
+    <div><b>joao_sp</b> Que ensaio lindo <span class="note">· ♥ 4 · Responder</span></div>
+    <div style="padding-left:22px"><b>ana</b> <span class="tag ilus">dona</span> <span style="color:#134a6b">@joao_sp</span> obrigada! <span class="note">· ♥ 1</span></div>
+    <div style="padding-left:22px"><b>marcos</b> <span style="color:#134a6b">@ana</span> concordo <span class="note">· ♥ 0</span></div>
+    <div><b>carla</b> Amei a luz <span class="note">· ♥ 2 · Responder</span></div>
+  </div>
+  <p class="note">Resposta de resposta fica no mesmo fio, com o @nome de quem foi respondido.</p>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Quem comenta e curte comentário</td><td>quem tem conta, como a curtida hoje; conta suspensa não comenta</td></tr>
+  <tr><td>Níveis</td><td>dois: comentário e respostas. Responder uma resposta cria outra resposta no mesmo fio, com @nome (<code>parent_id</code> sempre aponta o comentário de cima)</td></tr>
+  <tr><td>Curtir comentário</td><td><code>interaction</code> com <code>kind = comment_like</code> e <code>comment_id</code></td></tr>
+  <tr><td>Onde aparece</td><td>no site onde foi escrito; em qualquer lugar onde a mídia aparece nesse site (galeria, story, republicação). Como a curtida, fica na mídia, então republicar não zera</td></tr>
+  <tr><td>Controle dela</td><td>apaga comentário nas fotos dela; escolhe quem pode comentar (todos, só Conhecedor ou Referência, ninguém); desliga comentários de uma foto só</td></tr>
+  <tr><td>Filtro</td><td>comentário com telefone, link ou @ de outra rede fica segurado até o admin liberar (a mesma regra de “Marcas e Links” da mídia); limite de comentários por conta por hora</td></tr>
+  <tr><td>Avisos</td><td>ela é avisada de comentário novo; o autor, de resposta e de curtida no comentário (detalhe na parte de notificações)</td></tr>
+  <tr><td>Editar</td><td>não, na primeira versão: apaga e escreve de novo. Evita trocar o texto depois de receber curtidas</td></tr>
+</table></div>
+<p class="note">A coluna <code>award_id</code> sai: o comentário fica na mídia, e a mídia do Awards já é uma mídia. Campos novos: <code>comments_from</code> no anúncio (por site) e um na mídia para desligar uma foto só. Ver “Configurações dela”, na seção 6.</p>
+
+<h3>O resumo <code>ad_daily_count</code></h3>
+<p>Uma linha por site, anúncio, dia e tipo, com a contagem: <code>site_id</code>, <code>ad_id</code>, <code>day</code>, <code>kind</code> (<code>view</code>, <code>whatsapp_click</code>, <code>telegram_click</code>, <code>link_click</code>, <code>like</code>, <code>review</code>), <code>user_link_id</code> (só no clique em link) e <code>count</code>. Junta as três tabelas de resumo de hoje. Serve ao painel dela e aos rankings; o dia corrente é contado na hora.</p>
+<p><b>De onde vem a visualização (dúvida do dono, 21/12):</b> abrir a página do anúncio (<code>/slug</code>) não grava em <code>interaction</code>; grava uma linha em <code>page_view</code> (<code>visit_id</code>, <code>at</code>, <code>path</code>), como qualquer página. A tarefa diária lê essas linhas, acha o anúncio pelo slug, deixa de fora robô e admin personificando, conta uma por visitante e dia, e grava o <code>kind = view</code> no resumo. Como roda todo dia, troca de slug só importa no próprio dia, e a tabela de slugs antigos (que já existe para o redirecionamento) cobre esse caso. Nenhuma coluna nova na <code>page_view</code>.</p>
+
+<h3>Exemplo</h3>
+<p class="note">Valores inventados. A mídia 300 aparece nos dois sites.</p>
+<div class="wrap"><table>
+  <tr><th>id</th><th>kind</th><th>site</th><th>visit_id</th><th>user_id</th><th>ad_id</th><th>alvo</th><th>counted</th><th>observação</th></tr>
+  <tr><td>1</td><td class="mono">whatsapp_click</td><td>KinksPRO</td><td>9001</td><td>—</td><td>12</td><td>—</td><td>sim</td><td></td></tr>
+  <tr><td>2</td><td class="mono">like</td><td>KinksPRO</td><td>9002</td><td>40</td><td>12</td><td>mídia 300</td><td>sim</td><td></td></tr>
+  <tr><td>3</td><td class="mono">award_vote</td><td>KinksPRO</td><td>9003</td><td>—</td><td>—</td><td>inscrição 55</td><td>sim</td><td></td></tr>
+  <tr><td>4</td><td class="mono">award_vote</td><td>KinksPRO</td><td>9003</td><td>—</td><td>—</td><td>inscrição 55</td><td>não</td><td><code>not_counted_reason</code> = já votou hoje</td></tr>
+  <tr><td>5</td><td class="mono">like</td><td>Dose VIP</td><td>9004</td><td>40</td><td>80</td><td>mídia 300</td><td>sim</td><td><code>ended_at</code> preenchido: descurtiu</td></tr>
+</table></div>
+
+<h2>4. O que sai</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td class="mono">MediaLike</td><td><code>interaction</code> <code>like</code></td></tr>
+  <tr><td class="mono">TrackEvent</td><td>cliques em <code>interaction</code>; visualizações na <code>page_view</code></td></tr>
+  <tr><td class="mono">AwardVote + AwardVoteAttempt</td><td><code>interaction</code> <code>award_vote</code>, contado ou não, com o motivo</td></tr>
+  <tr><td class="mono">AwardGalleryCommentLike</td><td><code>interaction</code> <code>comment_like</code></td></tr>
+  <tr><td class="mono">Review</td><td><code>review</code></td></tr>
+  <tr><td class="mono">AwardGalleryComment</td><td><code>comment</code></td></tr>
+  <tr><td class="mono">PerfilDailyStat, PerfilDailyStatLink, TrackEventSummary</td><td><code>ad_daily_count</code></td></tr>
+  <tr><td class="mono">VenueSuiteVote (27, sem código)</td><td>não entra</td></tr>
+  <tr><td class="mono">Conversation, Message (0 linhas, sem uso)</td><td><code>conversation</code>, <code>conversation_member</code>, <code>message</code> (seção 6)</td></tr>
+  <tr><td class="mono">Block (0 linhas)</td><td><code>interaction</code> <code>block</code></td></tr>
+  <tr><td class="mono">Follow, Favorite (0 linhas)</td><td><code>interaction</code> <code>follow</code>; seguir substitui o favoritar</td></tr>
+  <tr><td class="mono">ContentReport (0 linhas)</td><td>parte de moderação</td></tr>
+  <tr><td class="mono">PhoneReport, AwardGalleryCommentReport</td><td>parte de moderação (para depois)</td></tr>
+</table></div>
+<p>17 tabelas de hoje viram 7 (4 da interação e 3 das mensagens), mais a <code>question</code>, que é nova (seção 7).</p>
+
+<h2>5. Uma escolha: números por site ou somados</h2>
+<p><span class="tag done">Fechado em 21/12</span> Dono: “cada site com os seus”. Opção A.</p>
+<p>A mídia e a pessoa são as mesmas nos dois sites. A curtida, o clique, o voto e o depoimento acontecem num site.</p>
+<div class="grid2">
+<div class="card"><span class="tag done">escolhida</span> <b>A. Cada site com os seus números</b>
+  <div class="mock" style="margin-top:10px"><div class="site">KinksPRO</div><div class="row"><span class="thumb"></span><span>♥ <b>120</b></span><span>12 depoimentos</span></div></div>
+  <div class="mock" style="margin-top:8px"><div class="site">Dose VIP</div><div class="row"><span class="thumb"></span><span>♥ <b>8</b></span><span>2 depoimentos</span></div></div>
+  <p class="note">Rankings e Top da semana de cada site só com os atos dele. O painel dela mostra os dois sites, separados e somados. O depoimento aparece no site onde foi escrito.</p>
+</div>
+<div class="card"><b>B. Somados nos dois</b>
+  <div class="mock" style="margin-top:10px"><div class="site">KinksPRO</div><div class="row"><span class="thumb"></span><span>♥ <b>128</b></span><span>14 depoimentos</span></div></div>
+  <div class="mock" style="margin-top:8px"><div class="site">Dose VIP</div><div class="row"><span class="thumb"></span><span>♥ <b>128</b></span><span>14 depoimentos</span></div></div>
+  <p class="note">O site novo já nasce com os números do outro, mas os públicos são diferentes e o ranking de um site passa a depender do outro.</p>
+</div>
+</div>
+<p>Recomendo A: cada público vê o que aconteceu no site dele. Nos dois casos a linha guarda o <code>site_id</code>, então dá para mudar de ideia depois sem perder nada.</p>
+
+<h2>6. Seguir e mandar mensagem</h2>
+
+<h3>Seguir</h3>
+<p class="lede">Pedido do dono, 21/12 (“além de seguir”). Hoje <code>Follow</code> e <code>Favorite</code> existem com 0 linhas.</p>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Onde grava</td><td><code>interaction</code> com <code>kind = follow</code> e o <code>ad_id</code> seguido; deixar de seguir preenche <code>ended_at</code>. Sem tabela nova</td></tr>
+  <tr><td>Quem segue quem</td><td>qualquer conta segue um anúncio; cliente não tem anúncio, então não é seguido</td></tr>
+  <tr><td>Por site</td><td>seguir no KinksPRO não segue no Dose VIP, porque cada anúncio é de um site</td></tr>
+  <tr><td>O que ganha quem segue</td><td>aba <b>Seguindo</b> no feed, com os stories e as fotos de quem segue; aviso de story novo (dá para silenciar cada um)</td></tr>
+  <tr><td>Contador</td><td>“seguidores” no perfil e no painel dela, contado com a mesma regra da curtida (prova da visita, conta ligada não infla)</td></tr>
+  <tr><td>Lista de quem segue</td><td><b>visível só para ela</b>; escondida de todos os outros, que veem só o número. Cliente que segue uma anunciante não fica exposto para terceiros</td></tr>
+  <tr><td>Remover dos seguidores</td><td>ela tira alguém da lista: a linha ganha <code>ended_at</code> e <code>ended_by</code> = ela. A pessoa não é avisada e pode voltar a seguir; para impedir, bloquear</td></tr>
+  <tr><td>Ligação com mensagens</td><td>mensagem de quem ela segue vai direto para Principal, sem passar por Pedidos</td></tr>
+</table></div>
+
+<h3>Mensagens</h3>
+<p class="lede">Pedido do dono, 21/12: “seria legal um usuário poder enviar mensagem para o outro”. Hoje existem <code>Conversation</code> e <code>Message</code>, com 0 linhas e sem tela.</p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">MENSAGENS · KINKSPRO</div>
+  <div class="tabs" style="margin:8px 0"><b>Principal</b> &nbsp;·&nbsp; <span class="note">Pedidos (2)</span></div>
+  <div style="font-size:14px;line-height:1.9">
+    <div><b>joao_sp</b> <span class="note">Que lindo esse ensaio · 20:14</span> ●</div>
+    <div><b>carla</b> <span class="note">Você: Combinado! · ontem</span></div>
+  </div>
+</div>
+<div class="card">
+  <div class="site note" style="font-weight:700">CONVERSA COM JOAO_SP</div>
+  <div style="font-size:14px;line-height:1.7;margin-top:8px">
+    <div class="note">respondeu ao seu story</div>
+    <div class="row" style="display:flex;gap:8px;align-items:center"><span class="thumb" style="width:30px;height:40px;border-radius:5px;background:#d9d2c4;display:inline-block"></span> <span><b>joao_sp</b> Que lindo esse ensaio</span></div>
+    <div style="text-align:right">Obrigada! <span class="note">· visto</span></div>
+  </div>
+</div>
+</div>
+
+<h3>Tabelas</h3>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Colunas</th></tr>
+  <tr class="new"><td class="mono">conversation</td><td><code>site_id</code>, <code>created_at</code>, <code>last_message_at</code></td></tr>
+  <tr class="new"><td class="mono">conversation_member</td><td><code>conversation_id</code>, <code>user_id</code>, <code>accepted_at</code> (vazio = pedido ainda não aceito), <code>last_read_at</code> (o “visto”), <code>muted_at</code>, <code>archived_at</code>, <code>deleted_at</code> (apagou a conversa para si)</td></tr>
+  <tr class="new"><td class="mono">message</td><td><code>conversation_id</code>, <code>sender_id</code>, <code>visit_id</code>, <code>text</code>, <code>media_id</code> (quando responde a um story ou foto), <code>created_at</code>, <code>deleted_at</code> (apagou para todos)</td></tr>
+</table></div>
+<p class="note">Uma linha por pessoa na conversa: o “visto”, o arquivar e o apagar são de cada um. Começa só com conversa de duas pessoas; grupo cabe depois sem tabela nova. Bloquear é <code>interaction</code> <code>block</code>.</p>
+
+<h3>Como funciona</h3>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Quem começa conversa</td><td>qualquer conta com qualquer conta. Quem nunca conversou com ela, e que ela não segue, cai em <b>Pedidos</b>: manda uma mensagem e espera ela aceitar. Ela aceita, ignora ou bloqueia</td></tr>
+  <tr><td>Por site</td><td>a conversa é do site onde começou, como os outros números</td></tr>
+  <tr><td>Quem pode mandar</td><td>ela escolhe em cada anúncio: todos, só Conhecedor ou Referência, ninguém (ver abaixo)</td></tr>
+  <tr><td>O que se manda</td><td>só texto na primeira versão, mais a resposta a um story ou foto (aparece a miniatura). Foto e vídeo na conversa ficam para depois: exigem o mesmo processamento e checagem da mídia</td></tr>
+  <tr><td>Bloquear</td><td>quem foi bloqueado não manda mensagem, não comenta nas fotos dela e não a segue; a conversa some para ela. Vale nos dois sites, porque é proteção</td></tr>
+  <tr><td>Contra spam</td><td>limite de pedidos novos por conta por dia; link aparece como texto, sem clique</td></tr>
+  <tr><td>Chegar na hora</td><td>com a conversa aberta, a mensagem aparece na hora: o banco avisa o site com <code>NOTIFY</code>, como o aviso de cache do worker. Fora dela, vira notificação; sem leitura por algumas horas, e-mail</td></tr>
+  <tr><td>Denúncia</td><td>denunciar a conversa manda para a moderação. O admin só lê conversa denunciada, e essa leitura fica registrada na conta</td></tr>
+</table></div>
+<h3>Configurações dela (pedido do dono, 21/12)</h3>
+<p class="lede">Dono: “a anunciante pode limitar mensagens e comentários na config: de todos os usuários, somente com etiqueta de experiente ou referência, além de poder bloquear e remover dos seus seguidores”.</p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">CONFIGURAÇÕES · KINKSPRO</div>
+  <div style="font-size:14px;line-height:1.8;margin-top:8px">
+    <div><b>Quem pode me mandar mensagem</b></div>
+    <div>○ Todos &nbsp; ● Só Conhecedor ou Referência &nbsp; ○ Ninguém</div>
+    <div style="margin-top:8px"><b>Quem pode comentar nas minhas fotos</b></div>
+    <div>● Todos &nbsp; ○ Só Conhecedor ou Referência &nbsp; ○ Ninguém</div>
+    <div style="margin-top:8px"><b>Seguidores (37)</b> <span class="note">· Remover · Bloquear</span></div>
+    <div><b>Bloqueados (2)</b></div>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Onde grava</td><td><code>ad.messages_from</code>, <code>ad.comments_from</code> e <code>ad.questions_from</code> (seção 7): <code>everyone</code>, <code>trusted</code>, <code>nobody</code>. Por site, como o anúncio</td></tr>
+  <tr><td>As etiquetas</td><td>são os níveis de hoje: Novato, Apreciador, <b>Conhecedor</b> (anel branco) e <b>Referência</b> (anel verde). Não existe “Experiente”; tratei como Conhecedor</td></tr>
+  <tr><td>Outra anunciante</td><td><span class="tag done">Fechado em 21/12</span> anunciante aprovada passa no “só Conhecedor ou Referência” (o nível é de quem escreve depoimento, e ela não tem)</td></tr>
+  <tr><td>Nível do cliente</td><td><span class="tag done">Fechado em 21/12</span> é da conta, o mesmo nos dois sites: semanas ativas, anunciantes curtidas e depoimentos no ar somam os dois sites</td></tr>
+  <tr><td>Quem não passa</td><td>vê o botão apagado, com o motivo (“ela recebe mensagens só de Conhecedor ou Referência”)</td></tr>
+  <tr><td>Conversa já aberta</td><td>mudar a opção não fecha conversa que ela já aceitou</td></tr>
+</table></div>
+</div>
+<p class="note">Privacidade das mensagens: na <a href="legal.html">página jurídica</a>.</p>
+
+<h2>7. Perguntas e respostas</h2>
+<p class="lede">Pedido do dono, 21/12: “os usuários podem perguntar e a anunciante responda publicamente, e fique como se fosse uma seção de Q&amp;A”.</p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">NO PERFIL · KINKSPRO</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><b>Perguntas (4)</b><span class="pill" style="border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13px">Perguntar</span></div>
+  <div style="font-size:14px;line-height:1.6;margin-top:10px">
+    <div><span class="tag ilus">fixada</span> <b>Atende casal?</b> <span class="note">· joao_sp · Conhecedor</span></div>
+    <div style="padding-left:14px;border-left:3px solid var(--line);margin:4px 0 10px">Sim, com combinação prévia. <span class="note">· ana, 18/12</span></div>
+    <div><b>Faz viagem para Campinas?</b> <span class="note">· marcos · Apreciador</span></div>
+    <div style="padding-left:14px;border-left:3px solid var(--line);margin:4px 0 10px">Faço, veja as minhas viagens. <span class="note">· ana, 10/12</span></div>
+  </div>
+</div>
+<div class="card">
+  <div class="site note" style="font-weight:700">NO PAINEL DELA</div>
+  <div style="font-size:14px;line-height:1.6;margin-top:10px">
+    <div><b>Aguardando resposta (2)</b></div>
+    <div>joao_sp: Aceita pagamento no cartão? <span class="note">· Responder · Ocultar · Denunciar</span></div>
+    <div>marcos: Qual o seu bairro? <span class="note">· Responder · Ocultar · Denunciar</span></div>
+    <div style="margin-top:10px"><b>+ Adicionar pergunta frequente</b></div>
+  </div>
+</div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>O que aparece</td><td>só pergunta respondida. A pergunta sem resposta fica no painel dela, sem ninguém ver; assim pergunta ofensiva nunca vai ao ar</td></tr>
+  <tr><td>Quem pergunta</td><td>quem tem conta; ela escolhe em <code>ad.questions_from</code>: todos, só Conhecedor ou Referência, ninguém (ninguém = seção sem botão “Perguntar”)</td></tr>
+  <tr><td>Nome de quem pergunta</td><td>o apelido e o nível (“joao_sp · Conhecedor”). Revisto em 21/12: a conta nasce com apelido sorteado, sem nome nem foto do Google, então o cliente já é anônimo</td></tr>
+  <tr><td>O que ela faz</td><td>responde, oculta (some da lista dela, sem aviso) ou denuncia; edita a resposta quando quiser; fixa as mais importantes no topo</td></tr>
+  <tr><td>Pergunta frequente dela</td><td>ela mesma pode escrever pergunta e resposta, sem ninguém perguntar (“Atende casal?”)</td></tr>
+  <tr><td>Filtro</td><td>a pergunta passa pelo mesmo filtro do comentário (telefone, link, @ de outra rede); a resposta segue a regra da bio</td></tr>
+  <tr><td>Avisos</td><td>ela é avisada de pergunta nova; quem perguntou, da resposta</td></tr>
+  <tr><td>Por site</td><td>a pergunta é do anúncio, e o anúncio é de um site</td></tr>
+</table></div>
+
+<h3>A tabela <code>question</code></h3>
+<p>Tabela própria pelo critério da seção 2: tem texto, resposta e vida (espera, é respondida, oculta, fixada). Não cabe no <code>comment</code>, que vai ao ar na hora e fica na mídia.</p>
+<div class="wrap"><table>
+  <tr><th>Coluna</th><th>O que guarda</th></tr>
+  <tr><td class="mono">site_id · ad_id</td><td>onde e para qual anúncio</td></tr>
+  <tr><td class="mono">user_id · visit_id</td><td>quem perguntou e de onde (ela mesma, na pergunta frequente)</td></tr>
+  <tr><td class="mono">text · created_at</td><td>a pergunta</td></tr>
+  <tr><td class="mono">answer · answered_at · answer_edited_at</td><td>a resposta dela; vazia = aguardando</td></tr>
+  <tr><td class="mono">hidden_at · pinned_at</td><td>ela ocultou; ela fixou no topo</td></tr>
+  <tr><td class="mono">held_reason · released_at · released_by</td><td>o filtro segurou e o admin liberou</td></tr>
+  <tr><td class="mono">deleted_at · deleted_by · deleted_reason</td><td>apagada pela pessoa, por ela ou pelo admin</td></tr>
+</table></div>
+
+<h2>8. Quem viu o story</h2>
+<p class="lede">Dono, 21/12: “os clientes são anonimizados, não é um problema”. Confirmado no código: a conta nasce com apelido sorteado, e o nome e a foto do Google nunca ficam (<code>auth.config.ts</code>, decisão de 17/11).</p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">STORY DE 20/12 · VISTO POR 412</div>
+  <div style="font-size:14px;line-height:1.8;margin-top:8px">
+    <div><b>joao_sp</b> <span class="note">· Conhecedor · 20:14</span></div>
+    <div><b>marcos</b> <span class="note">· Apreciador · 19:02</span></div>
+    <div><b>carla</b> <span class="note">· Novato · 18:40</span></div>
+    <div class="note" style="margin-top:6px">+ 391 visitantes sem conta</div>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Quem aparece na lista</td><td>quem tem conta, com apelido e nível. Quem não tem conta entra só no número</td></tr>
+  <tr><td>Quanto isso é</td><td>hoje 4% das visualizações de perfil têm conta: 22.480 de 511.306 em 30 dias, de 879 pessoas</td></tr>
+  <tr><td>Onde grava</td><td><code>interaction</code> <code>story_view</code> com <code>media_id</code> e <code>ad_id</code>, uma linha por pessoa e story (ver de novo não cria outra). O total, com quem não tem conta, vai para o resumo</td></tr>
+  <tr><td>Por quanto tempo</td><td>a lista fica disponível enquanto o story está no ar e mais 30 dias; depois a linha sai, e o número continua no resumo</td></tr>
+  <tr><td>Por site</td><td>sim, como o resto</td></tr>
+</table></div>
+</div>
+
+<h2>9. Mais quatro recursos</h2>
+<p class="lede">Respostas do dono em 21/12 às ideias que propus.</p>
+<div class="wrap"><table>
+  <tr><th>Ideia</th><th>Dono</th><th>Como fica</th></tr>
+  <tr><td>Aviso de viagem para quem segue</td><td><span class="tag done">ok</span></td><td>quando ela marca uma viagem, quem a segue e está naquela cidade recebe “Ana estará em Campinas de 10 a 12/1”. A cidade de quem segue é a cidade principal que ele escolhe nas configurações (ver abaixo). Sem tabela nova: <code>follow</code> + <code>user_trip</code> + notificação</td></tr>
+  <tr><td>Resposta pública ao depoimento</td><td><span class="tag done">ok</span></td><td><code>review.reply</code> e <code>review.replied_at</code>; ela edita ou apaga a resposta; passa pela regra da bio</td></tr>
+  <tr><td>Salvar foto ou vídeo</td><td><span class="tag open">não</span></td><td>“já temos a página de atividades, com fotos e vídeos curtidos” (<code>/me/activity</code>): a curtida já faz esse papel</td></tr>
+  <tr><td>Marcar outra pessoa na foto</td><td><span class="tag done">gostei</span></td><td>tabela <code>media_person</code>, abaixo</td></tr>
+  <tr><td>Contar compartilhamentos</td><td><span class="tag done">ok</span></td><td><code>interaction</code> <code>share</code> com o <code>ad_id</code>; entra no resumo e no painel dela</td></tr>
+</table></div>
+
+<h3>Aviso de viagem: de onde vem a cidade de quem segue</h3>
+<p>Revisto em 21/12. A primeira proposta era a cidade pelo IP, e ela não funciona: a base de IP do projeto (IPinfo Lite) só dá país e operadora. Dos 690 clientes com conta que entraram em 30 dias, só 16 têm cidade.</p>
+<div class="wrap"><table>
+  <tr><th>Fonte</th><th>O que mostra a cópia do banco (14/11 a 14/12)</th></tr>
+  <tr><td>IP</td><td>16 de 690 clientes com cidade</td></tr>
+  <tr class="new"><td>Cidade dos anúncios que ele mais vê</td><td>de 367 clientes com 5 visualizações ou mais, 339 (92%) têm uma cidade com metade das visualizações ou mais; 252 (69%), com 70% ou mais</td></tr>
+</table></div>
+<p><b>Ideia do dono, 21/12: “o usuário registrar a cidade que ele tem interesse que seja principal nas configurações”.</b> Fica assim:</p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">CONFIGURAÇÕES · SUA CONTA</div>
+  <div style="font-size:14px;line-height:1.8;margin-top:8px">
+    <div><b>Cidade principal</b></div>
+    <div style="border:1px solid var(--line);border-radius:999px;padding:3px 14px;display:inline-block">Campinas, SP ▾</div>
+    <div class="note">Você recebe aviso quando quem você segue vier para cá.</div>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Onde grava</td><td><code>user.main_place_id</code>, apontando para <code>place</code>, o mesmo catálogo de cidades do endereço dela no perfil. Uma cidade, da conta, vale nos dois sites</td></tr>
+  <tr><td>Quem ainda não escolheu</td><td>o campo vem sugerido com a cidade dos anúncios que ele mais vê (a medida acima), e ele confirma ou troca. Sem confirmação, não recebe aviso; vê a viagem na aba Seguindo</td></tr>
+  <tr><td>Quando perguntar</td><td>no primeiro “seguir”: “Quer ser avisado quando ela vier para sua cidade?”, com a sugestão já preenchida</td></tr>
+</table></div>
+</div>
+<p><b>Feed na cidade principal (dono, 21/12: “sim, se ele acabar de logar”).</b> Logo depois de entrar na conta, o feed abre na cidade principal dele. Se ele trocar de cidade no feed depois disso, vale a escolha dele até a próxima entrada.</p>
+<p><b>Dono, 21/12: “e ele pode definir se quer receber esse tipo de notificação”.</b></p>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">NOTIFICAÇÕES · KINKSPRO</div>
+  <div style="font-size:14px;line-height:2;margin-top:8px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Viagem de quem você segue</span><span class="note">No site ● &nbsp; E-mail ○</span></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>Story novo de quem você segue</span><span class="note">No site ● &nbsp; E-mail ○</span></div>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Chaves</td><td>uma por tipo de aviso e por canal: no site (o sino) e por e-mail</td></tr>
+  <tr><td>Padrão</td><td>no site ligado; e-mail desligado</td></tr>
+  <tr><td>Por site</td><td>sim, como o seguir: ele configura em cada site</td></tr>
+  <tr><td>Silenciar um perfil</td><td>continua: desliga os avisos de uma anunciante só, sem deixar de seguir</td></tr>
+  <tr><td>Onde grava</td><td>uma linha só quando ele muda o padrão. A tabela é desenhada na parte de notificações, junto com a lista completa de avisos; pode juntar com a <code>user_email_preference</code> da conta</td></tr>
+</table></div>
+</div>
+
+<h3>Marcar outra pessoa na foto: <code>media_person</code></h3>
+<div class="grid2">
+<div class="card">
+  <div class="site note" style="font-weight:700">FOTO DA ANA · DUPLA</div>
+  <div class="row" style="display:flex;gap:10px;align-items:center;margin-top:8px"><span class="thumb" style="width:64px;height:80px;border-radius:6px;background:#d9d2c4;display:inline-block"></span><span style="font-size:14px">com <b>@bia</b> <span class="note">· aparece também no perfil da Bia</span></span></div>
+  <div style="font-size:14px;margin-top:12px"><b>No painel da Bia:</b> Ana marcou você numa foto. <span class="note">Aceitar · Recusar</span></div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Coluna</th><th>O que guarda</th></tr>
+  <tr><td class="mono">media_id · user_id</td><td>a foto e a pessoa marcada</td></tr>
+  <tr><td class="mono">tagged_by · created_at</td><td>quem marcou e quando</td></tr>
+  <tr><td class="mono">accepted_at · declined_at</td><td>a marcada aceitou ou recusou</td></tr>
+  <tr><td class="mono">removed_at · removed_by</td><td>a marcação saiu depois (qualquer uma das duas pode tirar)</td></tr>
+</table></div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>Quem pode ser marcada</td><td>só anunciante aprovada; cliente não tem perfil público</td></tr>
+  <tr><td>Quando aparece</td><td>só depois que a marcada aceita; antes, a foto fica só no perfil de quem enviou, sem a marcação</td></tr>
+  <tr><td>Onde aparece</td><td>no perfil das duas, em cada site onde as duas têm anúncio</td></tr>
+  <tr><td>De quem é a foto</td><td>de quem enviou: ela apaga, edita e escolhe os sites. A marcada só aceita, recusa ou sai</td></tr>
+  <tr><td>Local na foto</td><td>não: a marcação é só de pessoa (dono, 21/12: “não precisa de cidade na foto”)</td></tr>
+  <tr><td>Pedido sem resposta</td><td>vence em 14 dias, como recusado, sem aviso a quem marcou</td></tr>
+  <tr><td>Quantas por foto</td><td>até 4 pessoas</td></tr>
+  <tr><td>No perfil da marcada</td><td>numa aba própria, “Com outras”; a galeria dela continua só com o que ela enviou</td></tr>
+  <tr><td>Curtidas e comentários</td><td>são da mídia: os mesmos nos dois perfis, dentro do mesmo site</td></tr>
+  <tr><td>Bloqueio e conta fechada</td><td>quem foi bloqueada não marca nem é marcada por quem bloqueou; conta suspensa, banida ou fechada some das marcações</td></tr>
+  <tr><td>Ligação com o futuro</td><td>é a mesma tabela de “pessoas na mídia” prevista para a plataforma de clips, onde toda pessoa que aparece precisa estar verificada e de acordo</td></tr>
+</table></div>
+
+<h2>10. Para depois</h2>
+<ul>
+  <li>Denúncias e relatos (conteúdo, comentário, telefone de cliente, contato): casos com etapas, na parte de moderação.</li>
+  <li>Notificações: 24.750 linhas, 9.338 em 30 dias.</li>
+  <li>A regra exata de “contou ou não” de cada tipo: vem das regras de fraude de hoje.</li>
+  <li>Contador guardado de curtidas, se contar na hora pesar no feed.</li>
+  <li>Tradução de pergunta e resposta para os outros idiomas do site, como a legenda da mídia.</li>
+</ul>
+</main>
+</body>
+</html>

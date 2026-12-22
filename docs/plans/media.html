@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: a mídia</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: a mídia</h1>
+<p class="lede">Proposta de 21/12, para avaliar com calma. Curtidas e comentários ficam para a parte de interação. Medições: banco local, espelho de produção até 14/12/2026.</p>
+
+<h2>1. Como é hoje</h2>
+<div class="wrap"><table>
+  <tr><th>O quê</th><th class="n">Quantas</th><th>Detalhe</th></tr>
+  <tr><td>Mídias</td><td class="n">30.301</td><td>29.090 enviadas, 1.211 artes geradas</td></tr>
+  <tr><td>Stories</td><td class="n">18.361</td><td>11.818 fotos, 6.543 vídeos; 4.794 com legenda</td></tr>
+  <tr><td>Galeria</td><td class="n">9.913</td><td>8.582 fotos, 1.331 vídeos</td></tr>
+  <tr><td>Artes, site e awards</td><td class="n">2.027</td><td>artes 1.211, awards 440, imagens do site 376</td></tr>
+  <tr><td>Publicações de story</td><td class="n">51.436</td><td>de 19.563 mídias; 2.444 publicadas 4 vezes ou mais</td></tr>
+  <tr><td>Últimos 30 dias</td><td class="n">12.243</td><td>publicações, contra 4.695 mídias novas: a maioria é republicação</td></tr>
+  <tr><td>Mesmo arquivo na galeria e nos stories</td><td class="n">0</td><td>nenhuma dona repete arquivo entre os dois</td></tr>
+  <tr><td>Analisadas pela IA</td><td class="n">21.991</td><td>255 com sinal forte de IA</td></tr>
+  <tr><td>Removidas pela moderação</td><td class="n">159</td><td>vídeo sem movimento 35, IA ou edição exagerada 28, marcas e links 23, prints de tela 23, entre outros</td></tr>
+  <tr><td>Campo livre <code>metadata</code></td><td class="n">26.510</td><td>marca de legado, hash da fonte e parâmetros das artes, misturados</td></tr>
+  <tr><td>Tabelas antigas</td><td class="n">5</td><td><code>Story</code>, <code>StoryVision</code>, <code>MediaLegacy</code>, <code>StorageSnapshot</code>, <code>StorageJob</code>: sobras da migração de armazenamento</td></tr>
+</table></div>
+
+<h2>2. O que já foi fechado no perfil</h2>
+<ul>
+  <li>A mídia é enviada uma vez e serve os dois sites.</li>
+  <li>Cada site tem a sua marca d'água, numa cópia gerada do original.</li>
+  <li>A galeria e os stories são listas de cada anúncio (agora juntas em <code>ad_media</code>); o avatar é uma mídia do anúncio.</li>
+  <li>“Tirar deste site” tira da lista; “Apagar” apaga a mídia.</li>
+  <li>Cada anúncio precisa de 10 mídias para ir ao ar.</li>
+</ul>
+
+<h2>3. Proposta: quatro tabelas</h2>
+<p class="lede">Revisão de 21/12, depois de “achei que tem muitas tabelas”. A primeira versão tinha seis; a legenda voltou a ter tabela própria a pedido do dono (“no futuro posso adicionar outros idiomas”), e a análise da IA também (“media_analysis também pode ter”).</p>
+<p>Tabela separada só quando a coisa se repete de forma independente. Um para um, ou um conjunto pequeno e fixo, fica na própria mídia.</p>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Uma linha por</th><th>Guarda</th></tr>
+  <tr><td class="mono">media</td><td>arquivo enviado</td><td>dona, para que serve (story, galeria, award, arte, site), tipo, o original, a edição feita na tela, tamanhos processados, sites que já têm a cópia com a marca, apagada em, moderação</td></tr>
+  <tr><td class="mono">media_analysis</td><td>mídia analisada</td><td>descrição, etiquetas, serviços reconhecidos, sinal de IA, nível de nudez, correções manuais, leitura completa de cada fornecedor, tentativas e erros</td></tr>
+  <tr><td class="mono">media_text</td><td>mídia e idioma</td><td>todo texto da mídia num idioma: a legenda (escrita por ela, traduzida ou corrigida à mão), a descrição e as etiquetas da IA (lidas ou traduzidas) e o texto de busca calculado deles; idioma novo é só linha nova</td></tr>
+  <tr><td class="mono">ad_media</td><td>cada vez que a mídia aparece num anúncio</td><td>anúncio, mídia, onde (galeria ou story), posição na galeria, data de publicação do story; republicar cria outra linha</td></tr>
+</table></div>
+
+<h3>O que foi juntado, e o que custa</h3>
+<div class="wrap"><table>
+  <tr><th>Era</th><th>Fica</th><th>Custo</th></tr>
+  <tr><td class="mono">media_version</td><td><code>media.site_copies</code>: lista dos sites que já têm a cópia com a marca</td><td>nenhum: as duas cópias têm o mesmo tamanho, só a marca muda. Se a cópia de um site falhar, o erro fica no registro do processamento</td></tr>
+  <tr><td class="mono">ad_story</td><td><code>ad_media</code> com <code>place</code> = story</td><td>nenhum: galeria usa a posição, story usa a data</td></tr>
+</table></div>
+
+<div class="card">
+  <span class="tag ilus">exemplo ilustrativo</span>
+  <p><b>Uma foto de story, enviada uma vez, publicada três vezes no KinksPRO e uma no Dose VIP</b></p>
+  <div class="wrap"><table>
+    <tr><th>Tabela</th><th>Linha</th></tr>
+    <tr><td class="mono">media</td><td>foto · story · 1080×1440 · cópias: KinksPRO, Dose VIP</td></tr>
+    <tr><td class="mono">media_analysis</td><td>sem sinal de IA · sugestiva · serviços reconhecidos: 2</td></tr>
+    <tr><td class="mono">media_text</td><td>pt · legenda “Agenda aberta para sexta”, escrita por ela · descrição e etiquetas lidas pela IA</td></tr>
+    <tr><td class="mono">media_text</td><td>en · legenda “Booking open for Friday” · descrição e etiquetas traduzidas</td></tr>
+    <tr><td class="mono">ad_media</td><td>anúncio KinksPRO · story · 02/12</td></tr>
+    <tr><td class="mono">ad_media</td><td>anúncio KinksPRO · story · 09/12</td></tr>
+    <tr><td class="mono">ad_media</td><td>anúncio KinksPRO · story · 16/12</td></tr>
+    <tr><td class="mono">ad_media</td><td>anúncio Dose VIP · story · 16/12</td></tr>
+  </table></div>
+</div>
+
+<h3>O que muda em relação a hoje</h3>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><code>Media</code>, <code>MediaVision</code>, <code>MediaPost</code></td><td><code>media</code>, <code>media_text</code>, <code>media_analysis</code> e <code>ad_media</code></td></tr>
+  <tr><td><code>group</code></td><td><code>purpose</code>, com nomes claros; continua decidindo como o arquivo é processado</td></tr>
+  <tr><td>legenda só em português</td><td>legenda com traduções</td></tr>
+  <tr><td><code>metadata</code></td><td>some; o que ainda é lido vira coluna, e os dados das artes vão com a parte de artes</td></tr>
+  <tr><td>5 tabelas antigas</td><td>não vêm para o motor novo</td></tr>
+</table></div>
+
+<h3>A tabela <code>media_analysis</code></h3>
+<p>Hoje a análise tem duas etapas. A <b>leitura</b> descreve a foto (21.969 feitas). A <b>checagem</b> diz se há sinal de IA e o nível de nudez (11.899 feitas; 10.092 mídias só têm a leitura). A checagem usa o Gemini e confere o sinal de IA com o Sightengine. Correção manual: nenhuma até hoje.</p>
+<div class="wrap"><table>
+  <tr><th>Bloco</th><th>Coluna</th><th>O que é</th><th>Hoje</th></tr>
+  <tr class="who"><td>Chave</td><td class="mono">media_id</td><td>a mídia (uma linha por mídia analisada)</td><td><code>media_id</code></td></tr>
+  <tr class="page"><td>Leitura</td><td class="mono">option_ids</td><td>serviços do catálogo reconhecidos na foto (2,6 em média)</td><td><code>registry_keys</code></td></tr>
+  <tr class="page"><td></td><td class="mono">read_model · read_version · read_at</td><td>modelo, versão do prompt e quando leu; descrição, etiquetas e texto de busca vão para <code>media_text</code>, um por idioma</td><td><code>model</code>, <code>prompt_version</code>, <code>analyzed_at</code></td></tr>
+  <tr class="page"><td></td><td class="mono">read_status · read_error</td><td><s>certo, tentar de novo ou falhou</s>: vai para a fila de trabalhos (<a href="jobs.html">jobs.html</a>)</td><td><code>scan_status</code>, <code>error</code></td></tr>
+  <tr class="when"><td>Checagem</td><td class="mono">image_kind</td><td>foto real, pessoa real editada por IA, pessoa sintética, imagem de IA sem pessoa, não é foto</td><td><code>ai_case</code></td></tr>
+  <tr class="when"><td></td><td class="mono">ai_verdict</td><td>limpa, conferir, forte, prova</td><td><code>ai_verdict</code></td></tr>
+  <tr class="when"><td></td><td class="mono">ai_score · external_ai_score</td><td>nota de 0 a 1 do Gemini e do Sightengine</td><td><code>ai_score</code>, <code>se_score</code></td></tr>
+  <tr class="when"><td></td><td class="mono">ai_generator_mark · ai_artifacts · ai_reasoning</td><td>selo visível de gerador (91), defeitos típicos de IA (117), explicação</td><td><code>ai_watermark</code>, <code>ai_artifacts</code>, <code>ai_reasoning</code></td></tr>
+  <tr class="when"><td></td><td class="mono">nudity_level · nudity_labels</td><td>nenhuma, sugestiva, nudez, explícita; e o que foi visto</td><td><code>adult_level</code>, <code>adult_labels</code></td></tr>
+  <tr class="when"><td></td><td class="mono">check_model · check_version · checked_at</td><td>modelo, versão e quando checou</td><td><code>enrich_model</code>, <code>enrich_version</code>, <code>enriched_at</code></td></tr>
+  <tr class="when"><td></td><td class="mono">check_status · check_error · check_attempts · check_retry_at</td><td><s>situação da checagem, inclusive a do Sightengine</s>: vai para a fila de trabalhos (<a href="jobs.html">jobs.html</a>)</td><td>4 colunas <code>enrich_*</code> e 4 <code>se_*</code></td></tr>
+  <tr class="dev"><td>Correção</td><td class="mono">ai_verdict_manual · nudity_level_manual</td><td>o que a moderação corrigiu à mão</td><td>mesmos nomes</td></tr>
+  <tr class="dev"><td></td><td class="mono">corrected_by · corrected_at</td><td>quem corrigiu e quando</td><td><code>manual_by</code>, <code>manual_at</code></td></tr>
+  <tr class="dev"><td></td><td class="mono">ai_verdict_final · nudity_level_final</td><td>o que vale: a correção, se houver, senão o automático. Calculado pelo banco; é o que o limite de nudez de cada site lê</td><td>novo</td></tr>
+  <tr><td>Histórico</td><td class="mono">history</td><td>resultados anteriores, quando a mídia é analisada de novo com outro modelo ou prompt</td><td><code>readings</code></td></tr>
+</table></div>
+<p class="note">Saem: <code>provider</code> (todas são Gemini; o modelo já diz), <code>ai_signals</code> (detalhe bruto, vai para <code>history</code>) e <code>enrich_requested</code> (pedido de modelo, vira parte da fila). As 38 colunas de hoje viram 30 em <code>media_analysis</code>, em quatro blocos, com nomes que dizem o que são; descrição, etiquetas e texto de busca vão para <code>media_text</code> (dono, 21/12: “já podemos usar a media_text para armazenar os dados de IA”). Na análise fica só o que não depende de idioma.</p>
+
+<h2>4. Pensando na plataforma de clips e packs</h2>
+<p class="lede">O dono avisou em 21/12 que, no futuro, vem uma plataforma de conteúdo adulto, com clips e packs à venda. Não entra agora, mas a mídia não pode travar esse caminho.</p>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Como fica</th><th>Quando</th></tr>
+  <tr><td>A plataforma é mais um site</td><td>mesma conta, mesmo login separado por site, mesma tabela <code>media</code>; <code>site_copies</code> já aceita um terceiro site</td><td>já serve</td></tr>
+  <tr><td>Arquivo pago não pode ser público</td><td>hoje tudo sai por <code>pub.altmediahost.com</code>. <code>media</code> ganha <code>storage</code> (público ou privado); clip e pack vão para o privado, com link temporário só para quem comprou</td><td>a coluna entra agora; o armazenamento privado, com a plataforma</td></tr>
+  <tr><td>Clip e pack</td><td>clip é uma mídia com <code>purpose</code> próprio; pack é uma lista de mídias, como a galeria</td><td>com a plataforma</td></tr>
+  <tr><td>Preço, compra, assinatura, repasse</td><td>área de venda própria, fora da mídia</td><td>com a plataforma</td></tr>
+  <tr><td>Quem aparece no clip</td><td>todas as pessoas que aparecem precisam estar verificadas e ter consentido, não só a dona da conta: uma tabela de pessoas por mídia, usando a verificação que já existe (<code>user_verification</code>)</td><td>com a plataforma; as duplas de hoje já são um caso parecido</td></tr>
+  <tr><td>Regras de conteúdo diferentes por site</td><td>o que a plataforma aceita pode não caber num anúncio. Cada site define o nível de nudez que entra nas suas listas, usando a análise da IA e a correção manual</td><td>a regra entra agora</td></tr>
+</table></div>
+
+<h2>5. Duas escolhas</h2>
+<div class="wrap"><table>
+  <tr><th>Escolha</th><th>Proposta</th><th>Por quê</th></tr>
+  <tr><td>Legenda</td><td>a mesma nos dois sites, traduzida por idioma</td><td>a legenda é da foto; a bio já varia por site, e quem quiser outro texto publica outra mídia</td></tr>
+  <tr><td>Moderação</td><td>mídia removida por quebrar regra sai de todos os sites; além disso, cada site tem um limite de nudez para entrar nas suas listas</td><td>remoção é sobre o arquivo; o limite é sobre onde ele pode aparecer, e muda com a plataforma de clips</td></tr>
+</table></div>
+
+<h2>6. Para depois</h2>
+<ul>
+  <li>O endereço do arquivo no armazenamento ganha o site, para as duas cópias conviverem.</li>
+  <li>Artes geradas e peças do studio: com a parte de artes.</li>
+  <li>Curtidas, comentários e depoimentos: com a parte de interação.</li>
+  <li>Gerar descrição e etiquetas nos idiomas do site (dono, 21/12): a IA lê a foto em um idioma e a tradução gera os outros. O lugar já existe (<code>media_text</code>); falta o tradutor.</li>
+</ul>
+</main>
+</body>
+</html>

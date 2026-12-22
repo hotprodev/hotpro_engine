@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: busca, feed e ranking</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+<style>
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .mock .row { display:flex; gap:14px; font-size:14px; align-items:center; flex-wrap:wrap; }
+  .mock .row b { font-size:15px; }
+  .mock .thumb { width:44px; height:56px; border-radius:6px; background:#d9d2c4; flex:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: busca, feed e ranking</h1>
+<p class="lede">Proposta de 21/12 (dono: “ok”, depois da recomendação de começar por aqui). Como o visitante acha um anúncio: a home, o feed com filtros, a busca, os destaques e os rankings.</p>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Cópia local do banco de produção, até 14/12. “30 dias” = 14/11 a 14/12, sem robôs.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Hoje</th></tr>
+  <tr><td>Anúncios no ar</td><td>237, em 27 cidades de 13 estados; 136 em São Paulo; 27 sem cidade. 165 postaram nos últimos 7 dias</td></tr>
+  <tr><td>Por onde se entra no site</td><td>home 33.012 visitas; feed 30.253 (9.169 vindas do Google); página de anúncio 26.274</td></tr>
+  <tr><td>Filtros no endereço de entrada do feed</td><td>1 filtro: 10.396 · 2: 9.083 · 3: 7.343 · 4: 3.179 · 5 ou mais: 98</td></tr>
+  <tr><td>Entradas mais comuns</td><td><code>/feed/sp</code> 2.724 · <code>/feed/dominadoras/sao-paulo</code> 1.999 · <code>/feed/rio-de-janeiro</code> 1.410 · <code>/feed/sao-paulo</code> 1.344 · <code>/feed/podolatria/sao-paulo</code> 954</td></tr>
+  <tr><td>Ordem do feed</td><td>quem publicou ou repostou mídia por último (<code>lastMediaAt</code>). Postar conteúdo novo dá +121% de visitas no dia (análise de 06/11)</td></tr>
+  <tr><td>Seções da lista</td><td>“especialistas” (a categoria principal é o filtro) e o resto; cidade vazia mostra o estado, e depois um sorteio do Brasil</td></tr>
+  <tr><td>Busca</td><td>a barra do feed acha <b>anúncio pelo nome</b> (a partir de 3 letras), <b>pelo telefone</b> (quando não está oculto) e <b>filtros</b> pelo nome e pelos apelidos (“golden” → Chuva Dourada). O nome passa por uma consulta ao banco a cada pausa na digitação (<code>/api/search-perfis</code>, com prova de humano), e diferencia acento (“Ines” não acha “Inês”)</td></tr>
+  <tr><td>Sugestões de filtro</td><td>chips montados com as sessões do Umami</td></tr>
+  <tr><td>Home</td><td>faixas: cerimônia, evento, finalistas, prêmio, destaques (concurso, evento, avulso), motéis, vídeos novos, recomendações, Top da Semana, serviços em destaque; depois o feed</td></tr>
+  <tr><td>Rankings</td><td>KinkScore do mês (visitas ×1, links ×2, contatos ×5, pessoas que curtiram ×10, curtidas ×1, depoimentos ×10), Top da Semana (24 vídeos, até 2 por anunciante), mais vistas (arte de compartilhamento), ranking da dupla</td></tr>
+  <tr><td>Cache</td><td>um cache por combinação de filtros; robôs inventando combinações levaram o site ao limite de memória 4 vezes em novembro. Hoje só combinação indexável entra no cache</td></tr>
+</table></div>
+
+<h2>2. O que está bom e fica</h2>
+<ul>
+  <li><b>Ordem por frescor de mídia:</b> sobe quem posta. É simples, todo mundo entende, e a análise mostra que é o que mais traz visita.</li>
+  <li><b>Endereço canônico:</b> filtros numa ordem fixa, um só lugar no endereço (cidade vence estado), 308 para a ordem certa, apelido nunca vira 404.</li>
+  <li><b>Até 4 filtros com link:</b> o quinto vira botão sem link, para o robô não entrar na árvore sem fim.</li>
+  <li><b>Cidade vazia:</b> mostra o estado, depois o país, com o aviso.</li>
+  <li><b>Especialistas primeiro:</b> quem tem o filtro como categoria principal aparece antes.</li>
+  <li><b>Teto de 2 por anunciante</b> no Top da Semana, e qualquer tela que mostra o ranking lê o mesmo cálculo.</li>
+</ul>
+
+<h2>3. O que muda, e por quê</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>Problema</th><th>No motor novo</th></tr>
+  <tr><td>um cache por combinação de filtros</td><td>a memória cresce com cada combinação que um robô inventa; contagem do botão e da página já divergiram</td><td><b>um retrato por site:</b> todos os anúncios no ar, com opções, lugar e viagens, numa estrutura só na memória; qualquer filtro é calculado em cima dela. Memória fixa, sem cache por combinação</td></tr>
+  <tr><td>busca de nome e telefone no banco a cada pausa na digitação; filtros no navegador</td><td>acento conta no nome; filtros só em português</td><td><b>a mesma busca</b> (nome, telefone, filtros, cidades), feita em cima do retrato do site: sem acento, sem consulta ao banco, e filtros no idioma de quem lê</td></tr>
+  <tr><td>sugestões a partir do Umami</td><td>recurso do site dependendo de uma ferramenta de fora</td><td>sugestões a partir da <code>page_view</code> do próprio motor, calculadas pelo worker uma vez por dia</td></tr>
+  <tr><td>destaque avulso é uma lista de ids na configuração</td><td>sem data de início e fim, sem quem pôs, sem histórico; a configuração vale para um site só</td><td><code>highlight</code> para o avulso e o pago, com início, fim, lugar e quem pôs, por site (seção 7). Concurso e evento continuam calculados</td></tr>
+  <tr><td>KinkScore calculado na hora, com cache</td><td>o número muda conforme o cache; o aviso do mês e o /sobre podem ler momentos diferentes</td><td><code>ranking_entry</code>: o worker grava a posição; mês fechado não muda mais</td></tr>
+  <tr><td>endereço só em português</td><td>não há como abrir em inglês e espanhol</td><td>português igual a hoje; inglês e espanhol com prefixo e termos traduzidos (seção 6)</td></tr>
+</table></div>
+
+<h2>4. A lista do feed</h2>
+<div class="grid2">
+<div class="wrap"><table>
+  <tr><th colspan="2">O retrato do site (na memória, não é tabela)</th></tr>
+  <tr><td>o que tem</td><td>cada anúncio no ar do site: nome, slug, avatar, cidade, viagens em andamento e próximas, opções marcadas, categoria principal, <code>last_media_at</code>, nota e número de depoimentos, selo de concurso</td></tr>
+  <tr><td>tamanho</td><td>237 anúncios hoje; mesmo com 10 mil, cabe folgado</td></tr>
+  <tr><td>quando refaz</td><td>quando um anúncio muda (aviso do banco pelo NOTIFY, como nos trabalhos), e uma vez por hora por segurança</td></tr>
+  <tr><td>quem usa</td><td>o feed, a contagem do botão “Ver N”, a busca, o sitemap e a arte de compartilhamento: o mesmo número por construção</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th>Regra</th><th>Proposta</th></tr>
+  <tr><td>Ordem</td><td><code>ad.last_media_at</code>: publicar ou repostar sobe o anúncio, como hoje</td></tr>
+  <tr><td>Seções</td><td>especialistas primeiro, depois o resto; o nome das seções vem dos arquivos de tradução, por site</td></tr>
+  <tr><td>Cidade</td><td>quem mora lá e quem está ou vai estar lá numa viagem (<code>user_trip</code>), com o selo da viagem no card</td></tr>
+  <tr><td>Cidade vazia</td><td>o estado, depois o país, com o aviso, como hoje (sem sorteio: no país, a mesma ordem por frescor)</td></tr>
+  <tr><td>Cliente logado</td><td>abre na cidade principal dele logo depois de entrar (decidido na interação)</td></tr>
+  <tr><td>Página</td><td>24 por vez, rolagem infinita, como hoje</td></tr>
+</table></div>
+</div>
+
+<h2>5. Busca</h2>
+<div class="grid2">
+<div class="card mock">
+  <div class="site">BUSCA · KINKSPRO</div>
+  <div style="border:1px solid var(--line);border-radius:999px;padding:4px 14px;margin-bottom:10px;font-size:14px">ana</div>
+  <div style="font-size:14px;line-height:1.9">
+    <div class="note" style="font-weight:700">ANÚNCIOS</div>
+    <div class="row"><span class="thumb" style="width:28px;height:36px"></span><b>Ana</b> <span class="note">São Paulo</span></div>
+    <div class="row"><span class="thumb" style="width:28px;height:36px"></span><b>Mistress Anabel</b> <span class="note">Curitiba · em viagem a SP</span></div>
+    <div class="note" style="font-weight:700;margin-top:6px">CIDADES</div>
+    <div>Anápolis, GO</div>
+    <div class="note" style="font-weight:700;margin-top:6px">FILTROS</div>
+    <div>Anal <span class="note">· especialidade</span></div>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td>O que acha</td><td>como hoje: anúncio pelo nome, anúncio pelo telefone (só se não estiver oculto), filtro pelo nome ou apelido; e cidade ou estado</td></tr>
+  <tr><td>Idioma</td><td>nomes e apelidos das opções e dos lugares no idioma de quem lê (<code>option_text</code>, <code>place_text</code>), sem acento e sem diferença de maiúscula</td></tr>
+  <tr><td>Por site</td><td>só anúncios do site em que a pessoa está</td></tr>
+  <tr><td>Onde roda</td><td>em cima do retrato do site, na memória: sem consulta ao banco por tecla. A prova de humano continua, contra quem varre a lista inteira</td></tr>
+  <tr><td>Anúncio fora do ar</td><td>não aparece; nome antigo leva ao atual pelo <code>ad_old_slug</code></td></tr>
+</table></div>
+</div>
+
+<h2>6. O endereço do feed</h2>
+<p>Português fica igual a hoje: as 9.169 entradas por mês vindas do Google chegam nesses endereços, e mudar custaria posição. Inglês e espanhol ganham prefixo e termos traduzidos, do <code>option_text.slug</code> e do <code>place_text.slug</code>. O resto das regras de SEO (sitemap, <code>hreflang</code>, outras páginas) fica para a frente de endereços e SEO.</p>
+<div class="wrap"><table>
+  <tr><th>Português (como hoje)</th><th>Inglês</th><th>Espanhol</th></tr>
+  <tr><td class="mono">/feed/dominadoras/sao-paulo</td><td class="mono">/en/feed/dommes/sao-paulo</td><td class="mono">/es/feed/dominatrices/sao-paulo</td></tr>
+  <tr><td class="mono">/feed/podolatria</td><td class="mono">/en/feed/foot-fetish</td><td class="mono">/es/feed/fetichismo-de-pies</td></tr>
+  <tr><td class="mono">/ana</td><td class="mono">/en/ana</td><td class="mono">/es/ana</td></tr>
+</table></div>
+<p class="note">Exemplos ilustrativos: os termos de verdade saem da tradução revisada. Nome de cidade só muda onde tem nome próprio no idioma; o slug do anúncio é o mesmo nos três.</p>
+
+<h2>7. Home e destaques</h2>
+<p class="note">Revisto em 21/12, depois da pergunta do dono (“preciso entender melhor essa proposta em comparação com hoje”). A primeira versão dizia que hoje é difícil saber por que alguém está ou não na faixa: errado, a tela do admin já diz (abas “Destaque no ar” e “Avulsos”, com o estado de cada pessoa).</p>
+
+<h3>Como funciona hoje</h3>
+<div class="wrap"><table>
+  <tr><th>Origem</th><th>De onde vem</th><th>Até quando</th><th>Selo</th></tr>
+  <tr><td>Concurso</td><td>calculado do resultado do prêmio (vencedoras e finalistas), o mesmo cálculo do selo do card</td><td>30 dias depois da cerimônia</td><td>“1º lugar”, “Finalista”</td></tr>
+  <tr><td>Evento</td><td>calculado de quem confirmou presença e continua aprovado; no máximo 6</td><td>o maior entre confirmação + 7 dias e fim do evento + 7 dias; mudar o prazo nas regras vale para quem já confirmou</td><td>nome do evento</td></tr>
+  <tr><td>Avulso</td><td>lista de ids na configuração <code>landing.destaque_banner_profiles</code></td><td>até alguém tirar da lista</td><td>“Destaque”</td></tr>
+</table></div>
+<p>As três somam, quem está em duas aparece uma vez (concurso vence), e cada origem segue a sua regra (ligada, todos os dias ou só dia útil, esconder no fim de semana com evento), em <code>landing.destaque_regras</code>. A home e a tela do admin usam as mesmas funções, então concordam.</p>
+
+<h3>As duas opções</h3>
+<div class="wrap"><table>
+  <tr><th>Pergunta</th><th>Hoje</th><th>A: como hoje, com o avulso arrumado (recomendo)</th><th>B: tudo gravado numa tabela</th></tr>
+  <tr><td>Concurso</td><td>calculado do resultado</td><td>igual</td><td>uma linha gravada quando o prêmio fecha; se o resultado mudar depois (uma finalista sai por fraude), precisa regravar, senão a home discorda do selo</td></tr>
+  <tr><td>Evento</td><td>calculado da confirmação</td><td>igual</td><td>uma linha gravada na confirmação, com o fim marcado; mudar o prazo só vale para quem confirmar depois</td></tr>
+  <tr><td>Avulso</td><td>lista sem data, fica até alguém tirar</td><td>tabela <code>manual_highlight</code>: início, fim (pode ficar vazio), quem pôs e quando tirou</td><td>igual a A, dentro da mesma tabela</td></tr>
+  <tr><td>Por que está ou não</td><td>a tela do admin já explica</td><td>igual</td><td>igual</td></tr>
+  <tr><td>Histórico</td><td>concurso e evento ficam nas tabelas deles; o avulso se perde</td><td>o avulso ganha histórico</td><td>tudo numa lista só</td></tr>
+  <tr><td>Dois sites</td><td>uma configuração</td><td>regras de cada origem em <code>home_section</code>, por site; avulso com <code>site_id</code></td><td><code>site_id</code> em cada linha</td></tr>
+</table></div>
+<p class="note">A primeira recomendação foi A, com uma tabela só para o avulso (<code>manual_highlight</code>). Revista no mesmo dia, depois do dono: “tenho planos para cobrar anúncios ou destaques no futuro bem próximo”.</p>
+
+<h3>Com cobrança: o que muda</h3>
+<div class="wrap"><table>
+  <tr><th>O destaque pago precisa de</th><th>Por quê</th></tr>
+  <tr><td>uma linha com início e fim</td><td>é um contrato: o período comprado tem que estar escrito, e não pode depender de uma regra que muda depois</td></tr>
+  <tr><td>ignorar as regras de quando aparece</td><td>o avulso de hoje some no fim de semana com evento; o pago não pode sumir no período que a pessoa pagou</td></tr>
+  <tr><td>um teto de vagas</td><td>a faixa tem espaço limitado (hoje no máximo 6 de evento, pelo carregamento da página); não dá para vender mais do que cabe, e para saber o que cabe é preciso contar as linhas que se cruzam no período</td></tr>
+  <tr><td>um lugar além da home</td><td>o que mais se vende em sites assim é o topo de uma busca: “em destaque em São Paulo”, “em destaque em Dominadoras”. A linha diz onde</td></tr>
+  <tr><td>a ligação com a compra</td><td>para saber o que foi pago, devolver se for o caso e avisar “seu destaque termina amanhã”</td></tr>
+</table></div>
+<p><b>Recomendação revista:</b> concurso e evento continuam calculados, pelos mesmos motivos de antes. O avulso e o pago moram na mesma tabela, <code>highlight</code>, porque têm a mesma forma: alguém escolheu (a equipe ou a compra), por um período, num lugar.</p>
+
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>highlight</code> (avulso e pago)</th></tr>
+  <tr><td class="mono">site_id · ad_id</td><td>quem aparece e em qual site</td></tr>
+  <tr><td class="mono">placement</td><td>onde: <code>home_strip</code> (a faixa da home) ou <code>feed_top</code> (o topo do feed)</td></tr>
+  <tr><td class="mono">place_id · option_id</td><td>no topo do feed: em qual cidade ou estado, e em qual filtro; vazio = em qualquer um</td></tr>
+  <tr><td class="mono">source</td><td><code>manual</code> (a equipe pôs) ou <code>paid</code> (comprado)</td></tr>
+  <tr><td class="mono">purchase_id</td><td>a compra, quando é pago (a tabela da compra fica para a área de cobrança)</td></tr>
+  <tr><td class="mono">starts_at · ends_at</td><td>o período; no avulso, o fim pode ficar vazio</td></tr>
+  <tr><td class="mono">label</td><td>o selo; vazio = “Destaque”</td></tr>
+  <tr><td class="mono">created_by · created_at</td><td>quem pôs e quando</td></tr>
+  <tr><td class="mono">removed_at · removed_by · note</td><td>quem tirou antes do fim, e por quê</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th>Regra</th><th>Proposta</th></tr>
+  <tr><td>Ordem na faixa</td><td>pago, avulso, evento, concurso; embaralha dentro de cada grupo, como hoje</td></tr>
+  <tr><td>Quando aparece</td><td>o pago segue só as próprias datas; avulso, evento e concurso seguem as regras de cada um (<code>home_section.settings</code>)</td></tr>
+  <tr><td>Vagas</td><td>teto de pagos ao mesmo tempo, por lugar, em <code>home_section.settings</code> (exemplo: 4 na faixa, 3 no topo de cada cidade e filtro); a venda para quando lota e mostra a próxima data livre</td></tr>
+  <tr><td>Selo</td><td>todo destaque pago aparece marcado como destaque, e nunca entra na ordem normal do feed: fica num bloco separado em cima</td></tr>
+  <tr><td>Rankings</td><td>pagar não mexe no KinkScore nem no Top da Semana</td></tr>
+  <tr><td>Anúncio fora do ar</td><td>o destaque não aparece enquanto o anúncio estiver fora; se foi pago, a regra de devolver ou estender fica para a área de cobrança</td></tr>
+</table></div>
+
+<h3>Exemplo: topo do feed em São Paulo</h3>
+<div class="grid2">
+<div class="card mock">
+  <div class="site">/feed/dominadoras/sao-paulo</div>
+  <div class="note" style="font-weight:700">EM DESTAQUE</div>
+  <div class="row" style="margin:6px 0 10px"><span class="thumb"></span><b>carla</b> <span class="tag ilus">Destaque</span><span class="thumb"></span><b>eva</b> <span class="tag ilus">Destaque</span></div>
+  <div class="note" style="font-weight:700">12 ESPECIALISTAS</div>
+  <div class="row" style="margin-top:6px"><span class="thumb"></span><span class="thumb"></span><span class="thumb"></span><span class="note">na ordem de sempre: quem postou por último</span></div>
+</div>
+<div class="card mock">
+  <div class="site">ADMIN · DESTAQUES · KINKSPRO</div>
+  <div style="font-size:14px;line-height:1.9">
+    <div><span class="tag ilus">Pago</span> <b>carla</b> · topo do feed · São Paulo, Dominadoras · 15/12 a 14/01</div>
+    <div><span class="tag ilus">Pago</span> <b>eva</b> · faixa da home · 20/12 a 27/12</div>
+    <div><span class="tag ilus">Avulso</span> <b>fê</b> · faixa da home · desde 10/12 · “parceria”</div>
+    <div><span class="tag ilus">Concurso</span> <b>ana</b> · Finalista · até 31/12 · automático</div>
+    <div class="note">Vagas na faixa da home: 1 de 4 pagas até 27/12</div>
+  </div>
+</div>
+</div>
+
+<h3>O que isso pede de outras áreas</h3>
+<ul>
+  <li><b>Uma área de cobrança</b>, ainda sem página: o que se vende (anúncio, destaque), compra, pagamento, recibo, devolução, aviso de vencimento. Em 22/11 ficou “fora por enquanto”; com o plano de cobrar em breve, ela entra na lista de frentes.</li>
+  <li><b>Cobrar o anúncio</b> (para ficar no ar) mexe no <code>ad</code>: o “no ar” passa a depender também do período pago. A coluna e a regra ficam para a área de cobrança.</li>
+  <li><b>Pontos jurídicos</b> da cobrança: na <a href="legal.html">página jurídica</a>.</li>
+</ul>
+
+<h2>8. Rankings</h2>
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>ranking_entry</code>: uma tabela para todos os rankings</th></tr>
+  <tr><td class="mono">site_id · ranking</td><td><code>score_month</code> (KinkScore), <code>top_videos_week</code>, <code>most_viewed_30d</code>; Awards e dupla entram quando chegarmos nelas</td></tr>
+  <tr><td class="mono">period_start</td><td>o mês ou a semana</td></tr>
+  <tr><td class="mono">position · ad_id · media_id</td><td>a posição, o anúncio e, no Top da Semana, o vídeo</td></tr>
+  <tr><td class="mono">points · parts</td><td>o total e as partes (visitas, links, contatos, pessoas, curtidas, depoimentos), para a tela dela explicar o número</td></tr>
+  <tr><td class="mono">closed · computed_at</td><td>período fechado não muda mais; o aberto é refeito pelo worker uma vez por hora</td></tr>
+</table></div>
+<ul>
+  <li><b>Fonte:</b> <code>ad_daily_count</code> e <code>interaction</code> (já decididos), por site, como ficou em “cada site com os seus”.</li>
+  <li><b>Pesos e tetos</b> (KinkScore, 2 vídeos por anunciante) ficam no código, com teste.</li>
+  <li><b>Quem lê:</b> o painel dela, o aviso do mês, o /sobre, a home, o Estúdio. Todos leem a mesma linha.</li>
+</ul>
+
+<h2>9. Aba “Seguindo”</h2>
+<div class="grid2">
+<div class="card mock">
+  <div class="site">FEED · KINKSPRO</div>
+  <div class="row" style="margin-bottom:10px"><span style="border-bottom:2px solid var(--ink);font-weight:700">Todos</span><span class="note">Seguindo · 3 novidades</span></div>
+  <div style="font-size:14px;line-height:1.9">
+    <div class="row"><span class="thumb" style="width:28px;height:36px"></span><b>ana</b> <span class="note">publicou 2 fotos · há 1 h</span></div>
+    <div class="row"><span class="thumb" style="width:28px;height:36px"></span><b>ana</b> <span class="note">vem para Campinas de 10 a 12/1</span></div>
+  </div>
+</div>
+<div>
+<p>Com o seguir no motor novo, o feed ganha uma segunda aba para quem está logado: só as anunciantes que a pessoa segue, com o que é novo (mídia, story, viagem), da mais recente para a mais antiga. Não precisa de tabela: lê <code>interaction</code> (follow), <code>ad_media</code> e <code>user_trip</code>.</p>
+<p class="note">Para quem não segue ninguém, a aba explica o seguir e sugere as mais vistas da cidade principal dele.</p>
+</div>
+</div>
+
+<h2>10. O que sai</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td>cache por combinação de filtros (<code>feed-profile-batch</code> e os da contagem)</td><td>o retrato do site</td></tr>
+  <tr><td>chips a partir do Umami</td><td>sugestões a partir da <code>page_view</code>, pelo worker</td></tr>
+  <tr><td>configurações <code>landing.destaque_banner_profiles</code> e <code>landing.destaque_regras</code></td><td><code>highlight</code> e <code>home_section</code></td></tr>
+  <tr><td>KinkScore e Top da Semana calculados na hora</td><td><code>ranking_entry</code></td></tr>
+  <tr><td>sorteio do Brasil na cidade vazia</td><td>a ordem por frescor no país</td></tr>
+</table></div>
+
+<h2>11. Para depois</h2>
+<ul>
+  <li>Endereços e SEO: sitemap por domínio e idioma, <code>hreflang</code>, endereços das outras páginas, robots.</li>
+  <li>As faixas próprias de Awards, eventos e motéis, quando chegarmos nessas áreas.</li>
+  <li><b>Quantas vezes por dia o anúncio sobe:</b> em discussão na <a href="billing.html">billing.html, seção 8</a>. Hoje 8 anunciantes republicam a cada 18 minutos e ficam no topo o dia todo.</li>
+</ul>
+</main>
+</body>
+</html>

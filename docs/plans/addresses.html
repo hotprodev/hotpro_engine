@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: endereços, idiomas e SEO</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n { text-align: right; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; min-width: 0; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .bar { background: #1c1b19; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+  .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar .btn.ghost { background: transparent; color: #fff; border-color: #6b665e; }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .fake { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .langs span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: endereços, idiomas e SEO</h1>
+<p class="lede">Frente aberta em 22/12 (dono: “Sim, começa”). Como os dois domínios e os cinco idiomas aparecem no endereço, o que acontece com os endereços de hoje na virada e o que o Google vê em cada site. <span class="tag open">Proposta, com as respostas do dono de 22/12</span></p>
+
+<div class="card">
+  <b>A proposta em uma tela</b>
+  <ul style="margin:8px 0 0">
+    <li>Cada site no seu domínio: <code>kinkspro.com</code> e <code>dosevip.com</code>.</li>
+    <li>Português sem prefixo; inglês, espanhol, alemão e francês em <code>/en</code>, <code>/es</code>, <code>/de</code> e <code>/fr</code>. Os cinco na primeira versão (dono, 22/12).</li>
+    <li>Os endereços de hoje do KinksPRO continuam iguais em português. Quase nada precisa de redirecionamento.</li>
+    <li>O idioma vem do endereço, nunca do navegador. O site só sugere a outra versão.</li>
+    <li>As palavras fixas do endereço ficam em inglês; filtros e lugares mudam de idioma pelo catálogo.</li>
+    <li>Antes da virada, um teste pede cada endereço conhecido ao site novo.</li>
+  </ul>
+</div>
+
+<h3>Respostas do dono, 22/12</h3>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Resposta</th><th>O que muda</th></tr>
+  <tr><td><b>Idiomas na primeira versão</b></td><td><span class="tag sim">decidido</span> “sim, com alemão e francês também”</td><td>Cinco idiomas: português, inglês, espanhol, alemão e francês (seções 2, 5 e 7)</td></tr>
+  <tr><td><b>O idioma no endereço</b></td><td><span class="tag sim">tratado como aceito</span> o dono somou o alemão e o francês na opção A</td><td>Português sem prefixo, os outros com prefixo (seção 4)</td></tr>
+  <tr><td><b>Awards, motéis, Estúdio, vídeos e indicações</b></td><td><span class="tag sim">decidido</span> migram todos; o Awards “fica já nessa rodada”, com as tabelas revistas</td><td>Nada fica no projeto atual depois da virada (seção 8). As tabelas do Awards estão na <a href="awards.html">awards.html</a></td></tr>
+  <tr><td><b>Eventos</b></td><td><span class="tag sim">decidido</span> “Sim, junto com o Guia”: vão para o motor novo na primeira versão</td><td>Seção 10</td></tr>
+  <tr><td><b>Eventos fora do Brasil</b></td><td><span class="tag sim">decidido</span> “com possibilidades de eventos fora do Brasil”</td><td>Seção 10</td></tr>
+  <tr><td><b>Guia</b></td><td><span class="tag sim">decidido</span> entra</td><td>Seção 11</td></tr>
+  <tr><td><b>Alcance dos sites</b></td><td><span class="tag sim">decidido</span> “os sites vão funcionar como diretórios globais”</td><td>Anúncios de qualquer país (seção 12). O padrão para quem chega sem idioma passa ao inglês (seção 7)</td></tr>
+</table></div>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Levantado no código do <code>develop</code> em 22/12.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Hoje</th></tr>
+  <tr><td><b>Endereço do anúncio</b></td><td><code>/&lt;slug&gt;</code>: minúsculo, sem acento, com hífen. Nasce <code>perfil-&lt;8 letras do id&gt;</code> e troca no primeiro nome salvo. Slug antigo leva ao atual por <b>308</b> (<code>PerfilSlugAntigo</code>). A busca é exata, então <code>/Ana</code> com maiúscula dá 404</td></tr>
+  <tr><td><b>Slugs proibidos</b></td><td><b>Não existe lista.</b> Uma página fixa vence o anúncio de mesmo nome, então uma anunciante chamada “Feed” ficaria sem página. A lista de rotas do proxy, usada para classificar tráfego, também não tem <code>events</code>, <code>motels</code> e <code>brand</code></td></tr>
+  <tr><td><b>Feed</b></td><td>Só caminho, sem parâmetro na URL. Ordem fixa dos filtros; o que foge dela vai por 308 para a canônica. Um lugar por endereço: cidade vence estado, e a cidade vai sem o estado, então cidades de mesmo nome colidem. Até 4 filtros com link; acima de 12, 404. Entra no Google com 1 filtro e 1 anúncio, 2 e 2, 3 e 3 (e diferente das páginas de cima); 4 ou mais, não, salvo se teve visita de busca em 90 dias</td></tr>
+  <tr><td><b>Páginas fixas</b></td><td>Em português: <code>/sobre</code>, <code>/guia</code>, <code>/outros-nichos</code>, <code>/info/politica-de-privacidade</code>, <code>/info/termos-de-uso</code>, <code>/confirmar-email</code>, <code>/preferencias-email</code>, <code>/reativar</code>. Em inglês: <code>/feed</code>, <code>/events</code>, <code>/awards</code>, <code>/motels</code>, <code>/double-trouble</code>, <code>/reviews</code>, <code>/videos</code>, <code>/brand</code> e as de entrar. A dupla é <code>/double-trouble/&lt;a&gt;--e--&lt;b&gt;</code></td></tr>
+  <tr><td><b>Redirecionamentos</b></td><td>No <code>next.config.mjs</code>: <code>/info/sobre-o-kinkspro</code>, <code>/guia-kinky</code> e <code>/contest</code> por 308, e cerca de 30 caminhos antigos da conta para <code>/me/…</code> por 307. O proxy não redireciona; só reescreve (altmodel.bio para as páginas de links, casca dos 18 anos). <code>www</code> e <code>http</code> ficam fora do código, na Cloudflare ou no Traefik</td></tr>
+  <tr><td><b>O que o Google lê</b></td><td><code>&lt;html lang="pt-BR"&gt;</code> em tudo. Canônica por página. <code>hreflang</code> só no anúncio, e apontando para ele mesmo (pt-BR e x-default). Imagem de compartilhamento por página (<code>/og/…</code>), dados estruturados por tipo de página e aviso ao IndexNow</td></tr>
+  <tr><td><b>Sitemaps e robots</b></td><td>Um índice com: páginas fixas, anúncios, motéis, Awards, eventos, duplas, exceções de busca e 18 arquivos do feed. O <code>robots.txt</code> tem regras por grupo de robô. O altmodel.bio serve o mesmo <code>robots.txt</code>, que aponta para o sitemap do KinksPRO</td></tr>
+  <tr><td><b>Idioma</b></td><td><b>Nenhum.</b> Cerca de 300 pontos do código fixam “pt-BR” e o “R$” está escrito à mão. Só a casca dos 18 anos tem português e inglês, sem mudar o endereço</td></tr>
+  <tr><td><b>Outros domínios</b></td><td>Só o altmodel.bio. Nada do Dose VIP no código</td></tr>
+</table></div>
+
+<h2>2. Quem chega e de onde</h2>
+<p class="note">Visitas de pessoas (sem robô) nos 30 dias até 22/12, pela primeira página e pelo site de onde vieram.</p>
+<div class="wrap"><table>
+  <tr><th>De onde</th><th>Visitas</th><th>Onde entram</th></tr>
+  <tr><td>Direto, favorito ou link interno</td><td class="n">62.986 (65%)</td><td>home 24.800, anúncio 17.214, feed 16.407</td></tr>
+  <tr><td><b>Google</b></td><td class="n"><b>28.223 (29%)</b></td><td><b>feed 13.926 (49%)</b>, home 8.849 (31%), anúncio 4.934 (17%), motéis 194, páginas fixas 311</td></tr>
+  <tr><td>Redes e páginas de links</td><td class="n">2.025</td><td>quase tudo no anúncio (1.515)</td></tr>
+  <tr><td>Outros sites</td><td class="n">2.143</td><td>quase tudo no anúncio (2.022)</td></tr>
+  <tr><td>Outros buscadores (Bing e outros)</td><td class="n">900</td><td>home e feed</td></tr>
+</table></div>
+<p>Em 90 dias, as pessoas entraram por <b>8.608 endereços diferentes</b>. São 7.554 do feed, e 3.278 deles vieram de busca. É essa lista que não pode quebrar na virada (seção 8).</p>
+
+<h3>Países e idiomas</h3>
+<p class="note">Pessoas que abriram um anúncio nos 30 dias até 22/12. O país vem do IP; o idioma é o primeiro que o navegador pede.</p>
+<div class="wrap"><table>
+  <tr><th>Onde estão</th><th>Pessoas</th><th>Português</th><th>Inglês</th><th>Espanhol</th><th>Outro</th></tr>
+  <tr><td>Brasil</td><td class="n">51.619 (93%)</td><td class="n">46.150</td><td class="n"><b>5.102</b></td><td class="n">124</td><td class="n">269</td></tr>
+  <tr><td>Portugal</td><td class="n">418</td><td class="n">344</td><td class="n">67</td><td class="n">3</td><td class="n">4</td></tr>
+  <tr><td>Países de língua espanhola</td><td class="n">691</td><td class="n">129</td><td class="n">163</td><td class="n">376</td><td class="n">23</td></tr>
+  <tr><td>Outros países (EUA 1.113, Canadá, Holanda, França…)</td><td class="n">2.928</td><td class="n">736</td><td class="n">1.493</td><td class="n">27</td><td class="n">672</td></tr>
+</table></div>
+<ul>
+  <li><b>Fora do Brasil são cerca de 4 mil pessoas por mês:</b> 1.723 com o navegador em inglês e 406 em espanhol. Em todos os países, 349 pessoas usam o navegador em francês e 156 em alemão. França (150), Alemanha (142), Suíça (74), Bélgica (36) e Áustria (10) somam 412. Os quatro idiomas novos são aposta de crescimento, não demanda de hoje.</li>
+  <li><b>No Brasil, 1 em cada 10 pessoas tem o navegador em inglês</b> (5.102). Se o site escolhesse o idioma pelo navegador, essas pessoas cairiam no inglês sem pedir. É por isso que o idioma vem do endereço (seção 6).</li>
+</ul>
+
+<h2>3. Os dois sites</h2>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td><b>Domínio</b></td><td>Cada site no seu: <code>kinkspro.com</code> e <code>dosevip.com</code>. <code>www</code> e <code>http</code> vão por 308 para o endereço principal</td></tr>
+  <tr><td><b>Para o Google</b></td><td>Dois sites independentes. Cada um tem o seu sitemap, o seu <code>robots.txt</code>, a sua propriedade no Search Console, a sua imagem de compartilhamento e os seus dados estruturados, com a marca dele</td></tr>
+  <tr><td><b>O mesmo anúncio nos dois</b></td><td>São duas páginas, cada uma canônica de si mesma. O texto já é separado por site (perfil, 21/12: “começa como cópia e depois segue vida própria”)</td></tr>
+  <tr><td><b>Endereço do anúncio</b></td><td><code>ad.slug</code> é por site (perfil, 21/12). Proposta: no Dose VIP ele nasce igual ao do KinksPRO quando estiver livre. Slug antigo continua levando ao anúncio por 308 (<code>ad_old_slug</code>, por site)</td></tr>
+  <tr><td><b>Entrar na conta</b></td><td>Já decidido na conta (21/12): mesma conta, entrada separada em cada site. Cada domínio tem o seu cookie de login</td></tr>
+</table></div>
+
+<h2>4. O idioma no endereço</h2>
+<div class="wrap"><table>
+  <tr><th>Opção</th><th>Como fica</th><th>Bom</th><th>Ruim</th></tr>
+  <tr class="best"><td><b>A. Português sem prefixo</b></td><td><code>/feed/…</code>, <code>/en/feed/…</code>, <code>/es/feed/…</code></td><td>Todos os endereços de hoje continuam iguais. Cada idioma tem endereço próprio, que o Google rastreia. Um domínio, um certificado, um login por site</td><td>No código, o português é o único idioma sem prefixo. O proxy resolve isso numa linha (seção 9)</td></tr>
+  <tr><td>B. Prefixo em todos</td><td><code>/pt/feed/…</code>, <code>/en/feed/…</code></td><td>Simétrico</td><td>Todo endereço de hoje muda. As 28 mil entradas do Google por mês passam por redirecionamento, e a virada arrisca posição</td></tr>
+  <tr><td>C. Subdomínio</td><td><code>en.kinkspro.com</code></td><td>Separa bem os idiomas</td><td>Outra propriedade no Search Console, outro certificado, e o login não passa de um subdomínio para o outro. O Google trata quase como outro site</td></tr>
+  <tr><td>D. Mesmo endereço</td><td>idioma por cookie ou pelo navegador</td><td>Endereço único</td><td>O Google rastreia sem cookie e de IP dos EUA: veria um idioma só. O inglês nunca entraria no Google. <span class="tag nao">Descartada</span></td></tr>
+</table></div>
+<p><b>Recomendo a A.</b> Ela é a única em que a virada não mexe em endereço nenhum do português, que é de onde vêm 93% das pessoas. Tratada como aceita em 22/12: o dono somou o alemão e o francês nela (<code>/de</code> e <code>/fr</code>).</p>
+
+<h2>5. As palavras do endereço</h2>
+<div class="wrap"><table>
+  <tr><th>Parte</th><th>Regra</th><th>Por quê</th></tr>
+  <tr><td><b>Palavras fixas</b> (<code>feed</code>, <code>events</code>, <code>about</code>…)</td><td>Em inglês, iguais nos cinco idiomas</td><td>Uma rota no código para cada página (regra de rotas em inglês). Ninguém procura no Google pela palavra fixa</td></tr>
+  <tr><td><b>Filtros do feed</b></td><td>Mudam de idioma: <code>option_text.slug</code> e <code>aliases</code>, por idioma e por site (catálogo, perfil 21/12)</td><td>É o que as pessoas procuram: quem busca em inglês escreve “dominatrix”, não “dominadoras”</td></tr>
+  <tr><td><b>Lugares</b></td><td><code>place_text.slug</code>: o nome que cada idioma usa. São Paulo fica <code>sao-paulo</code> nos cinco; Lisboa vira <code>lisbon</code> em inglês; país também muda (<code>brasil</code>, <code>brazil</code>). Revisto com o diretório global (seção 12)</td><td>Quem procura em inglês escreve “São Paulo” e “Lisbon”</td></tr>
+  <tr><td><b>Anúncio</b></td><td>O mesmo slug nos cinco idiomas</td><td>É o nome dela</td></tr>
+  <tr><td><b>Evento e motel</b></td><td>O mesmo slug nos cinco idiomas</td><td>É nome próprio</td></tr>
+</table></div>
+
+<h3>Exemplo</h3>
+<p class="note">Os filtros fora do português são ilustrativos: os definitivos saem da tradução do catálogo. Nome fictício.</p>
+<div class="wrap"><table>
+  <tr><th>Idioma</th><th>Feed com filtro</th><th>Anúncio</th><th>Sobre</th></tr>
+  <tr><td>Português</td><td><code>kinkspro.com/feed/dominadoras/sao-paulo</code></td><td><code>kinkspro.com/ana</code></td><td><code>/about</code></td></tr>
+  <tr><td>Inglês</td><td><code>kinkspro.com/en/feed/dominatrix/sao-paulo</code></td><td><code>kinkspro.com/en/ana</code></td><td><code>/en/about</code></td></tr>
+  <tr><td>Espanhol</td><td><code>kinkspro.com/es/feed/dominatrices/sao-paulo</code></td><td><code>kinkspro.com/es/ana</code></td><td><code>/es/about</code></td></tr>
+  <tr><td>Alemão</td><td><code>kinkspro.com/de/feed/domina/sao-paulo</code></td><td><code>kinkspro.com/de/ana</code></td><td><code>/de/about</code></td></tr>
+  <tr><td>Francês</td><td><code>kinkspro.com/fr/feed/dominatrices/sao-paulo</code></td><td><code>kinkspro.com/fr/ana</code></td><td><code>/fr/about</code></td></tr>
+</table></div>
+<p class="note">O Dose VIP segue o mesmo desenho: <code>dosevip.com/feed/sao-paulo</code>, <code>dosevip.com/en/feed/sao-paulo</code> e assim por diante.</p>
+<p>As regras do feed de hoje valem em cada idioma: ordem fixa dos filtros, até 4 com link, as contas de quando a página entra no Google (seção 1) e 308 para o endereço certo. Um filtro em português dentro de <code>/en</code> também vai por 308 para o filtro em inglês.</p>
+<p><code>pt</code>, <code>en</code>, <code>es</code>, <code>de</code>, <code>fr</code> e as palavras fixas novas entram na lista de slugs proibidos. Conferi: nenhum anúncio de hoje, nem slug antigo, usa uma delas.</p>
+
+<h2>6. Que idioma a pessoa vê</h2>
+<ul>
+  <li><b>O endereço manda.</b> <code>/en/…</code> é sempre inglês, para quem chega por link, pelo Google ou digitando.</li>
+  <li><b>Nunca redirecionar sozinho.</b> As 5.102 pessoas no Brasil com navegador em inglês continuam no português.</li>
+  <li><b>Sugerir, uma vez.</b> Quando o navegador pede um idioma que o site tem e a pessoa está fora do Brasil e de Portugal, uma faixa oferece a outra versão. A escolha fica gravada: num cookie para quem não tem conta, e em <code>user.locale</code> (conta, 21/12) para quem tem.</li>
+  <li><b>A faixa aparece só no navegador da pessoa,</b> depois de a página carregar. O HTML é o mesmo para todos, então a página continua em cache e o robô vê sempre a mesma coisa.</li>
+  <li><b>Trocar de idioma</b> no rodapé e no menu leva para a mesma página no outro idioma, com os filtros traduzidos. Se o anúncio ainda não tem o texto naquele idioma, a página abre com o texto original e um aviso.</li>
+  <li>E-mails e avisos seguem <code>user.locale</code>; a visita já grava o <code>locale</code> (visita, 20/12).</li>
+</ul>
+
+<h3>Exemplo</h3>
+<p class="note">Nome fictício.</p>
+<div class="grid2">
+<div class="mock">
+  <div class="site">KINKSPRO · /ana · VISITANTE NO CANADÁ, NAVEGADOR EM INGLÊS</div>
+  <div class="bar"><span>This page is also in English.</span><span><span class="btn">Read in English</span> <span class="btn ghost">Ficar no português</span></span></div>
+  <div class="fake">O anúncio da ana, em português, como hoje.</div>
+</div>
+<div class="mock">
+  <div class="site">KINKSPRO · RODAPÉ E MENU</div>
+  <div style="font-weight:700;font-size:15px">Idioma</div>
+  <div class="langs"><span class="on">Português</span><span>English</span><span>Español</span><span>Deutsch</span><span>Français</span></div>
+  <div class="note" style="margin-top:8px">Em <code>/feed/dominadoras/sao-paulo</code>, “English” leva para <code>/en/feed/dominatrix/sao-paulo</code>.</div>
+</div>
+</div>
+
+<h2>7. O que entra no Google em cada idioma</h2>
+<ul>
+  <li><b>Cada versão é canônica de si mesma.</b> A página em inglês não aponta para a em português.</li>
+  <li><b>As versões se apontam entre si</b> (<code>hreflang</code>), só entre as que existem e podem entrar no Google. Quem usa um idioma que o site não tem vai para o <b>inglês</b> (<code>x-default</code>). Com os sites como diretórios globais, um italiano que chega pelo Google entende melhor o inglês do que o português. O português continua sem prefixo, então nenhum endereço muda.</li>
+  <li><b>Feed em outro idioma:</b> entra quando todos os filtros do endereço estão traduzidos e revisados por nós. Valem as mesmas regras do português.</li>
+  <li><b>Anúncio em outro idioma:</b> entra quando a frase e a bio existem naquele idioma. A tradução automática vale, marcada como tal, e ela pode corrigir (perfil, 21/12).</li>
+  <li><b>Página fixa:</b> entra quando o texto existe nos arquivos de tradução do código.</li>
+  <li><b>Sitemap:</b> um índice por site e, dentro dele, um arquivo por tipo de página e idioma (anúncios em português, feed em inglês…). Só entram páginas que podem ir ao Google.</li>
+  <li><b>Abrir aos poucos:</b> uma tabela <code>site_locale</code> (site, idioma, aberto ao público, aberto ao Google, quando abriu). O inglês pode ficar no ar para quem tem o link e só depois entrar no Google. Começa pelo KinksPRO.</li>
+</ul>
+<p>Sobre a tradução automática: a política do Google não a proíbe. Ela pune página feita em massa e sem valor para quem lê, seja qual for a ferramenta. Por isso o catálogo, que é a maior parte da página, é revisado por nós, e o resto é acompanhado no Search Console depois de abrir.</p>
+
+<h3>O que o Google lê no topo de uma página</h3>
+<pre>&lt;html lang="pt-BR"&gt;
+&lt;link rel="canonical" href="https://kinkspro.com/feed/dominadoras/sao-paulo"&gt;
+&lt;link rel="alternate" hreflang="pt-BR" href="https://kinkspro.com/feed/dominadoras/sao-paulo"&gt;
+&lt;link rel="alternate" hreflang="en" href="https://kinkspro.com/en/feed/dominatrix/sao-paulo"&gt;
+&lt;link rel="alternate" hreflang="es" href="https://kinkspro.com/es/feed/dominatrices/sao-paulo"&gt;
+&lt;link rel="alternate" hreflang="de" href="https://kinkspro.com/de/feed/domina/sao-paulo"&gt;
+&lt;link rel="alternate" hreflang="fr" href="https://kinkspro.com/fr/feed/dominatrices/sao-paulo"&gt;
+&lt;link rel="alternate" hreflang="x-default" href="https://kinkspro.com/en/feed/dominatrix/sao-paulo"&gt;</pre>
+
+<h2>8. Os endereços de hoje na virada</h2>
+<p>O Dose VIP nasce sem endereço antigo. A virada só mexe no KinksPRO.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Proposta</th></tr>
+  <tr><td><b>Fica igual</b></td><td><code>/</code>, <code>/feed/…</code> com as regras de hoje, <code>/&lt;slug&gt;</code> e os slugs antigos, <code>/events/&lt;slug&gt;</code>, <code>/motels/&lt;slug&gt;</code>, <code>/awards/&lt;slug&gt;</code> e <code>/double-trouble/&lt;a&gt;--e--&lt;b&gt;</code>. É de onde vêm quase todas as entradas do Google</td></tr>
+  <tr><td><b>Muda, com 308</b></td><td>As páginas fixas em português ganham nome em inglês: <code>/sobre</code> → <code>/about</code> (a única com busca de verdade: 273 entradas do Google em 90 dias), <code>/guia</code> → <code>/guide</code>, <code>/info/termos-de-uso</code> → <code>/terms</code>, <code>/info/politica-de-privacidade</code> → <code>/privacy</code>, <code>/confirmar-email</code>, <code>/preferencias-email</code> e <code>/reativar</code>. Os links de e-mails antigos continuam funcionando</td></tr>
+  <tr><td><b>Sem corrente</b></td><td>Os redirecionamentos de hoje (<code>/guia-kinky</code>, <code>/contest</code>, os caminhos antigos da conta) passam a apontar direto para o endereço final, num salto só</td></tr>
+  <tr><td><b>Sai</b></td><td><code>/outros-nichos</code> (“fora” no inventário) vai por 308 para a home</td></tr>
+  <tr><td><b>Regras novas</b></td><td>Endereço com maiúscula vai por 308 para o minúsculo, em vez de 404. <code>/pt/…</code> vai por 308 para o endereço sem prefixo. Lista de slugs proibidos com as palavras fixas dos cinco idiomas</td></tr>
+  <tr><td><b>Satélites</b> <span class="tag sim">decidido 22/12</span></td><td>Migram todos na virada: Awards, eventos, motéis, Estúdio, vídeos, indicações e o Guia. Os endereços continuam os mesmos, agora servidos pelo motor novo. O projeto atual não atende nenhum endereço depois da virada, então não há convivência entre os dois para resolver</td></tr>
+</table></div>
+
+<h3>O teste da virada</h3>
+<ul>
+  <li><b>A lista:</b> todo endereço dos sitemaps de hoje, os 8.608 endereços de entrada dos últimos 90 dias, todos os slugs antigos e todas as origens de redirecionamento.</li>
+  <li><b>Antes de trocar o domínio:</b> o site novo responde a cada um, num endereço de teste. Cada resposta tem de ser 200 com a mesma canônica de hoje, ou 308 direto para o endereço final. Nenhum 404 e nenhum 500.</li>
+  <li><b>Depois de trocar:</b> o mesmo teste em produção no dia, e o Search Console acompanhado por 4 semanas (páginas indexadas e erros de rastreio).</li>
+</ul>
+
+<h2>9. Como fica no código</h2>
+<p>Tudo com o que o Next 16 já traz, conferido na documentação instalada (guia de internacionalização, <code>next/root-params</code> e <code>alternates</code> do <code>generateMetadata</code>). Para o endereço, não precisa de biblioteca.</p>
+<ul>
+  <li><b>O proxy</b> (<code>proxy.ts</code>, o antigo middleware) lê o domínio e o começo do caminho. <code>kinkspro.com/en/feed/x</code> vira, por dentro, <code>/kinkspro/en/feed/x</code>, e <code>kinkspro.com/feed/x</code> vira <code>/kinkspro/pt/feed/x</code>. Quem digitar <code>/pt/…</code> vai por 308 para o endereço sem prefixo.</li>
+  <li><b>As rotas</b> ficam em <code>app/[site]/[lang]/…</code>. <code>site</code> e <code>lang</code> são lidos em qualquer componente do servidor por <code>next/root-params</code>, sem passar de mão em mão. Componente do navegador e ação do servidor não leem isso: recebem da página.</li>
+  <li><b>Os textos fixos</b> vêm dos arquivos de tradução do código (decidido em 21/12), carregados só no servidor.</li>
+  <li><b>Uma função só</b> sabe o endereço de cada página em cada idioma, com os filtros traduzidos. O <code>hreflang</code>, o sitemap e o botão de idioma usam a mesma função. Assim, os três nunca discordam.</li>
+  <li><b>Datas, números e valores</b> pelo <code>Intl</code> do próprio JavaScript. A escolha de biblioteca para plural e frases com variável fica para a frente de telas.</li>
+</ul>
+
+<h2>10. Eventos no motor novo, também fora do Brasil</h2>
+<p class="lede">Dono, 22/12: os eventos vão para o motor novo “junto com o Guia”, na primeira versão. O que pesava para deixá-los no projeto atual (a hora errada fora do Brasil e o parceiro em dois bancos) deixa de existir.</p>
+<p class="note">Hoje: 4 séries, 8 edições (todas publicadas, nenhuma marcada para a frente, só em MG e SP), 13 parceiros, 4 ligações entre evento e parceiro e 80 participações. O módulo de eventos e parceiros tem cerca de 11 mil linhas no projeto atual.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><b>Lugar</b></td><td>Cidade e estado como texto (<code>cidade</code>, <code>uf</code>); a agenda filtra por estado e cidade</td><td>A cidade vem do catálogo <code>place</code>, que já tem país, estado e cidade (perfil, 21/12). A agenda filtra por país e cidade</td></tr>
+  <tr><td><b>Hora</b></td><td>Sempre mostrada no fuso de São Paulo (<code>features/events/lib/format.ts</code>). Um evento em Lisboa às 23h apareceria como 20h (19h no verão de lá)</td><td>Cada edição guarda o fuso do lugar e mostra a hora local, com o fuso escrito</td></tr>
+  <tr><td><b>Valor do ingresso e cupom</b></td><td>Só texto (<code>offerText</code>); “R$” escrito à mão no resto do site</td><td>Valor com moeda (<code>currency</code>)</td></tr>
+  <tr><td><b>Texto</b></td><td>Em português</td><td>Escrito no idioma de quem organiza e traduzido para os outros quatro, marcado como tradução, como a bio</td></tr>
+  <tr><td><b>Endereço</b></td><td><code>/events/&lt;slug&gt;</code></td><td>Igual em português, e com prefixo nos outros quatro idiomas: <code>/en/events/&lt;slug&gt;</code>. O país não entra no endereço do evento</td></tr>
+  <tr><td><b>“Eu vou”, divulgar e confirmar</b></td><td>Uma tabela só (<code>EventEditionParticipant</code>), ligada à conta, com ou sem anúncio</td><td>O mesmo fluxo e a mesma tabela só, com nome claro (<code>event_participant</code>)</td></tr>
+  <tr><td><b>Migração</b></td><td>—</td><td>Séries, edições, parceiros e participações vão no script da virada, junto com os anúncios. O lugar de hoje (cidade e UF em texto) é casado com o catálogo; o fuso das 8 edições é o de São Paulo</td></tr>
+</table></div>
+
+<h3>Galeria e créditos da festa</h3>
+<p>Dono, 22/12: a festa do Awards “vira evento”. Com isso, a galeria da cerimônia e os créditos de quem fotografou e filmou passam a ser da edição do evento, e qualquer festa pode ter os seus. O detalhe está na <a href="awards.html">awards.html</a>, seção 5.</p>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Uma linha é</th><th>Colunas</th></tr>
+  <tr><td><code>event_media</code></td><td>uma mídia da edição: capa ou galeria</td><td><code>event_edition_id</code>, <code>media_id</code>, <code>role</code> (capa, galeria), <code>position</code>, <code>caption</code>, <code>credit_id</code></td></tr>
+  <tr><td><code>event_credit</code></td><td>quem registrou a festa</td><td><code>event_edition_id</code>, <code>name</code>, <code>role</code> (foto, vídeo), <code>instagram</code>, <code>avatar_media_id</code>, <code>position</code></td></tr>
+</table></div>
+<p class="note">Comentários e curtidas ficam na mídia, e as marcações de pessoas em <code>media_person</code>, como em qualquer foto. Hoje a galeria tem 266 itens, todos da festa de 15/11.</p>
+
+<h2>11. O Guia</h2>
+<p><b>O Guia não é um texto sobre fetiche,</b> como dizia o inventário. É a lista de parceiros (<code>getGuidePartners</code>): 13 cadastrados hoje, e 4 deles também organizam eventos. Está fora do Google desde 14/10 por decisão do dono, para não virar sitelink.</p>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td><b>Endereço</b></td><td><code>/guide</code> nos cinco idiomas, com 308 de <code>/guia</code></td></tr>
+  <tr><td><b>Em qual site</b></td><td>Só no KinksPRO. Cada parceiro marca em que site aparece, e o Dose VIP pode ter o seu guia depois, sem mudar tabela</td></tr>
+  <tr><td><b>Google</b></td><td>Continua fora, como hoje</td></tr>
+  <tr><td><b>Texto do parceiro</b></td><td>Traduzido automaticamente para os outros idiomas e marcado, como a bio</td></tr>
+  <tr><td><b>Parceiro e eventos</b></td><td>Guia e eventos vão juntos para o motor novo (dono, 22/12), então o parceiro vive num banco só. Na página do parceiro, os eventos que ele organiza aparecem como hoje</td></tr>
+  <tr><td><b>Parceiro e patrocínio</b></td><td>Todo patrocinador do Awards é um parceiro (dono, 22/12: “Viram parceiros”). Como hoje, o admin escolhe onde cada parceiro aparece (no Guia, no rodapé, nos dois ou em nenhum), e o patrocinador que não está no Guia continua sendo parceiro. O Awards de 2026 traz 6 parceiros novos (<a href="awards.html">awards.html</a>, seção 6)</td></tr>
+</table></div>
+
+<h2>12. Diretório global</h2>
+<p class="lede">Dono, 22/12: “os sites vão funcionar como diretórios globais”. Anúncios de qualquer país, e não só eventos.</p>
+<p class="note">Hoje: 572 anúncios com estado brasileiro, 2 cadastrados em Lisboa e 153 sem lugar. Os lugares vêm do IBGE e das 27 siglas; país de fora é reconhecido só pelo nome.</p>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td><b>Catálogo de lugares</b></td><td>O <code>place</code> (país, estado e cidade, perfil 21/12) passa a ter o mundo. Fonte: o GeoNames, com cerca de 25 mil cidades (acima de 15 mil habitantes, mais as capitais), cada uma com o seu fuso e com nomes em vários idiomas para o <code>place_text</code>. O Brasil continua vindo do IBGE, com todos os municípios. Cidade menor fora da lista: o admin cadastra quando aparecer. A licença pede crédito ao GeoNames, que pode ficar na página Sobre</td></tr>
+  <tr><td><b>O lugar no endereço do feed</b></td><td>Continua um pedaço só, como hoje. Cada lugar tem um slug único no mundo: a cidade conhecida fica com o nome puro (<code>sao-paulo</code>, <code>lisboa</code>, <code>paris</code>), e a de mesmo nome ganha o estado ou o país no fim (<code>paris-texas</code>). <b>Os slugs brasileiros de hoje não mudam</b></td></tr>
+  <tr><td><b>Estado de fora</b></td><td>Pelo nome (<code>california</code>), nunca pela sigla: as siglas colidem com as UFs (<code>pa</code> é Pará e Pensilvânia; <code>ma</code> é Maranhão e Massachusetts)</td></tr>
+  <tr><td><b>Nome do lugar em cada idioma</b></td><td>O lugar usa o nome que cada idioma usa: <code>/feed/lisboa</code>, <code>/en/feed/lisbon</code>, <code>/de/feed/lissabon</code>, <code>/fr/feed/lisbonne</code>. País também: <code>brasil</code>, <code>brazil</code>, <code>brasilien</code>. Onde o idioma não tem nome próprio, como em São Paulo, o slug é o mesmo nos cinco. Isso troca a regra da seção 5, que deixava a cidade igual em todos</td></tr>
+  <tr><td><b>Fuso e moeda</b></td><td>O fuso vem da cidade. A moeda dos cachês já é por valor (<code>user_rate.currency</code>, perfil 21/12) e começa pela do país; o site mostra na moeda dela, sem converter</td></tr>
+  <tr><td><b>A home</b></td><td><b>O endereço <code>/</code> não muda pelo IP de quem visita.</b> O Google rastreia dos EUA: uma home que mudasse pelo IP mostraria a ele anúncios dos EUA, e as 8.849 entradas do Google por mês na home de hoje correriam risco. A home é a mesma para todos, e uma faixa no navegador oferece “Ver anúncios em Portugal” a quem está lá, levando a <code>/feed/portugal</code>. Quem entrou na conta continua abrindo o feed na cidade principal (21/12)</td></tr>
+  <tr><td><b>Sitemap</b></td><td>Só entram lugares com anúncio, pelas mesmas contas de hoje. O mundo no catálogo não enche o sitemap de página vazia</td></tr>
+  <tr><td><b>Verificação de quem anuncia fora</b></td><td>Hoje o documento é brasileiro: CPF único em <code>user_verification</code> (conta, 21/12), e a leitura do documento foi feita para RG e CNH. Para outro país: tipo de documento, país e número, e a leitura de passaporte. Isso volta para a <a href="account.html">account.html</a></td></tr>
+  <tr><td><b>Leis de cada país</b></td><td>Foi para a <a href="legal.html">legal.html</a> (item 23)</td></tr>
+</table></div>
+
+<h2>13. Em aberto</h2>
+<ul>
+  <li><b>Revisão do catálogo em quatro idiomas:</b> são 282 opções, 168 delas com descrição, vezes quatro idiomas. Proposta: o worker traduz, uma tela do admin mostra o que falta revisar por idioma, e cada idioma entra no Google quando o catálogo dele estiver revisado (<code>site_locale</code>, seção 7). Antes disso, o idioma já pode ficar no ar para quem tem o link. A tela segue a regra da tradução com IA, com “Traduzir este registro” e “Traduzir a tabela toda” (dono, 22/12; inventory.md, seção 11).</li>
+  <li><b>Termos e privacidade em cinco idiomas:</b> foi para a <a href="legal.html">legal.html</a> (item 22).</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li>Banco local (espelho de produção): <code>Visit</code> (entrada e origem, 30 e 90 dias, sem robô) e <code>TrackEvent</code> (país e idioma de quem abriu anúncio, 30 dias).</li>
+  <li>Código do projeto atual, levantado em 22/12 (seção 1).</li>
+  <li>Next 16.5.3, documentação instalada: <code>guides/internationalization.md</code>, <code>functions/next-root-params.md</code>, <code>functions/generate-metadata.md</code> (alternates), <code>file-conventions/metadata/sitemap.md</code>.</li>
+  <li>Google Search Central: <a href="https://developers.google.com/search/docs/essentials/spam-policies">políticas de spam</a> (tradução automática como abuso de conteúdo em escala), <a href="https://developers.google.com/search/blog/2024/03/core-update-spam-policies">atualização de março de 2024</a>, <a href="https://developers.google.com/search/updates">atualizações da documentação</a>.</li>
+  <li>Decisões anteriores do motor novo: <a href="profile.html">profile.html</a> (catálogo, <code>ad.slug</code>, <code>ad_old_slug</code>, <code>ad_text</code>), <a href="account.html">account.html</a> (login por site, <code>user.locale</code>), <a href="visit.md">visit.md</a> (<code>locale</code> na visita), <a href="feed.html">feed.html</a> (regras do endereço do feed).</li>
+</ul>
+</main>
+</body>
+</html>

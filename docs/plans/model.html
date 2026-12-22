@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: modelo revisado</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: modelo revisado</h1>
+<p class="lede">Proposta de 21/12/2026, para avaliar. O desenho anterior continua em diagram.html.</p>
+<p>O banco se divide em quatro áreas. A frase que ele conta é: <b>alguém entrou</b> (identidade), <b>fez alguma coisa</b> (atividade), <b>em algum anúncio</b> (conteúdo), <b>com ou sem cadastro</b> (conta).</p>
+
+<h2>1. O desenho</h2>
+<div class="wrap">
+<svg viewBox="0 0 1000 760" role="img" aria-label="Quatro áreas: identidade, com cookie e visit; atividade, com page_view e interaction; conteúdo, com profile, media e review; e conta, com user. A atividade liga a visita ao conteúdo.">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b665e"/></marker></defs>
+  <rect x="15" y="15" width="470" height="730" rx="14" fill="none" stroke="#7a4b12" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="31" y="39" font-size="13" font-weight="700" fill="#7a4b12">IDENTIDADE</text>
+  <text x="31" y="56" font-size="11.5" fill="#6b665e">quem entrou no site</text>
+  <rect x="510" y="15" width="215" height="425" rx="14" fill="none" stroke="#1d6b3a" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="526" y="39" font-size="13" font-weight="700" fill="#1d6b3a">ATIVIDADE</text>
+  <text x="526" y="56" font-size="11.5" fill="#6b665e">o que fez</text>
+  <rect x="750" y="15" width="235" height="425" rx="14" fill="none" stroke="#134a6b" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="766" y="39" font-size="13" font-weight="700" fill="#134a6b">CONTEÚDO</text>
+  <text x="766" y="56" font-size="11.5" fill="#6b665e">em que</text>
+  <rect x="510" y="475" width="475" height="270" rx="14" fill="none" stroke="#6a3f8f" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="526" y="499" font-size="13" font-weight="700" fill="#6a3f8f">CONTA</text>
+  <text x="526" y="516" font-size="11.5" fill="#6b665e">quem tem cadastro</text>
+  <rect x="35" y="70" width="210" height="186" rx="9" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="48" y="93" font-size="14.5" font-weight="700" fill="#7a4b12">cookie</text>
+  <text x="48" y="109" font-size="11.5" fill="#7a4b12">um navegador</text>
+  <text x="48" y="132" font-size="13" fill="#1c1b19">id · site_id</text>
+  <text x="48" y="152" font-size="13" fill="#1c1b19">created_at</text>
+  <text x="48" y="172" font-size="13" fill="#1c1b19">locale</text>
+  <text x="48" y="192" font-size="13" fill="#1c1b19">human_proof_at</text>
+  <text x="48" y="212" font-size="13" fill="#1c1b19">device_id</text>
+  <rect x="270" y="70" width="195" height="86" rx="9" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="283" y="93" font-size="14.5" font-weight="700" fill="#7a4b12">fingerprint</text>
+  <text x="283" y="116" font-size="13" fill="#1c1b19">cookie_id · provider</text>
+  <text x="283" y="136" font-size="13" fill="#1c1b19">value · components</text>
+  <rect x="270" y="170" width="195" height="86" rx="9" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="283" y="193" font-size="14.5" font-weight="700" fill="#7a4b12">device_link</text>
+  <text x="283" y="216" font-size="13" fill="#1c1b19">cookie_id · device_id</text>
+  <text x="283" y="236" font-size="13" fill="#1c1b19">reason · linked_at</text>
+  <rect x="35" y="300" width="430" height="250" rx="9" fill="#fbf1df" stroke="#7a4b12" stroke-width="1.5"/>
+  <text x="48" y="323" font-size="14.5" font-weight="700" fill="#7a4b12">visit</text>
+  <text x="48" y="339" font-size="11.5" fill="#7a4b12">uma ida ao site · não muda depois que termina</text>
+  <text x="48" y="362" font-size="11.5" fill="#6b665e">quem</text>
+  <text x="127" y="362" font-size="13" fill="#1c1b19">site_id · cookie_id · user_id · visitor_type</text>
+  <text x="48" y="382" font-size="11.5" fill="#6b665e">por onde</text>
+  <text x="127" y="382" font-size="13" fill="#1c1b19">ip · network_id</text>
+  <text x="48" y="402" font-size="11.5" fill="#6b665e">com quê</text>
+  <text x="127" y="402" font-size="13" fill="#1c1b19">browser_id · os_id · device_model_id · detected_engine</text>
+  <text x="48" y="422" font-size="11.5" fill="#6b665e"></text>
+  <text x="127" y="422" font-size="13" fill="#1c1b19">hardware_id · timezone · user_agent_id · header_set_id</text>
+  <text x="48" y="442" font-size="11.5" fill="#6b665e">quando</text>
+  <text x="127" y="442" font-size="13" fill="#1c1b19">started_at · last_seen_at</text>
+  <text x="48" y="462" font-size="11.5" fill="#6b665e">de onde</text>
+  <text x="127" y="462" font-size="13" fill="#1c1b19">referrer_url · traffic_source · entry_path</text>
+  <text x="48" y="482" font-size="11.5" fill="#6b665e">exceções</text>
+  <text x="127" y="482" font-size="13" fill="#1c1b19">bot_id · acting_admin_id · flags</text>
+  <rect x="35" y="600" width="430" height="126" rx="9" fill="#f1efea" stroke="#4a4a4a" stroke-width="1.5"/>
+  <text x="48" y="623" font-size="14.5" font-weight="700" fill="#4a4a4a">catálogos</text>
+  <text x="48" y="646" font-size="13" fill="#1c1b19">browser (nome e versão) · os (nome e versão)</text>
+  <text x="48" y="666" font-size="13" fill="#1c1b19">device_model · hardware</text>
+  <text x="48" y="686" font-size="13" fill="#1c1b19">network → asn</text>
+  <text x="48" y="706" font-size="13" fill="#1c1b19">user_agent (o texto como chegou) · header_set</text>
+  <rect x="525" y="70" width="185" height="150" rx="9" fill="#e5f4ea" stroke="#1d6b3a" stroke-width="1.5"/>
+  <text x="538" y="93" font-size="14.5" font-weight="700" fill="#1d6b3a">page_view</text>
+  <text x="538" y="109" font-size="11.5" fill="#1d6b3a">cada página aberta</text>
+  <text x="538" y="132" font-size="13" fill="#1c1b19">visit_id</text>
+  <text x="538" y="152" font-size="13" fill="#1c1b19">at</text>
+  <text x="538" y="172" font-size="13" fill="#1c1b19">path</text>
+  <text x="538" y="192" font-size="13" fill="#1c1b19">profile_id · result</text>
+  <rect x="525" y="245" width="185" height="176" rx="9" fill="#e5f4ea" stroke="#1d6b3a" stroke-width="1.5"/>
+  <text x="538" y="268" font-size="14.5" font-weight="700" fill="#1d6b3a">interaction</text>
+  <text x="538" y="284" font-size="11.5" fill="#1d6b3a">clique, curtida, seguir</text>
+  <text x="538" y="307" font-size="13" fill="#1c1b19">visit_id · user_id</text>
+  <text x="538" y="327" font-size="13" fill="#1c1b19">at · ended_at</text>
+  <text x="538" y="347" font-size="13" fill="#1c1b19">kind</text>
+  <text x="538" y="367" font-size="13" fill="#1c1b19">profile_id · media_id</text>
+  <text x="538" y="387" font-size="13" fill="#1c1b19">result</text>
+  <rect x="765" y="70" width="205" height="126" rx="9" fill="#e6f1f7" stroke="#134a6b" stroke-width="1.5"/>
+  <text x="778" y="93" font-size="14.5" font-weight="700" fill="#134a6b">profile</text>
+  <text x="778" y="109" font-size="11.5" fill="#134a6b">o anúncio</text>
+  <text x="778" y="132" font-size="13" fill="#1c1b19">user_id</text>
+  <text x="778" y="152" font-size="13" fill="#1c1b19">sites e idiomas</text>
+  <text x="778" y="172" font-size="13" fill="#1c1b19">os dados do anúncio</text>
+  <rect x="765" y="215" width="205" height="76" rx="9" fill="#e6f1f7" stroke="#134a6b" stroke-width="1.5"/>
+  <text x="778" y="238" font-size="14.5" font-weight="700" fill="#134a6b">media</text>
+  <text x="778" y="261" font-size="13" fill="#1c1b19">profile_id</text>
+  <text x="778" y="281" font-size="13" fill="#1c1b19">a foto ou o vídeo</text>
+  <rect x="765" y="310" width="205" height="110" rx="9" fill="#e6f1f7" stroke="#134a6b" stroke-width="1.5"/>
+  <text x="778" y="333" font-size="14.5" font-weight="700" fill="#134a6b">review · comment</text>
+  <text x="778" y="356" font-size="13" fill="#1c1b19">user_id · profile_id</text>
+  <text x="778" y="376" font-size="13" fill="#1c1b19">o texto e a nota</text>
+  <text x="778" y="396" font-size="13" fill="#1c1b19">visit_id</text>
+  <rect x="525" y="530" width="200" height="190" rx="9" fill="#f2eaf8" stroke="#6a3f8f" stroke-width="1.5"/>
+  <text x="538" y="553" font-size="14.5" font-weight="700" fill="#6a3f8f">user</text>
+  <text x="538" y="569" font-size="11.5" fill="#6a3f8f">a pessoa</text>
+  <text x="538" y="592" font-size="13" fill="#1c1b19">email · name</text>
+  <text x="538" y="612" font-size="13" fill="#1c1b19">role · status</text>
+  <text x="538" y="632" font-size="13" fill="#1c1b19">locale</text>
+  <text x="538" y="652" font-size="13" fill="#1c1b19">last_sign_in_at</text>
+  <text x="538" y="672" font-size="13" fill="#1c1b19">last_sign_in_method</text>
+  <rect x="765" y="530" width="205" height="190" rx="9" fill="#f2eaf8" stroke="#6a3f8f" stroke-width="1.5"/>
+  <text x="778" y="553" font-size="14.5" font-weight="700" fill="#6a3f8f">em volta da conta</text>
+  <text x="778" y="576" font-size="13" fill="#1c1b19">account · session (login)</text>
+  <text x="778" y="596" font-size="13" fill="#1c1b19">identity_check (documento)</text>
+  <text x="778" y="616" font-size="13" fill="#1c1b19">sanction</text>
+  <text x="778" y="636" font-size="13" fill="#1c1b19">account_link</text>
+  <text x="778" y="656" font-size="13" fill="#1c1b19">notification</text>
+  <g stroke="#6b665e" stroke-width="1.4" fill="none" marker-end="url(#arr)">
+    <path d="M140 300 L140 258"/>
+    <path d="M270 113 L247 113"/>
+    <path d="M270 213 L247 213"/>
+    <path d="M250 550 L250 598"/>
+    <path d="M525 145 L497 145 L497 340 L467 340"/>
+    <path d="M525 370 L467 370"/>
+    <path d="M710 135 L763 135"/>
+    <path d="M710 253 L763 253"/>
+    <path d="M465 520 L495 520 L495 600 L523 600"/>
+    <path d="M868 440 L868 473"/>
+    <path d="M765 600 L727 600"/>
+  </g>
+  <text x="878" y="462" font-size="11.5" fill="#6b665e">user_id</text>
+</svg>
+</div>
+
+<h2>2. Cada tabela é uma coisa que existe</h2>
+<div class="wrap"><table>
+  <tr><th>No mundo real</th><th>No banco</th><th>Linha nova quando</th></tr>
+  <tr><td>Uma pessoa com cadastro</td><td><code>user</code></td><td>se cadastra</td></tr>
+  <tr><td>Um aparelho</td><td><code>cookie.device_id</code></td><td>não é tabela: é o número que os cookies do mesmo aparelho têm em comum</td></tr>
+  <tr><td>Um navegador</td><td><code>cookie</code></td><td>chega um navegador sem cookie, e ele devolve o que recebeu</td></tr>
+  <tr><td>Uma ida ao site</td><td><code>visit</code></td><td>ver a parte 2b</td></tr>
+  <tr><td>Uma página aberta</td><td><code>page_view</code></td><td>a cada página</td></tr>
+  <tr><td>Um clique, uma curtida</td><td><code>interaction</code></td><td>a cada ato</td></tr>
+</table></div>
+
+<h2>2b. Quando nasce uma linha em visit</h2>
+<p class="note">Fechada em 21/12, já com todo mundo gravado, o <code>visitor_type</code> e o limite para ataques.</p>
+<p>Quem cria a visita é o servidor, no primeiro pedido, sem esperar cookie nem script. A cada página, ele procura uma visita com o mesmo cookie, a mesma conta, o mesmo IP e o mesmo aparelho, com atividade há menos de 30 minutos. <b>Achou, continua nela. Não achou, cria outra.</b> Quem não tem cookie é procurado pelo mesmo IP, texto de navegador e cabeçalhos.</p>
+<div class="wrap"><table>
+  <tr><th>Cria uma linha</th><th>Não cria</th></tr>
+  <tr><td>Outro cookie: primeira vez, outro navegador, aba anônima, cookie apagado</td><td>Abrir outra página, recarregar, outra aba do mesmo navegador</td></tr>
+  <tr><td>30 minutos sem atividade</td><td>Voltar antes de 30 minutos</td></tr>
+  <tr><td>Mudou o IP</td><td>Voltar ao IP anterior em menos de 30 minutos: continua a visita de antes</td></tr>
+  <tr><td>Trocou de conta, ou saiu da conta</td><td>Entrou na conta: completa a visita</td></tr>
+  <tr><td>Navegador, sistema, modelo, hardware ou fuso diferente do já medido</td><td>A primeira medição: completa a visita</td></tr>
+</table></div>
+<h3>Exemplo</h3>
+<div class="wrap"><table>
+  <tr><th>Hora</th><th>O que aconteceu</th><th>Visita</th></tr>
+  <tr><td>20:00</td><td>chega à tela dos 18+, no Wi-Fi</td><td><b>cria a 1</b>, incompleta</td></tr>
+  <tr><td>20:00</td><td>aceita, e o navegador manda a medição</td><td>completa a 1</td></tr>
+  <tr><td>20:05</td><td>entra na conta</td><td>completa a 1</td></tr>
+  <tr><td>20:10</td><td>vê três perfis</td><td>continua na 1</td></tr>
+  <tr><td>20:15</td><td>sai de casa, passa para o 4G</td><td><b>cria a 2</b></td></tr>
+  <tr><td>20:20</td><td>volta para o Wi-Fi</td><td>continua na 1</td></tr>
+  <tr><td>21:30</td><td>abre o site de novo, no Wi-Fi</td><td><b>cria a 3</b>, passou de 30 minutos</td></tr>
+  <tr><td>21:35</td><td>abre no Chrome, em vez do Safari</td><td><b>cria a 4</b>, é outro cookie</td></tr>
+</table></div>
+<p class="note">Atividade é página aberta ou ação registrada; aba aberta e parada não conta.</p>
+<h3>Quanto cada um preenche</h3>
+<div class="wrap"><table>
+  <tr><th>Quem</th><th><code>visitor_type</code></th><th>O que a visita tem</th></tr>
+  <tr><td>Pessoa que entrou</td><td><code>person</code></td><td>tudo</td></tr>
+  <tr><td>Quem parou na tela dos 18+</td><td><code>unknown</code></td><td>IP, rede, navegador declarado, origem e cookie</td></tr>
+  <tr><td>Robô que se declara (Google, Bing)</td><td><code>bot</code></td><td>IP, rede, texto, cabeçalhos e qual robô</td></tr>
+  <tr><td>Ferramenta (curl, bibliotecas)</td><td><code>tool</code></td><td>IP, rede, texto e cabeçalhos</td></tr>
+  <tr><td>Script que finge ser Chrome</td><td><code>unknown</code></td><td>IP, rede, texto e cabeçalhos; sem cookie e sem hardware</td></tr>
+</table></div>
+<p>Quem é bloqueado também entra, com <code>result = blocked</code> na <code>page_view</code>. O pré-carregamento que o próprio site faz não vira página aberta: ver a parte 2c.</p>
+<h3>Volume, 7 dias (07 a 13/12)</h3>
+<div class="wrap"><table>
+  <tr><th>Páginas</th><th class="n">Quantidade</th></tr>
+  <tr><td>Gente</td><td class="n">297.598</td></tr>
+  <tr><td>Robôs de busca</td><td class="n">170.545</td></tr>
+  <tr><td>Tela dos 18+</td><td class="n">24.275</td></tr>
+  <tr><td>Bloqueadas</td><td class="n">13.290</td></tr>
+  <tr><td>Outras</td><td class="n">6.873</td></tr>
+</table></div>
+<p class="note">São de 2,2 a 3,3 milhões de linhas por mês em <code>page_view</code>, ou 0,4 a 1 GB (estimativa; o teto soma os cliques dentro do site). O banco inteiro tem 3 GB hoje.</p>
+<h3>Limite num ataque</h3>
+<p>Conta quantas <b>visitas novas sem cookie</b> chegam a cada 5 minutos. Quem já passou da tela dos 18+, quem está logado e robô conferido ficam fora do limite.</p>
+<div class="wrap"><table>
+  <tr><th>Contado por</th><th class="n">Limite em 5 min</th><th>Maior pico em 8 dias</th></tr>
+  <tr><td>Operadora</td><td class="n">50</td><td>Claro 29; Amazon 523 e Microsoft 120 passariam do limite</td></tr>
+  <tr><td>User agent</td><td class="n">50</td><td>523, o mesmo caso da Amazon</td></tr>
+  <tr><td>Site inteiro</td><td class="n">150</td><td>527; o normal é 11</td></tr>
+</table></div>
+<p>Acima do limite, rede de hospedagem é recusada. Operadora comum continua recebendo só a tela dos 18+, para não barrar gente nova. Nos dois casos o registro vira uma visita agrupada por operadora e user agent, com a marca <code>grouped</code>.</p>
+
+<div class="card">
+  <h3>E se a pessoa usar outro navegador?</h3>
+  <p>Cada navegador guarda os próprios cookies. Abrir o site no Safari e depois no Chrome, no mesmo iPhone, dá dois cookies e duas visitas. O que junta os dois é o <code>device_id</code>, quando houver como saber que é o mesmo aparelho.</p>
+  <p>O mesmo cookie com outro nome de navegador também abre visita nova, mas sozinho não é suspeito: ver a parte 5b.</p>
+  <h3>E se o navegador só atualizou de versão?</h3>
+  <p>O cookie continua o mesmo, e o aparelho também. A visita seguinte aponta para a versão nova, e as antigas continuam com a versão da época. Não leva marca. O mesmo vale para o sistema.</p>
+  <p class="note">Campo vazio que é preenchido depois (a conta, ao entrar; o hardware, ao ser medido) completa a mesma visita, sem abrir outra.</p>
+</div>
+
+<h2>2c. Quem escreve cada linha</h2>
+<p class="note">Fechada em 21/12, depois do protótipo.</p>
+<p>Nenhum dos dois lados vê tudo. <b>Script só o servidor vê</b>, porque não roda nada no navegador. <b>Clique dentro do site, muitas vezes só o navegador vê</b>, porque a página já tinha sido pré-carregada e nem chega pedido ao servidor. Por isso os dois escrevem em <code>page_view</code>, e um campo diz quem confirmou.</p>
+<div class="wrap"><table>
+  <tr><th>O que aconteceu</th><th>Quem cria a linha</th><th><code>browser_seen_at</code></th></tr>
+  <tr><td>Pessoa abre o site pelo endereço ou pelo Google</td><td>servidor</td><td>preenchido segundos depois</td></tr>
+  <tr><td>Pessoa clica num perfil dentro do site</td><td>navegador</td><td>já nasce preenchido</td></tr>
+  <tr><td>Pessoa desiste na tela dos 18+</td><td>servidor</td><td>preenchido</td></tr>
+  <tr><td>Script, robô ou bloqueado</td><td>servidor</td><td><b>vazio</b></td></tr>
+  <tr><td>Pré-carregamento do próprio site</td><td>ninguém</td><td>só conta na tabela de cópia</td></tr>
+</table></div>
+<h3>O que muda nas tabelas</h3>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Mudança</th><th>Motivo</th></tr>
+  <tr><td><code>page_view</code></td><td>campo novo <code>browser_seen_at</code></td><td>separa página vista de página só pedida; é o número que a anunciante vê</td></tr>
+  <tr><td><code>visit</code></td><td>nenhum campo; dura no máximo 24 horas</td><td>o Bing não para nunca, e a visita dele não terminaria</td></tr>
+  <tr><td><code>interaction</code></td><td>nenhum campo; garante a visita antes de gravar</td><td>a visita é gravada em lote, e a curtida pode chegar antes</td></tr>
+  <tr><td>tabela de cópia</td><td>continua como hoje</td><td>já conta perfis distintos por recibo, com e sem pré-carregamento</td></tr>
+</table></div>
+<h3>O que muda no <code>proxy.ts</code></h3>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td>decide, conta e grava só a primeira vez de cada robô</td><td>decide, conta, gera o número da visita e da página, e põe na fila</td></tr>
+  <tr><td>não separa pré-carregamento de clique</td><td>separa, pela marca que o site já põe hoje</td></tr>
+  <tr><td>não consulta o banco por pedido</td><td>continua sem consultar</td></tr>
+</table></div>
+<h3>O que o protótipo mostrou (21/12)</h3>
+<div class="wrap"><table>
+  <tr><th>Pergunta</th><th>Resultado</th></tr>
+  <tr><td>O <code>proxy.ts</code> e as páginas usam a mesma memória?</td><td>sim, no build e no <code>next dev</code></td></tr>
+  <tr><td>Clique em página pré-carregada chega ao servidor?</td><td>não: zero pedidos; o navegador criou a linha</td></tr>
+  <tr><td>Dois servidores no ar: 250 visitas viram quantas?</td><td>499 só com memória; <b>de 254 a 256</b> com a visita também no cookie assinado</td></tr>
+  <tr><td>O servidor morre de repente</td><td>perde até 1 segundo de páginas; as visitas continuam ao voltar</td></tr>
+  <tr><td>O banco fica fora do ar</td><td>o site continua, e grava tudo quando o banco volta</td></tr>
+  <tr><td>Um registro ruim no lote</td><td>travou tudo na primeira versão; agora só ele é descartado</td></tr>
+  <tr><td>Custo por página</td><td>cerca de 0,08 ms</td></tr>
+</table></div>
+
+<h2>3. O que saiu, e onde foi parar</h2>
+<div class="wrap"><table>
+  <tr><th>Desenho anterior</th><th>Agora</th><th>Por quê</th></tr>
+  <tr><td><code>combination</code></td><td>campos da <code>visit</code></td><td>não corresponde a nada real; contando todo mundo, repete só 1,38 vez</td></tr>
+  <tr><td><code>cookie_origin</code></td><td>campos da <code>visit</code></td><td>cada ida tem uma origem; a primeira visita do cookie diz como ele conheceu o site</td></tr>
+  <tr><td><code>cookie_flag</code></td><td><code>visit.flags</code></td><td>raspagem acontece numa ida; as marcas do cookie são a soma das visitas dele</td></tr>
+  <tr><td><code>visitor</code></td><td><code>cookie.device_id</code></td><td>era uma tabela só com um número e uma data</td></tr>
+  <tr><td><code>cookie_visitor</code></td><td><code>device_link</code></td><td>só recebe linha quando há junção, e não uma para cada cookie</td></tr>
+  <tr><td><code>cookie_identifier</code></td><td><code>fingerprint</code></td><td>a mesma tabela, com nome mais claro</td></tr>
+  <tr><td><code>human_proof_id</code></td><td><code>cookie.human_proof_at</code></td><td>o recibo já leva o cookie dentro; basta a data em que a pessoa clicou</td></tr>
+</table></div>
+<p>Identidade e catálogos: de 21 tabelas para 17, contando as três de robô e a lista de nomes de aparelho, que não mudam.</p>
+
+<h2>3b. Onde fica a versão do navegador e do sistema</h2>
+<p>Nos catálogos <code>browser</code> e <code>os</code>, uma linha para cada versão. A visita aponta para as duas.</p>
+<div class="wrap"><table>
+  <tr><th>Catálogo</th><th>Campos</th><th>Exemplos de linha</th></tr>
+  <tr><td><code>browser</code></td><td><code>id</code>, <code>name</code>, <code>version</code></td><td>Chrome · 151 &nbsp; / &nbsp; Safari · 27</td></tr>
+  <tr><td><code>os</code></td><td><code>id</code>, <code>name</code>, <code>version</code></td><td>Android · 16 &nbsp; / &nbsp; iOS · 27.2 &nbsp; / &nbsp; Android · vazia</td></tr>
+  <tr><td><code>user_agent</code></td><td><code>id</code>, <code>text</code></td><td>o texto como o navegador mandou</td></tr>
+</table></div>
+<p>A versão não pode ficar no <code>user_agent</code>, como a primeira edição desta página dizia. O Chrome no Android manda o mesmo texto em aparelhos e versões diferentes, e informa o valor real à parte. Medido de 04 a 14/12: 92% das visitas de Android têm um texto que corresponde a mais de uma versão do sistema, e um único texto serve a 641 modelos de aparelho.</p>
+
+<h2>4. Os casos reais neste desenho</h2>
+<div class="wrap"><table>
+  <tr><th>Caso</th><th class="n">cookie</th><th class="n">aparelhos</th><th class="n">visit</th><th class="n">page_view</th></tr>
+  <tr><td>A · Android, chip e Wi-Fi</td><td class="n">1</td><td class="n">1</td><td class="n">12 ou mais</td><td class="n">52</td></tr>
+  <tr><td>B · Windows, sempre em casa</td><td class="n">1</td><td class="n">1</td><td class="n">13 ou mais</td><td class="n">38</td></tr>
+  <tr><td>C · iPhone, abas anônimas</td><td class="n">1.618</td><td class="n">2</td><td class="n">2.111 ou mais</td><td class="n">7.970</td></tr>
+  <tr><td>F · cinco contas, um Windows</td><td class="n">5</td><td class="n">5, ou 1 com a regra candidata</td><td class="n">13 ou mais</td><td class="n">22</td></tr>
+</table></div>
+<p class="note">"Ou mais" porque hoje a visita é cortada por dia: quem voltou à tarde no mesmo dia conta uma vez só, e no desenho novo conta duas.</p>
+
+<div class="card">
+  <h3>Caso C, por dentro</h3>
+  <p>A anunciante abre uma aba anônima, e o iPhone dela já é o aparelho 500.</p>
+  <div class="wrap"><table>
+    <tr><th>Momento</th><th>O que é gravado</th></tr>
+    <tr><td>Abre a aba e aceita a tela de 18+</td><td><code>cookie</code> 9001, com <code>device_id</code> igual ao próprio número, 9001</td></tr>
+    <tr><td>Navega</td><td>uma <code>visit</code> e as páginas</td></tr>
+    <tr><td>Entra na conta</td><td>a mesma <code>visit</code> recebe o <code>user_id</code>, que estava vazio</td></tr>
+    <tr><td>O hardware bate com o de outros cookies da conta</td><td><code>device_id</code> do 9001 vira 500, e uma linha em <code>device_link</code> diz o motivo</td></tr>
+  </table></div>
+  <p class="note">Desfazer a junção é devolver o número 9001 ao cookie. Números ilustrativos.</p>
+</div>
+
+<h2>5. Como as perguntas são respondidas</h2>
+<div class="wrap"><table>
+  <tr><th>Pergunta</th><th>Onde se lê</th></tr>
+  <tr><td>Quantas pessoas viram o perfil, e de onde vieram</td><td><code>page_view</code> pelo <code>profile_id</code>, com a origem na <code>visit</code></td></tr>
+  <tr><td>Várias contas no mesmo aparelho</td><td><code>visit</code> agrupada por <code>device_id</code>, contando <code>user_id</code></td></tr>
+  <tr><td>Cookie copiado para outra máquina</td><td>o mesmo <code>cookie_id</code> em visitas com <code>hardware_id</code> diferente</td></tr>
+  <tr><td>De onde partiu este voto, curtida ou depoimento</td><td>o <code>visit_id</code> dele</td></tr>
+  <tr><td>Quem usou este IP, em tal dia e hora</td><td><code>visit</code>, direto</td></tr>
+  <tr><td>Movimento de cada site e de cada idioma</td><td><code>site_id</code> da <code>visit</code>; o idioma está no <code>path</code></td></tr>
+</table></div>
+
+<h2>5b. O mesmo cookie em vários navegadores ou aparelhos</h2>
+<p>Cada mudança abre outra visita no mesmo cookie, então a cópia fica visível: um cookie com várias visitas que não combinam entre si. O cuidado é não marcar gente honesta.</p>
+<h3>Nome de navegador e de sistema não bastam</h3>
+<p>Em cinco meses, 97 cookies apareceram com dois nomes de navegador e 54 com dois sistemas. Quase todos têm explicação:</p>
+<div class="wrap"><table>
+  <tr><th>O que aparece</th><th class="n">Cookies</th><th>O que é</th></tr>
+  <tr><td>Brave e Chrome</td><td class="n">74 de 97</td><td>provavelmente o Brave: ele manda o mesmo texto do Chrome e só se identifica à parte</td></tr>
+  <tr><td>DuckDuckGo e Chrome</td><td class="n">10 de 97</td><td>o mesmo motivo</td></tr>
+  <tr><td>Android e Linux, ou iPhone e Mac</td><td class="n">45 de 54</td><td>a opção "ver site para computador" do celular</td></tr>
+  <tr class="worst"><td>Headless Chrome, com Android e Windows</td><td class="n">2</td><td>navegador sem tela: script de verdade</td></tr>
+</table></div>
+<h3>O aparelho físico, sim</h3>
+<p>A ficha de voto mede o aparelho a cada voto. Dos 2.292 cookies com dois votos ou mais, só um mudou de modelo: de um Galaxy (SM-S928B) para outro (SM-S942B) em 2 minutos e 20 segundos, com a mesma placa de vídeo, a mesma tela e o mesmo processador. Ele declarou 4 núcleos e 4 GB, pouco para esses modelos: parece emulador. Outros 7 mudaram só o texto da placa de vídeo, no mesmo aparelho.</p>
+<div class="wrap"><table>
+  <tr><th>Sinal, no mesmo cookie</th><th>Peso</th></tr>
+  <tr><td>Modelo do aparelho diferente</td><td>forte</td></tr>
+  <tr><td>Dois hardwares incompatíveis com páginas abertas ao mesmo tempo</td><td>forte</td></tr>
+  <tr><td>Navegador sem tela (headless)</td><td>forte</td></tr>
+  <tr><td>Fabricante da placa de vídeo diferente, em horários separados</td><td>médio</td></tr>
+  <tr><td>Hardware que nunca chega a ser medido, com muitas páginas</td><td>médio</td></tr>
+  <tr><td>Nome do navegador, sistema, versão, tela ou texto da placa</td><td>nenhum, sozinho</td></tr>
+  <tr><td>Qualquer diferença de hardware no Brave, que inventa os valores</td><td>nenhum</td></tr>
+</table></div>
+<p>A visita aberta é procurada pelo conjunto todo, e não pela última do cookie. Um script que alterna cinco aparelhos fica com cinco visitas correndo em paralelo, e não com milhares.</p>
+<h3>Decidido em 21/12</h3>
+<p><b>Tudo é medido no começo de cada visita</b>, em dois momentos. Hoje o navegador mede uma vez só, e depois na hora do voto.</p>
+<div class="wrap"><table>
+  <tr><th>Momento</th><th>O que</th></tr>
+  <tr><td>No pedido, na hora</td><td>IP, rede, texto do navegador, ordem dos cabeçalhos, origem, página de entrada, robô</td></tr>
+  <tr><td>Pelo navegador, segundos depois, num envio só</td><td>navegador real e versão, motor, sistema real e versão, modelo, hardware, fuso</td></tr>
+</table></div>
+<p>A primeira medição corrige o que o navegador declarou, sem abrir outra visita: "Android 10" vira "Android 16". Depois de medida, valor diferente abre outra.</p>
+<p>O navegador anota para qual visita já mediu. Se a anotação não é a da visita atual, ele mede. É isso que pega o cookie copiado: o segundo aparelho recebe a mesma visita, mas não tem a anotação. Ele mede, o valor não bate, e nasce outra visita.</p>
+<div class="wrap"><table>
+  <tr><th></th><th class="n">Hardware medido</th><th class="n">Versão do sistema</th><th>Modelo</th></tr>
+  <tr><td>Android</td><td class="n">99,5%</td><td class="n">97,1%</td><td>94%; Firefox e Brave não informam</td></tr>
+  <tr><td>iPhone</td><td class="n">94,2%</td><td class="n">sempre, ver nota</td><td>só a família, e em aba anônima nem isso (parte 5c)</td></tr>
+  <tr><td>Windows</td><td class="n">99,7%</td><td class="n">88,1%</td><td>não existe</td></tr>
+  <tr><td>Mac</td><td class="n">97,7%</td><td class="n">42,4%</td><td>não existe</td></tr>
+</table></div>
+<p class="note">Hardware e modelo: primeira visita de cada navegador, 05 a 13/12. Versão: todas as visitas, 06 a 13/12. Firefox no Windows e Safari no Mac não informam a versão. No iPhone, o Safari 26 em diante declara 18.6 ou 18.7, e a versão real sai da versão do Safari.</p>
+<p><b>O recibo dos 18+ fica preso ao navegador.</b> O recibo assinado leva o texto do navegador, sem os números de versão. Levado para um navegador com outro texto, ele deixa de valer e a tela dos 18+ volta. Atualizar a versão não derruba o recibo. Não precisa de coluna nova.</p>
+<h3>O que isso não pega</h3>
+<p>Script que copia o cookie e também finge o mesmo aparelho, ou que joga o cookie fora a cada pedido. Esses só aparecem pelo comportamento: quantos perfis diferentes leu, em que ritmo e a partir de qual rede. É o que o painel de cópia já faz hoje, e ele continua no motor novo.</p>
+
+<h2>5c. Quando dois cookies são o mesmo aparelho</h2>
+<p class="note">Regras fechadas em 21/12.</p>
+<p>A regra só compara cookies que entraram na <b>mesma conta</b>. Quem nunca entra em conta fica com um aparelho por cookie: são 98% dos cookies.</p>
+<div class="wrap"><table>
+  <tr><th>Sistema</th><th>Mesmo aparelho quando</th></tr>
+  <tr><td>Android</td><td>o modelo é o mesmo (SM-A175F). Sem modelo: mesma placa de vídeo, processador, memória e tela</td></tr>
+  <tr><td>iPhone</td><td>a tela é a mesma. Aba anônima do Safari: liga ao único iPhone daquele tamanho na conta</td></tr>
+  <tr><td>Windows e Mac</td><td>mesma placa de vídeo, processador e memória. A tela não conta, porque muda com monitor e zoom</td></tr>
+  <tr><td>Brave, e Firefox no Android e no Windows</td><td>não junta: esses navegadores escondem ou inventam o hardware</td></tr>
+</table></div>
+<p>Trava: se a versão do sistema voltou atrás, são dois aparelhos, e não junta.</p>
+<h3>O Safari inventa a tela em aba anônima</h3>
+<p>Em aba anônima, o Safari não diz a tela real. Ele responde uma de quatro telas fixas: 320×568, 375×667, 390×844 ou 414×896. Está no código aberto dele, e aparece nos dados:</p>
+<div class="wrap"><table>
+  <tr><th>iPhone</th><th class="n">Diz ter 414×896</th><th class="n">Volta em outro dia</th></tr>
+  <tr class="worst"><td>Safari 26 e 27, com essa tela</td><td class="n">54% dos cookies</td><td class="n">0,2%</td></tr>
+  <tr><td>Safari 26 e 27, com outra tela</td><td class="n"></td><td class="n">8,7%</td></tr>
+  <tr><td>Chrome e aplicativos</td><td class="n">0,6%</td><td class="n"></td></tr>
+</table></div>
+<h3>Aplicando em todas as contas, cinco meses</h3>
+<div class="wrap"><table>
+  <tr><th></th><th class="n">Contas</th><th class="n">Cookies</th><th class="n">Aparelhos</th><th class="n">Contas com 2+ cookies</th><th class="n">Dessas, 1 aparelho só</th></tr>
+  <tr><td>iPhone</td><td class="n">704</td><td class="n">3.099</td><td class="n">765</td><td class="n">234</td><td class="n">188</td></tr>
+  <tr><td>Android</td><td class="n">1.115</td><td class="n">1.664</td><td class="n">1.172</td><td class="n">184</td><td class="n">131</td></tr>
+  <tr><td>Windows</td><td class="n">452</td><td class="n">609</td><td class="n">472</td><td class="n">64</td><td class="n">44</td></tr>
+  <tr><td>Mac</td><td class="n">107</td><td class="n">149</td><td class="n">110</td><td class="n">16</td><td class="n">13</td></tr>
+</table></div>
+<h3>Casos reais</h3>
+<div class="wrap"><table>
+  <tr><th>Caso</th><th>Cookies</th><th>Resultado</th></tr>
+  <tr><td><b>C.</b> Anunciante verificada, abas anônimas</td><td>1.618 no iPhone: 2 com a tela real (393×852), 1.605 com a inventada, 11 sem medição; 1 no computador</td><td><b>1 iPhone</b> com 1.607 cookies e 1 computador. Os 11 sem medição ficam soltos</td></tr>
+  <tr><td><b>H.</b> iPhone com dois navegadores</td><td>Safari (428×926), Edge (428×926) e Safari anônimo (414×896)</td><td><b>1 aparelho</b></td></tr>
+  <tr><td><b>I.</b> Android, Instagram e Chrome</td><td>os dois SM-A175F; a placa vem escrita "ARM Mali-G57" num e "ANGLE (ARM, Mali-G57…)" no outro</td><td><b>1 aparelho</b></td></tr>
+  <tr><td><b>J.</b> iPhone e computador</td><td>3 no iPhone, 1 no Windows</td><td><b>2 aparelhos</b></td></tr>
+  <tr><td><b>K.</b> Trocou de iPhone</td><td>430×932 até agosto, 440×956 em novembro, e uma aba anônima em setembro</td><td><b>2 aparelhos</b>; a aba anônima fica à parte, porque serve aos dois</td></tr>
+  <tr class="worst"><td><b>L.</b> Junção errada</td><td>dois POCO do mesmo modelo, usados na mesma semana, um com Android 12 e outro com 13</td><td>a regra juntava; <b>a trava de versão separa</b></td></tr>
+  <tr class="worst"><td><b>F.</b> Cinco contas, um computador</td><td>5, um em cada conta</td><td><b>5 aparelhos</b>. A regra não junta contas diferentes</td></tr>
+</table></div>
+<h3>Quanto ela erra</h3>
+<p>De 425 junções, 2 têm sinal de erro (a versão do sistema voltou atrás), uma no iPhone e uma no Android. A trava pega as duas. Erro sem rastro não aparece nesse teste: duas pessoas na mesma conta, com iPhones do mesmo tamanho e na mesma versão, viram um aparelho.</p>
+<p>O caso F fica fora de propósito. Mesmo IP, mesmo hardware e poucos minutos de diferença é suspeita, e não prova: vai para <code>account_link</code>, para você decidir, e não para o <code>device_id</code>.</p>
+
+<h2>6. O que é decisão sua reaberta</h2>
+<div class="wrap"><table>
+  <tr><th>Você decidiu</th><th>A proposta</th><th>Por que reabrir</th></tr>
+  <tr><td>Tabela <code>combination</code></td><td>sai</td><td>a informação continua toda na <code>visit</code></td></tr>
+  <tr><td>User agent só atualiza</td><td>user agent e versões ficam fixos na visita</td><td>a visita passa a durar uma ida, e o registro vira prova</td></tr>
+  <tr><td>Origem e marcas no cookie</td><td>na <code>visit</code>, que é do cookie</td><td>continuam fora da <code>page_view</code>, sem precisar de tabela própria</td></tr>
+  <tr><td><code>visitor</code> e <code>cookie_visitor</code></td><td><code>device_id</code> e <code>device_link</code></td><td>a mesma função, com muito menos linhas</td></tr>
+</table></div>
+<p>Continua como você decidiu: nada de rede no "quem", sem coluna de dia, nada é apagado, idioma no cookie, entrada na conta guardada no <code>user</code>, um cookie por aba anônima e a junção desfazível.</p>
+
+<h2>7. O que ainda não está detalhado</h2>
+<ul>
+  <li><b>O perfil</b> tem página própria, em avaliação: <a href="profile.html">profile.html</a>.</li>
+  <li><b>O resto de conteúdo e a conta</b> aparecem só como mapa. Os campos vêm do modelo de 22/11, que precisa ser revisto com esta divisão.</li>
+  <li><b>Depoimento e comentário com tabela própria</b> contraria a decisão de 22/11, de pôr tudo numa tabela só de interações.</li>
+</ul>
+<p class="note">Medições: banco local, espelho de produção, até 14/12/2026.</p>
+<h2>8. Esquemas no banco</h2>
+<p class="lede">Proposta de 21/12, depois da dúvida do dono: “deveríamos ter um esquema separado para os dados de identidade e visitas? realmente tenho dúvida”.</p>
+<p>Hoje 2,7 dos 3,1 GB do banco (88%) são visitas e telemetria: <code>TrackEvent</code> 852 MB, <code>Visit</code> 632 MB, <code>TrafficBucket</code> 354 MB, <code>IpRegistry</code> 313 MB, <code>DeviceFingerprint</code> 306 MB e menores. O resto do sistema inteiro cabe em uns 370 MB.</p>
+<div class="wrap"><table>
+  <tr><th>Esquema</th><th>O que guarda</th></tr>
+  <tr><td class="mono">public</td><td>conta, perfil, anúncio, mídia, interações: o sistema</td></tr>
+  <tr><td class="mono">tracking</td><td>quem visita e o que viu: cookie, visitante, combinação, visita, página vista (por mês), catálogos de navegador, sistema, aparelho e rede, medições de desempenho</td></tr>
+  <tr><td class="mono">pgboss</td><td>a fila de trabalhos (criado pelo pg-boss)</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th></th><th>Tudo em <code>public</code></th><th>Esquemas no mesmo banco</th><th>Banco separado</th></tr>
+  <tr><td>Ligação visita → conta</td><td>sim</td><td>sim: chave estrangeira entre esquemas funciona</td><td>não: o banco não garante; só o código</td></tr>
+  <tr><td>Cópia do banco para o dev</td><td>leva 3,1 GB</td><td>dá para copiar só o sistema (uns 370 MB) e deixar as visitas de fora</td><td>idem</td></tr>
+  <tr><td>Apagar meses antigos</td><td>no meio das outras tabelas</td><td>só dentro de <code>tracking</code></td><td>idem</td></tr>
+  <tr><td>Quem pode ler o IP</td><td>quem lê o banco</td><td>um usuário do banco pode ler o sistema sem ver <code>tracking</code></td><td>idem</td></tr>
+  <tr><td>Conexões e operação</td><td>uma</td><td>uma</td><td>duas conexões, duas cópias, dois monitoramentos</td></tr>
+</table></div>
+<p><b>Dono, 21/12: “sinceramente não vi muita vantagem de deixar tele em schema separado”. Fica tudo em <code>public</code>; só o <code>pgboss</code> fica à parte, porque o pg-boss cria o esquema dele sozinho.</b> O backup sem as visitas funciona igual em <code>public</code>, com a lista de tabelas no <code>--exclude-table-data</code>. A proposta original segue abaixo, riscada.</p>
+<p style="text-decoration:line-through;opacity:.6"><b>Recomendo esquemas no mesmo banco.</b> Ganha a separação sem perder as ligações. Se um dia as visitas pesarem demais, <code>tracking</code> já está separado e pode ir para outro banco ou servidor.</p>
+<p class="note">Dá para mudar depois: a migração que o Prisma gera apaga e recria a tabela, mas ela pode ser trocada à mão por <code>ALTER TABLE … SET SCHEMA</code>, que move a tabela na hora, sem copiar dados. A documentação do Prisma 7 mostra o recurso com <code>schemas = [...]</code> no datasource e <code>@@schema("...")</code> em cada modelo, com relações entre esquemas. Onde ficam as interações (curtidas, cliques no WhatsApp) se decide na parte de interação.</p>
+<h3>Backup só do sistema</h3>
+<p>Sim, com uma opção do <code>pg_dump</code>, nos dois casos:</p>
+<div class="wrap"><table>
+  <tr><th>Backup</th><th>Comando</th><th>Para quê</th></tr>
+  <tr><td>completo</td><td class="mono">pg_dump kpro</td><td>segurança: as provas de fraude (contas ligadas, aparelhos) moram em <code>tracking</code></td></tr>
+  <tr><td>só o sistema, sem as tabelas de visita</td><td class="mono">pg_dump -N tracking -N pgboss kpro</td><td>restauração rápida do essencial</td></tr>
+  <tr><td>sistema com as tabelas de visita vazias</td><td class="mono">pg_dump --exclude-table-data='tracking.*' --exclude-table-data='pgboss.*' kpro</td><td>cópia para o dev: o app sobe inteiro, sem as visitas</td></tr>
+</table></div>
+<p><b>Regra que isso pede:</b> as ligações vão só de <code>tracking</code> para o sistema (a visita aponta para a conta), nunca ao contrário. Se uma tabela do sistema tiver chave estrangeira para uma visita, o backup sem as visitas não restaura essa ligação. Quando o sistema precisar lembrar de uma visita (ex.: em qual visita a conta foi criada), guarda o número sem chave estrangeira, ou a ligação mora em <code>tracking</code>.</p>
+<p class="note">Com base de dados separada, o agendamento do Coolify já escolhe a base pelo nome (o campo de hoje é “databases to backup”). Com esquemas, o backup só do sistema é um comando agendado.</p>
+</main>
+</body>
+</html>

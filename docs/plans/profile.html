@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: o perfil</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: o perfil</h1>
+<p class="lede">21/12/2026. Fechamos uma parte por vez. Números do banco local, espelho de produção, até 14/12.</p>
+
+<h2>1. O que está fechado</h2>
+<ul>
+  <li><b>Um cadastro só por pessoa</b>, com um anúncio em cada site.</li>
+  <li><b>Iguais nos dois sites:</b> serviços, viagens, links, aprovação, características, idiomas, equipamentos, endereço e jeitos de atender.</li>
+  <li><b>Nome artístico, frase e bio:</b> o segundo anúncio começa como cópia e depois segue vida própria.</li>
+  <li><b>Mídia:</b> enviada uma vez só, com a marca d’água de cada site.</li>
+  <li><b>Cachês:</b> valor de 1 hora por categoria (sem valor = “sob consulta”), atendimento especial que junta categorias; no externo, Uber e taxa de deslocamento à parte, motel ou hotel sempre do cliente.</li>
+  <li><b>Contato, destaques e pausa:</b> de cada anúncio; contato começa como cópia e ela escolhe ao salvar; relato de contato pausa todos os anúncios com aquele número; “Pausar todos” no painel.</li>
+  <li><b>Galeria e stories:</b> todas as mídias num lugar só, com a marca de onde aparece cada uma; ela escolhe os sites ao enviar, publicar, ordenar e trocar o avatar.</li>
+</ul>
+<p>Nos serviços, cada site só muda a ordem em que mostra. A Mistress Rayza Braga marcou 57 serviços, 6 deles convencionais:</p>
+<div class="grid2">
+  <div class="ad"><header class="kp">kinkspro.com</header><div class="in">
+    <p><b>Fetiches primeiro</b></p>
+    <span class="pill">Podolatria</span><span class="pill">Inversão / Pegging</span><span class="pill">Sadismo</span><span class="pill">Bondage</span>
+    <p class="note">Depois, os 6 convencionais</p></div></div>
+  <div class="ad"><header class="dv">dosevip.com</header><div class="in">
+    <p><b>Convencionais primeiro</b></p>
+    <span class="pill">Sexo vaginal</span><span class="pill">Massagem sensual</span><span class="pill">Massagem tântrica</span><span class="pill">Masturbação</span>
+    <p class="note">Depois, os fetiches e o resto</p></div></div>
+</div>
+
+
+<h2>2. Proposta para o resto: uma pergunta só</h2>
+<p class="lede">Revisão de 21/12. Tudo fechado, cachês inclusive.</p>
+<p>Para cada informação: <b>se ficasse diferente nos dois sites, seria um erro ou uma escolha dela?</b></p>
+<ul>
+  <li><b>Erro</b> → fica no <b>cadastro</b>: ela preenche uma vez e vale nos dois.</li>
+  <li><b>Escolha</b> → fica no <b>anúncio</b>: começa como cópia e cada site tem o seu.</li>
+</ul>
+<div class="wrap"><table>
+  <tr><th>Informação</th><th>Se ficasse diferente</th><th>Onde fica</th></tr>
+  <tr><td>Serviços, viagens, links, aprovação</td><td>já fechado</td><td>cadastro</td></tr>
+  <tr><td>Categorias</td><td>erro: é o que ela é</td><td>cadastro</td></tr>
+  <tr><td>Características, idiomas, equipamentos</td><td>erro: a altura não muda de um site para o outro</td><td>cadastro</td></tr>
+  <tr><td>Endereço, cidade e jeitos de atender (meu local, externo, virtual)</td><td>erro: se mudou de endereço, mudou nos dois</td><td>cadastro</td></tr>
+  <tr><td>Cachês, por categoria</td><td>erro: a mesma categoria custa o mesmo em qualquer site</td><td>cadastro</td></tr>
+  <tr class="new"><td>Nome artístico, frase, bio e condições</td><td>já fechado</td><td>anúncio</td></tr>
+  <tr class="new"><td>Telefone, Telegram, esconder telefone ou valores</td><td>escolha: um segundo número para um dos sites</td><td>anúncio</td></tr>
+  <tr class="new"><td>Galeria, avatar, stories</td><td>escolha: o que mostrar em cada site</td><td>anúncio</td></tr>
+  <tr class="new"><td>Cinco destaques</td><td>escolha: o que aparece primeiro para cada público</td><td>anúncio</td></tr>
+  <tr class="new"><td>Pausa</td><td>escolha: parar num site e seguir no outro</td><td>anúncio</td></tr>
+</table></div>
+<p class="note">Categorias, ideia sua de 21/12: quem tem a categoria Acompanhantes pode anunciar no Dose VIP (101 dos 269 perfis no ar), e o anúncio lá só vai ao ar quando ela liga.</p>
+<h3>Valor por categoria</h3>
+<p><b>Fechado em 21/12:</b> cada categoria tem o seu valor de 1 hora, e ela pode criar um atendimento especial que junta categorias. No grupo de anunciantes, quem atende em mais de um tipo respondeu que cada tipo tem o seu valor; algumas disseram “depende do caso”.</p>
+<p><b>Fechado em 21/12:</b> categoria sem valor aparece como “sob consulta”, o que atende quem disse “depende do caso”.</p>
+<div class="wrap"><table>
+  <tr><th>Exemplo</th><th>1 hora</th><th>Onde aparece</th></tr>
+  <tr><td>Dominatrix</td><td>R$ 1.000</td><td>card do KinksPRO em Dominadoras</td></tr>
+  <tr><td>Acompanhante</td><td>R$ 800</td><td>card do Dose VIP, e do KinksPRO em Acompanhantes</td></tr>
+  <tr><td>Especial: acompanhante com dominação</td><td>R$ 1.200</td><td>na lista de valores do perfil, nos dois sites</td></tr>
+</table></div>
+<ul>
+  <li><b>O valor não muda entre meu local e externo.</b> Dos 90 perfis no ar com os dois ligados, só 2 preencheram os dois valores, e iguais. O valor de 1 hora passa a ser da categoria, e não do jeito de atender.</li>
+  <li><b>Virtual</b> já é uma categoria hoje; continua com a sua unidade de 10 minutos.</li>
+  <li><b>2 horas, pernoite e outros valores</b> continuam na lista, cada um ligado a uma categoria ou a um atendimento especial.</li>
+  <li><b>Card sem categoria na tela</b>, como no feed geral: mostra o valor da categoria principal.</li>
+</ul>
+<p class="note">Cuidado com a medida: o cartão de 17/12 tem só 4 dias, então o hábito ainda pode mudar.</p>
+<h3>Externo: um adicional, e não outro valor por hora</h3>
+<p><b>Fechado em 21/12, com a resposta do grupo de anunciantes:</b> quem tem local e vai até o cliente cobra o Uber, uma taxa de deslocamento por causa do trânsito, ou os dois. O valor de 1 hora é o mesmo.</p>
+<div class="wrap"><table>
+  <tr><th>Campo do atendimento externo</th><th>Opções</th><th>Como aparece no perfil</th></tr>
+  <tr><td>Transporte</td><td>por conta do cliente · não cobro</td><td>“Uber por conta do cliente”</td></tr>
+  <tr><td>Taxa de deslocamento</td><td>não cobro · valor fixo · sob consulta</td><td>“+ R$ 100 de taxa de deslocamento”</td></tr>
+  <tr><td>Motel ou hotel</td><td>sem campo: sempre do cliente</td><td>“Motel ou hotel por conta do cliente”</td></tr>
+</table></div>
+<ul>
+  <li><b>Hoje isso vai para o texto:</b> 17 perfis no ar falam de deslocamento na bio ou nas condições. Vários escrevem que deslocamento e local são pagos pelo cliente.</li>
+  <li><b>Motel ou hotel, fechado em 21/12:</b> sem campo. Todas as anunciantes do grupo responderam que o cliente sempre paga; o atendimento externo mostra sempre “Motel ou hotel por conta do cliente”.</li>
+  <li><b>Vale também para quem só atende fora</b> (137 perfis no ar), não só para quem tem local e também sai (90).</li>
+  <li><b>O card do feed</b> continua mostrando só o valor de 1 hora da categoria.</li>
+</ul>
+
+<h2>3. Sem chaves de unificar: ela escolhe ao salvar</h2>
+<p>O rascunho anterior tinha chaves guardadas (“unificar galeria”, “unificar contato”…). Elas pedem regras difíceis, como o que acontece quando ela unifica de novo. A proposta tira as chaves: <b>cada anúncio guarda o seu, e a escolha é feita na hora de salvar.</b></p>
+<div class="editor">
+  <div class="tabs"><span>Cadastro · vale nos dois</span><span class="on">Anúncio KinksPRO</span><span>Anúncio Dose VIP</span></div>
+  <div class="body">
+    <p><b>Contato</b></p>
+    <div class="field"><span>WhatsApp</span><span>+55 11 9····-····</span></div>
+    <div class="field"><span>Telegram</span><span>@····</span></div>
+    <div class="saves"><span class="btn">Salvar só no KinksPRO</span><span class="btn main">Salvar nos dois</span></div>
+    <p class="note">“Nos dois” vem marcado quando os dois anúncios estavam iguais antes da mudança.</p>
+  </div>
+</div>
+<div class="wrap"><table>
+  <tr><th>O que ela faz</th><th>O que acontece</th></tr>
+  <tr><td>Muda de endereço ou de altura</td><td>muda no cadastro e vale nos dois, sem perguntar</td></tr>
+  <tr><td>Muda o cachê</td><td>muda no cadastro e vale nos dois, sem perguntar</td></tr>
+  <tr><td>Troca o número</td><td>escolhe ao salvar: só neste site ou nos dois</td></tr>
+  <tr><td>Muda a bio</td><td>muda só neste site, como já decidido</td></tr>
+  <tr><td>Envia foto ou publica story</td><td>marca os sites na hora; os dois vêm marcados</td></tr>
+  <tr><td>Tira uma foto</td><td>escolhe: só deste site ou dos dois</td></tr>
+  <tr><td>Pausa</td><td>pausa só o anúncio em que está</td></tr>
+</table></div>
+<ul>
+  <li><b>Quem anuncia num site só não vê nada disso.</b> Hoje são 168 dos 269 perfis no ar, os que não têm a categoria Acompanhantes.</li>
+  <li><b>O que ela vê é o que está guardado.</b> Não há regra escondida, e a tela nunca muda o outro site sem ela pedir.</li>
+</ul>
+<div class="wrap"><table>
+  <tr><th></th><th>A. Chaves de unificar</th><th>B. Escolher ao salvar</th><th>C. Tudo igual, menos os textos</th></tr>
+  <tr><td>Valor diferente para acompanhante</td><td>separando os cachês por site</td><td>valor de cada categoria</td><td>não</td></tr>
+  <tr><td>Regras para voltar a unificar</td><td>uma para cada chave</td><td>nenhuma</td><td>nenhuma</td></tr>
+  <tr><td>O que ela precisa entender</td><td>cinco chaves</td><td>dois botões ao salvar</td><td>nada</td></tr>
+  <tr class="new"><td>Recomendação</td><td></td><td><b>esta</b></td><td></td></tr>
+</table></div>
+
+<h3>Contato, destaques e pausa</h3>
+<p><b>Fechado em 21/12.</b></p>
+<div class="wrap"><table>
+  <tr><th>Parte</th><th>Como funciona</th><th>Hoje</th></tr>
+  <tr><td>Telefone, Telegram, esconder telefone</td><td>cada anúncio tem o seu, começando como cópia; ao salvar, “só neste site” ou “nos dois”, com “nos dois” marcado quando eram iguais</td><td>135 perfis no ar têm telefone e Telegram; 12 só Telegram; 12 escondem o telefone</td></tr>
+  <tr><td>Relato de contato errado</td><td>chega pelo anúncio em que o cliente viu o número, e pausa todos os anúncios dela que mostram esse número; conferir num anúncio libera os outros com o mesmo número</td><td>um relato vencido em 5 dias, ou 3 relatos, pausam o anúncio</td></tr>
+  <tr><td>Cinco destaques</td><td>cada anúncio tem os seus, escolhidos entre os serviços dela; o segundo começa com os mesmos cinco</td><td>249 dos 269 perfis no ar usam os cinco</td></tr>
+  <tr><td>Pausa da anunciante</td><td>cada anúncio tem a sua, e o painel ganha “Pausar todos”</td><td>45 anúncios aprovados estão pausados pela dona</td></tr>
+  <tr><td>Suspensão, banimento, conta fechada</td><td>são da conta: tiram todos os anúncios do ar</td><td>já são da conta</td></tr>
+</table></div>
+
+<h3>Como fica a galeria</h3>
+<p><b>Fechado em 21/12.</b></p>
+<p>Todas as mídias dela ficam num lugar só. Cada uma mostra em que site aparece: <span class="m k">K</span> KinksPRO, <span class="m d">D</span> Dose VIP.</p>
+<div class="editor">
+  <div class="tabs"><span class="on">Todas (8)</span><span>No KinksPRO (7)</span><span>No Dose VIP (6)</span><span>Fora do ar (1)</span></div>
+  <div class="body">
+    <div class="grid">
+      <div class="th av"><span class="n">1</span><span class="ms"><span class="m k">K</span><span class="m d">D</span></span></div>
+      <div class="th"><span class="n">2</span><span class="ms"><span class="m k">K</span><span class="m d">D</span></span></div>
+      <div class="th"><span class="n">3</span><span class="ms"><span class="m k">K</span></span></div>
+      <div class="th"><span class="n">4</span><span class="ms"><span class="m k">K</span><span class="m d">D</span></span></div>
+      <div class="th"><span class="n">5</span><span class="ms"><span class="m d">D</span></span></div>
+      <div class="th"><span class="n">6</span><span class="ms"><span class="m k">K</span><span class="m d">D</span></span></div>
+      <div class="th"><span class="n">7</span><span class="ms"><span class="m k">K</span></span></div>
+      <div class="th off"><span class="n">8</span><span class="ms"></span></div>
+    </div>
+    <p class="note">O contorno marca o avatar. A 8 está fora do ar: guardada, mas em nenhum site.</p>
+  </div>
+</div>
+<div class="grid2">
+  <div class="editor"><div class="body">
+    <p><b>Ao enviar uma mídia</b></p>
+    <div class="check"><span>☑ KinksPRO</span><span>☑ Dose VIP</span></div>
+    <p class="note">Os dois vêm marcados. Ela envia uma vez; o servidor faz a cópia com a marca de cada site.</p>
+  </div></div>
+  <div class="editor"><div class="body">
+    <p><b>Ao tocar numa mídia</b></p>
+    <div class="saves"><span class="btn">Tirar do KinksPRO</span><span class="btn">Tirar dos dois</span><span class="btn">Usar como avatar</span><span class="btn">Apagar</span></div>
+    <p class="note">“Tirar” deixa a mídia guardada; “Apagar” tira de vez.</p>
+  </div></div>
+</div>
+<div class="wrap"><table>
+  <tr><th>Situação</th><th>O que acontece</th></tr>
+  <tr><td>Muda a ordem na aba de um site</td><td>escolhe ao salvar: só neste site ou nos dois. Hoje 137 dos 269 perfis no ar já usam ordem própria</td></tr>
+  <tr><td>Troca o avatar</td><td>escolhe: só neste site ou nos dois</td></tr>
+  <tr><td>Abre o anúncio no segundo site</td><td>a galeria dele começa igual à do primeiro, sem reenviar nada</td></tr>
+  <tr><td>Anuncia num site só</td><td>não vê as marcas K e D nem a escolha de sites: a tela é a de hoje</td></tr>
+  <tr><td>Stories</td><td>mesma ideia: ao publicar, marca os sites, com os dois marcados</td></tr>
+</table></div>
+<ul>
+  <li><b>Mínimo para ir ao ar:</b> hoje são 10 mídias. A aprovação é da conta, mas cada anúncio só vai ao ar com 10 mídias na galeria dele.</li>
+  <li><b>Curtidas e comentários</b> são da mídia, e não do site: os mesmos nos dois.</li>
+</ul>
+
+<h3>A mesma mídia serve os dois sites</h3>
+<p><b>Fechado em 21/12:</b> ela envia uma vez só, e a mídia pode aparecer nos dois. O endereço dos arquivos já é neutro (<code>pub.altmediahost.com</code>).</p>
+<p><b>Fechado em 21/12:</b> a marca d’água é diferente em cada site. Hoje o logo do KinksPRO é gravado dentro da foto e do vídeo, então cada mídia passa a ter uma cópia por site, feita pelo servidor a partir do original.</p>
+<p><b>A marca não obriga a separar a galeria.</b> A galeria é a lista de mídias e a ordem; a marca fica na cópia do arquivo. A mesma lista nos dois sites:</p>
+<div class="wrap"><table>
+  <tr><th>Galeria igual nos dois</th><th>No kinkspro.com</th><th>No dosevip.com</th></tr>
+  <tr><td>1. foto da praia</td><td>cópia com a marca KinksPRO</td><td>cópia com a marca Dose VIP</td></tr>
+  <tr><td>2. vídeo do estúdio</td><td>cópia com a marca KinksPRO</td><td>cópia com a marca Dose VIP</td></tr>
+</table></div>
+<p class="note">A segunda cópia só é feita quando a mídia entra no segundo site. Até ficar pronta, a mídia ainda não aparece lá.</p>
+<p class="note">Mídias antigas: das 18.542 no ar em perfis publicados, 12.891 têm o original guardado e podem ganhar outra versão. As outras 5.651 não têm, e em parte delas a marca não sai mais.</p>
+<p class="note">As curtidas e os comentários da mídia são os mesmos nos dois sites, como decidido em 22/11. Hoje o anúncio pede no mínimo 10 mídias, e metade dos perfis no ar tem até 15 na galeria: por isso a cópia no começo.</p>
+
+<h2>4. As tabelas</h2>
+<p><span class="tag open">Rascunho</span> Segue a proposta das seções 2 e 3.</p>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Uma linha é</th><th>Campos</th></tr>
+  <tr><td class="mono">user</td><td>uma pessoa, anuncie ou não</td><td>os da parte da conta; login, senha e documento ficam em tabelas separadas</td></tr>
+  <tr><td class="mono">user_advertiser</td><td>a aprovação de quem anuncia</td><td><code>user_id</code> <code>review_status</code> <code>rejection_reason</code></td></tr>
+  <tr><td class="mono">user_category</td><td>uma categoria da pessoa</td><td><code>user_id</code> <code>category_id</code> <code>is_main</code> (só uma por pessoa)</td></tr>
+  <tr><td class="mono">user_option</td><td>uma opção marcada: serviço, característica, idioma ou equipamento</td><td><code>user_id</code> <code>option_id</code> <code>amount</code> (valor à parte, se houver)</td></tr>
+  <tr><td class="mono">user_attendance</td><td>um jeito de atender</td><td><code>user_id</code> <code>mode</code> (meu local, externo, virtual) <code>enabled</code> <code>place_id</code> <code>district</code> <code>postal_code</code> <code>client_pays_transport</code> <code>travel_fee_type</code> <code>travel_fee</code> (só no externo)</td></tr>
+  <tr><td class="mono">user_rate</td><td>um valor</td><td><code>id</code> <code>user_id</code> <code>category_id</code> (vazio = atendimento especial) <code>name</code> <code>minutes</code> <code>amount</code> <code>currency</code> <code>position</code></td></tr>
+  <tr><td class="mono">user_link</td><td>um link</td><td>os de hoje</td></tr>
+  <tr><td class="mono">user_trip</td><td>uma viagem</td><td><code>id</code> <code>user_id</code> <code>place_id</code> <code>start_date</code> <code>end_date</code></td></tr>
+  <tr class="new"><td class="mono">ad</td><td>o anúncio dela em um site</td><td><code>id</code> <code>user_id</code> <code>site_id</code> <code>name</code> <code>slug</code> <code>phone</code> <code>telegram</code> <code>phone_hidden</code> <code>rates_hidden</code> <code>highlight_ids</code> <code>avatar_media_id</code> <code>written_locale</code> <code>owner_paused_at</code> <code>contact_paused_at</code> <code>is_private</code> <code>situation</code> <code>on_air</code> <code>last_media_at</code></td></tr>
+  <tr class="new"><td class="mono">ad_text</td><td>os textos do anúncio em um idioma</td><td><code>ad_id</code> <code>locale</code> <code>headline</code> <code>bio</code> <code>conditions</code> <code>source</code> (ela ou tradução automática) <code>updated_at</code></td></tr>
+  <tr class="new"><td class="mono">ad_media</td><td>cada vez que uma mídia aparece num anúncio (galeria ou story)</td><td><code>id</code> <code>ad_id</code> <code>media_id</code> <code>place</code> <code>position</code> <code>published_at</code></td></tr>
+  <tr class="new"><td class="mono">ad_old_slug</td><td>um endereço antigo</td><td>os de hoje, mais <code>site_id</code></td></tr>
+  <tr><td class="mono">media.site_copies</td><td>sites que já têm a cópia com a marca (revisto em 21/12, na página da mídia)</td><td>coluna em <code>media</code></td></tr>
+  <tr><td class="mono">option</td><td>uma opção do catálogo</td><td><code>id</code> <code>field</code> <code>code</code> <code>group</code> <code>position</code></td></tr>
+  <tr><td class="mono">option_site</td><td>uma opção em um site</td><td><code>option_id</code> <code>site_id</code> <code>visible</code> <code>position</code></td></tr>
+  <tr><td class="mono">site_category</td><td>uma categoria aceita em um site</td><td><code>site_id</code> <code>category_id</code></td></tr>
+  <tr><td class="mono">option_text</td><td>uma opção em um idioma</td><td><code>option_id</code> <code>locale</code> <code>site_id</code> (vazio = os dois) <code>label</code> <code>slug</code> <code>title</code> <code>heading</code> <code>description</code> <code>aliases</code></td></tr>
+  <tr><td class="mono">place</td><td>país, estado ou cidade</td><td><code>id</code> <code>level</code> <code>parent_id</code> <code>code</code></td></tr>
+  <tr><td class="mono">place_text</td><td>o nome dele em um idioma</td><td><code>place_id</code> <code>locale</code> <code>name</code> <code>slug</code></td></tr>
+</table></div>
+<p class="note">Onde ela atende fora (hotel, motel) e os canais do virtual também são opções marcadas. A pausa por contato inativo acompanha o número: se é o mesmo nos dois anúncios, pausa os dois. O modelo visual da página de links fica para quando virmos essa página.</p>
+<p class="note">Limite: uma conta não anuncia duas pessoas diferentes. Hoje já é assim.</p>
+<p class="note">O site também entra no catálogo porque o mesmo termo muda de nome: “Acompanhantes” tem o título “Acompanhantes Fetichistas” no KinksPRO, e não teria no Dose VIP.</p>
+
+<h2>5. O que precisa de tradução</h2>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Quanto</th><th>Como</th></tr>
+  <tr><td>Opções do catálogo</td><td>282, sendo 168 com descrição</td><td>uma vez, por nós, e vale para todos os perfis</td></tr>
+  <tr><td>Frase, bio e condições</td><td>269 frases, 250 bios (550 letras em média), 223 condições</td><td>automática, e ela pode corrigir</td></tr>
+  <tr><td>Nome, telefone, cachês, links</td><td>nada</td><td>não se traduz</td></tr>
+</table></div>
+<p>A maior parte do perfil é opção marcada, cerca de 46 serviços por pessoa. Por isso, traduzir o catálogo uma vez já traduz quase o perfil inteiro.</p>
+
+<h2>6. O catálogo nos dois sites</h2>
+<div class="wrap"><table>
+  <tr><th>Serviços marcados, em média</th><th class="n">Acompanhantes (32)</th><th class="n">Demais (237)</th></tr>
+  <tr><td>Convencionais (24 no catálogo)</td><td class="n">10,7</td><td class="n">5,5</td></tr>
+  <tr><td>Fetiche</td><td class="n">19,6</td><td class="n">35,2</td></tr>
+  <tr><td>Quem atende, conteúdo e outros</td><td class="n">5,7</td><td class="n">6,9</td></tr>
+</table></div>
+<p>As acompanhantes também marcam muito fetiche. Por isso é um catálogo só: ela marca uma vez, e cada site escolhe a ordem em que mostra.</p>
+<h3>O que as pessoas filtram</h3>
+<div class="wrap"><table>
+  <tr><th>Filtro no feed (15/11 a 13/12)</th><th class="n">Parte dos usos</th></tr>
+  <tr><td>Cidade ou estado</td><td class="n">42,4%</td></tr>
+  <tr><td>Serviço</td><td class="n">27,6%</td></tr>
+  <tr><td>Categoria</td><td class="n">20,4%</td></tr>
+  <tr><td>Gênero</td><td class="n">5,0%</td></tr>
+  <tr><td>Corpo e aparência</td><td class="n">3,3%</td></tr>
+  <tr><td>Local e equipamentos</td><td class="n">1,3%</td></tr>
+</table></div>
+<p class="note">Conta os 110 termos mais usados. Corpo e aparência ocupam 17 campos obrigatórios do cadastro. Como opções marcadas, dá para tirar ou acrescentar um campo sem mexer na tabela.</p>
+
+<h3>De onde vem o catálogo: o <code>attr-registry.ts</code></h3>
+<p class="lede">Pergunta do dono, 22/12: “como faremos com o <code>src/config/attr-registry.ts</code>?” <span class="tag open">Proposta</span></p>
+<p>Hoje o catálogo inteiro mora num arquivo de código, com 894 linhas e lido por 73 arquivos. São 13 grupos, 35 campos e 282 valores. Mudar uma descrição pede um deploy. No motor novo o arquivo não existe: o conteúdo vira dados nas tabelas do catálogo, editados numa tela do admin, com a tradução automática e a revisão por idioma (<a href="addresses.html">addresses.html</a>, seção 13).</p>
+<div class="wrap"><table>
+  <tr><th>No arquivo</th><th>Quantos</th><th>No motor novo</th></tr>
+  <tr><td><b>Grupo</b> (“Características”, “Estilo”…): título, título no filtro, ordem no filtro, ordem no perfil, ordem no endereço e o papel na frase do título</td><td class="n">13</td><td><code>option_group</code>: <code>code</code>, <code>filter_position</code>, <code>profile_position</code>, <code>url_position</code>, <code>grammar_role</code> (substantivo, adjetivo, lugar, complemento, ação). <code>option_group_text</code> por idioma: <code>title</code>, <code>filter_title</code> e a ligação da frase (“em”, “e”)</td></tr>
+  <tr><td><b>Campo</b> (<code>db_field</code>, título, etiqueta da ficha)</td><td class="n">35</td><td><code>option_field</code>: <code>code</code>, <code>group_id</code>, <code>position</code>. <code>option_field_text</code> por idioma: <code>title</code>, <code>term_label</code>. O rótulo que muda com a anatomia (“Dote” ou “Clitóris”) vira dois textos no campo, e a escolha continua no código</td></tr>
+  <tr><td><b>Valor</b> (<code>db_value</code>)</td><td class="n">282</td><td><code>option.code</code>, em inglês e fixo. O texto antigo (“Consolo gigante”) só serve ao script de migração, para trocar as colunas do <code>Perfil</code> por <code>user_option</code></td></tr>
+  <tr><td><b>Polo</b> (Intensidade, Poder, Sensual, Carnal)</td><td class="n">105</td><td><code>option.pole</code></td></tr>
+  <tr><td><b>Rótulo do botão</b> (<code>ui_label</code>) e <b>texto do endereço</b> (<code>ui_label_alt</code>)</td><td class="n">225 · 95</td><td><code>option_text.label</code> e <code>option_text.slug</code></td></tr>
+  <tr><td><b>Título do Google</b> (<code>seo_title</code>) e <b>H1</b> (<code>seo_h1</code>)</td><td class="n">37 · 48</td><td><code>option_text.title</code> e <code>option_text.heading</code>, que já podem mudar por site</td></tr>
+  <tr><td><b>Descrição</b> (<code>desc</code>)</td><td class="n">168</td><td><code>option_text.description</code></td></tr>
+  <tr><td><b>Relacionados</b> (<code>relacionados</code>)</td><td class="n">167</td><td>Os que são outra opção viram <code>option_related</code> (<code>option_id</code>, <code>related_option_id</code>, <code>position</code>): o banco confere que a opção existe, e o botão “+” sai daí. Os que são só conceito ficam em <code>option_text.related_terms</code>, por idioma</td></tr>
+  <tr><td><b>Outros nomes</b> (<code>aka</code>)</td><td class="n">19</td><td><code>option_text.other_names</code>, por idioma</td></tr>
+  <tr><td><b>Apelidos de endereço</b> (<code>aliases</code>), que respondem 308 e nunca podem sair</td><td class="n">226</td><td><b>Muda o que foi decidido:</b> em vez de uma lista de texto em <code>option_text.aliases</code>, uma tabela <code>option_alias</code> (<code>option_id</code>, <code>site_id</code>, <code>locale</code>, <code>slug</code>). O índice único por site e idioma impede que um apelido aponte para duas opções, o que hoje só o <code>pnpm test:seo</code> confere. A tela do admin não apaga apelido, só acrescenta</td></tr>
+  <tr><td><b>“Prefiro não dizer”</b>, que precisa de uma regra para não virar página</td><td class="n">—</td><td>Não vira opção. Não marcar é não dizer</td></tr>
+  <tr><td><b>Estados e cidades</b> (<code>uf</code>, <code>cidade</code>)</td><td class="n">—</td><td><code>place</code> e <code>place_text</code>, já decididos</td></tr>
+  <tr><td><code>OLD_CLITORIS_FIELD</code> (só referência) e <code>slugPageVersion</code> (versão do cache)</td><td class="n">—</td><td>Não migram. O cache do catálogo passa a ser limpo quando o admin salva</td></tr>
+</table></div>
+<ul>
+  <li><b>A frase do título em cada idioma:</b> “Dominadoras Loiras em São Paulo” segue a gramática do português. O papel de cada grupo fica no banco, e cada idioma tem a sua função no código para montar a frase (ordem das palavras, preposição, plural).</li>
+  <li><b>Leitura:</b> são menos de 300 opções. O site lê o catálogo inteiro uma vez e guarda em cache, como faz hoje com o arquivo.</li>
+  <li><b>Migração:</b> um script lê o <code>ATTR_REGISTRY</code> uma vez e grava o catálogo em português, sem perder apelido nem descrição. O projeto atual continua com o arquivo enquanto existir.</li>
+</ul>
+
+<h2>7. O que sai do perfil</h2>
+<ul>
+  <li><b>Cópias do atendimento:</b> a tela que você aprovou em 17/12 continua igual. Só deixa de ser um bloco de texto copiado em 13 colunas e na categoria “Virtual”.</li>
+  <li><b>Contadores</b> (visitas, visualizações, gostei): saem de <code>page_view</code> e <code>interaction</code>.</li>
+  <li><b>Campos antigos de foto e galeria:</b> vão para a parte de mídia.</li>
+  <li><b>Sem uso:</b> <code>dupla_com</code> não é lido em nenhum lugar do código.</li>
+</ul>
+
+<h2>8. O que isto reabre, e o que falta</h2>
+<div class="wrap"><table>
+  <tr><th>Decidido antes</th><th>Proposta</th><th>Por quê</th></tr>
+  <tr><td>22/11: lista de sites dentro do perfil</td><td>um anúncio por site</td><td>nome, contato e pausa podem mudar de um site para o outro</td></tr>
+  <tr><td>22/11: links num bloco só</td><td>tabela, como hoje</td><td>cada link tem a própria conferência</td></tr>
+  <tr><td>22/11: uma tabela de tradução para tudo</td><td>texto do anúncio na tabela dele</td><td>o texto muda por idioma <b>e</b> por anúncio</td></tr>
+</table></div>
+<ul>
+  <li><b>Google:</b> o mesmo texto nos dois sites faz o Google escolher um. Enquanto o texto do segundo anúncio for a cópia sem mudança, ele aponta para o primeiro.</li>
+  <li><b>Plano pago:</b> em quantos sites cada plano anuncia fica para a parte da conta.</li>
+</ul>
+</main>
+</body>
+</html>

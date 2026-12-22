@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: índices</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n { text-align: right; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; min-width: 0; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .bar { background: #1c1b19; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+  .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar .btn.ghost { background: transparent; color: #fff; border-color: #6b665e; }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .fake { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .langs span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+  .mock th, .mock td { padding: 6px 8px; }
+  .mock th { letter-spacing: 0; }
+  table.names td:first-child code { overflow-wrap: normal; }
+  .post { white-space: pre-line; font-size: 13px; background: #f7f5f0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: índices</h1>
+<p class="lede">Dono, 22/12, sobre as regras de índice do ensaio de novembro: “ok, vamos explorar isso”. Esta página mede os índices do banco de hoje e aplica as quatro regras às tabelas do plano. <span class="tag open">Proposta</span></p>
+
+<div class="card">
+  <b>As quatro regras</b>
+  <ol style="margin:8px 0 0">
+    <li><b>Só um ativo, garantido pelo banco:</b> quando a regra é “no máximo um”, um índice único parcial impede o segundo, mesmo com dois pedidos ao mesmo tempo.</li>
+    <li><b>Índice parcial na fatia lida:</b> quando a leitura sempre filtra a mesma condição, por exemplo “no ar”, o índice cobre só essas linhas.</li>
+    <li><b>Toda chave estrangeira com índice,</b> conferido por uma consulta nos testes. Proponho uma exceção: catálogo que nunca apaga linha.</li>
+    <li><b>Nenhum índice “por garantia”:</b> cada índice diz qual leitura o usa, e um teste acusa índice repetido.</li>
+  </ol>
+</div>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Banco local, espelho de produção, em 22/12. O tamanho é o do espelho; o uso de cada índice só se mede em produção.</p>
+<div class="wrap"><table>
+  <tr><th>O quê</th><th>Hoje</th><th>O que diz</th></tr>
+  <tr><td>Índices</td><td class="n">428</td><td>Em 108 tabelas: 108 chaves primárias, 50 únicos e 270 comuns</td></tr>
+  <tr><td>Tamanho</td><td>772 MB</td><td>Um terço do tamanho das tabelas (2,3 GB). Os três maiores são da telemetria</td></tr>
+  <tr><td>Parciais</td><td class="n">5</td><td>Só 1 é único: “um link oficial por perfil”. Os 5 foram escritos à mão no SQL da migração, porque o Prisma 6 não escreve índice parcial no schema</td></tr>
+  <tr><td>Repetidos</td><td class="n">3</td><td>Mesmas colunas, duas vezes: <code>AwardPhase</code> (prêmio e início), <code>ClientPhone</code> (telefone) e <code>Perfil</code> (id). Em cada caso, um índice comum repete o que a chave única já faz</td></tr>
+  <tr><td>Chaves estrangeiras sem índice</td><td class="n">18 de 123</td><td>
+    <ul>
+      <li>7 ligadas a uma conta: quem bloqueou, quem segue, quem enviou a mensagem, favorito, denúncia, comentário do prêmio e participante de evento. Apagar ou juntar uma conta varre essas tabelas inteiras.</li>
+      <li>4 ligadas a mídia ou link: as três artes do perfil e o link do resumo diário.</li>
+      <li>7 de catálogo da visita: navegador, sistema, modelo e placa. Esses catálogos nunca apagam linha.</li>
+    </ul>
+  </td></tr>
+</table></div>
+
+<h2>2. Regra 1: só um ativo</h2>
+<p>O plano já tem várias regras de “no máximo um”. Hoje, curtida, seguir, bloqueio e depoimento têm tabela própria, e a chave dela já impede o repetido. No motor novo, os três primeiros vão para a <code>interaction</code>, que guarda o histórico: desfazer preenche <code>ended_at</code> e não apaga a linha. Sem um índice único parcial, essa garantia se perde, e dois toques ao mesmo tempo gravariam duas curtidas ativas.</p>
+<div class="wrap"><table>
+  <tr><th>Regra do plano</th><th>Onde</th><th>Índice único proposto</th></tr>
+  <tr><td>Uma curtida ativa por pessoa e mídia</td><td><a href="interaction.html">interaction.html</a></td><td><code>interaction (user_id, media_id)</code> quando <code>kind = like</code> e <code>ended_at</code> vazio</td></tr>
+  <tr><td>Seguir um anúncio uma vez só</td><td><a href="interaction.html">interaction.html</a></td><td><code>interaction (user_id, ad_id)</code> quando <code>kind = follow</code> e <code>ended_at</code> vazio</td></tr>
+  <tr><td>Um bloqueio ativo por par</td><td><a href="interaction.html">interaction.html</a></td><td><code>interaction (user_id, target_user_id)</code> quando <code>kind = block</code> e <code>ended_at</code> vazio</td></tr>
+  <tr><td>Um depoimento por autor e anúncio</td><td><a href="interaction.html">interaction.html</a></td><td><code>review (author_user_id, ad_id)</code></td></tr>
+  <tr><td>Uma categoria principal por pessoa</td><td><a href="profile.html">profile.html</a></td><td><code>user_category (user_id)</code> quando <code>is_main</code></td></tr>
+  <tr><td>Uma capa por suíte</td><td><a href="motels.html">motels.html</a></td><td><code>venue_photo (suite_id)</code> quando <code>is_suite_cover</code></td></tr>
+  <tr><td>Um convite de dupla ativo por par, nos dois sentidos (decidido 22/12)</td><td><a href="core-engine-ideas.html">core-engine-ideas.html</a></td><td>Pelo menor e pelo maior id do par, quando o convite está ativo. Assim, “ana convida bia” e “bia convida ana” não convivem</td></tr>
+</table></div>
+
+<h3>Exemplo: curtida</h3>
+<div class="mock">
+  <div class="site"><code>interaction</code>, kind = like (nomes inventados)</div>
+  <div class="wrap"><table>
+    <tr><th>user</th><th>media</th><th>at</th><th>ended_at</th><th>o banco</th></tr>
+    <tr><td>bia</td><td>foto 7</td><td>02/12</td><td>10/12</td><td>aceita: descurtiu, e a linha fica no histórico</td></tr>
+    <tr><td>bia</td><td>foto 7</td><td>15/12</td><td>—</td><td>aceita: curtiu de novo, e é a única ativa</td></tr>
+    <tr><td>bia</td><td>foto 7</td><td>15/12</td><td>—</td><td><b>recusa:</b> seria a segunda ativa (dois toques ao mesmo tempo)</td></tr>
+  </table></div>
+</div>
+
+<h3>Únicos comuns, que o plano já pede</h3>
+<ul>
+  <li>Um anúncio por pessoa em cada site: <code>ad (user_id, site_id)</code>.</li>
+  <li>Endereço único por site: <code>ad (site_id, slug)</code>, <code>ad_old_slug (site_id, slug)</code> e <code>award (site_id, slug)</code>. O lugar tem um slug único no mundo.</li>
+  <li>Apelido de opção: <code>option_alias (site_id, locale, slug)</code>.</li>
+  <li>Toda tabela de tradução: uma linha por registro e idioma, como <code>media_text (media_id, locale)</code> e <code>venue_equipment_text (equipment_id, locale)</code>.</li>
+  <li>Equipamento na suíte: <code>venue_suite_equipment (suite_id, equipment_id)</code>.</li>
+  <li>Uma escolha por tipo de aviso e canal, na preferência de notificação.</li>
+  <li>Um CPF por conta, na verificação (decidido em 21/12).</li>
+</ul>
+
+<h2>3. Regra 2: índice parcial na fatia lida</h2>
+<p>Candidatos. Cada um só entra quando a leitura que o usa existir de verdade, por causa da regra 4.</p>
+<div class="wrap"><table>
+  <tr><th>Fatia</th><th>Quem lê</th><th>Por que parcial</th></tr>
+  <tr><td>Anúncio no ar</td><td>O feed, a busca e o sitemap</td><td>O público nunca lê anúncio fora do ar</td></tr>
+  <tr><td>Mídia viva (não removida e processada)</td><td>Toda leitura pública: stories, galeria e <code>/videos</code></td><td>É o piso de toda leitura pública, como hoje</td></tr>
+  <tr><td>Interação que conta (<code>counted</code>, sem <code>ended_at</code>)</td><td>Contadores, KinkScore e ranking</td><td>As não contadas e as desfeitas só aparecem na auditoria</td></tr>
+  <tr><td>Aviso não lido (<code>read_at</code> vazio)</td><td>O número do sino, em toda página</td><td>É a leitura mais repetida do site, e a fatia é pequena</td></tr>
+  <tr><td>Motel publicado</td><td><code>/motels</code> e o mapa</td><td>A triagem tem 765 dos 949 motéis</td></tr>
+</table></div>
+<p class="note">Hoje há exemplos disso na visita: três índices cobrem só as visitas com conta.</p>
+
+<h2>4. Regra 3: chave estrangeira com índice</h2>
+<p>Sem índice, apagar ou juntar uma conta faz o banco varrer cada tabela que aponta para ela. Hoje são 7 casos assim. Proposta:</p>
+<ul>
+  <li><b>Regra:</b> toda chave estrangeira tem um índice que começa por ela.</li>
+  <li><b>Exceção:</b> chave para um catálogo que nunca apaga linha (navegador, sistema, modelo do aparelho). Ali o índice custaria escrita em tabelas enormes, como a visita, sem uso nenhum. A exceção fica escrita no schema, ao lado da coluna.</li>
+  <li><b>Teste:</b> uma consulta lista toda chave sem índice. O teste falha se aparecer uma que não esteja na lista de exceções.</li>
+</ul>
+
+<h2>5. Regra 4: nenhum índice “por garantia”</h2>
+<ul>
+  <li>Cada índice do schema leva um comentário com a leitura que o usa, por exemplo “feed: anúncios no ar por lugar”.</li>
+  <li>Um teste falha com índice repetido (os 3 de hoje não existiriam) e com índice coberto por outro.</li>
+  <li>Depois de o site estar no ar, uma tarefa mensal lê o uso de cada índice em produção. Índice sem nenhum uso em 30 dias vira candidato a sair, e quem decide é você.</li>
+</ul>
+
+<h2>6. Como escrever os índices</h2>
+<p>No projeto de hoje, o Prisma 6 não escreve índice parcial no schema. Os 5 que existem foram escritos à mão no SQL da migração, e um comentário no schema lembra que eles existem. No motor novo:</p>
+<ul>
+  <li>Ao escolher a versão do acesso ao banco (a última, como você pediu), conferir se ela já escreve índice parcial no schema.</li>
+  <li>Se não escrever, cada índice parcial fica num arquivo SQL da migração, e um teste confere que ele existe no banco.</li>
+</ul>
+
+<h2>7. Em aberto</h2>
+<ul>
+  <li><b>Voto 👍/👎 da suíte, um por aparelho:</b> a <code>interaction</code> guarda a visita, não o aparelho. Para o banco garantir “um por aparelho”, a linha precisaria do <code>cookie_id</code>. Senão, a regra fica só no código. <span class="tag open">A conferir</span></li>
+  <li><b>Depoimento apagado:</b> se a pessoa apaga o depoimento, ela pode escrever outro? Se puder, o índice único ganha a condição “não apagado”. <span class="tag open">A conferir</span></li>
+</ul>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li>Banco local em 22/12: <code>pg_index</code>, <code>pg_constraint</code> e o tamanho de cada índice</li>
+  <li><code>kpro_soc/src/core/prisma/migrations/20261207120000_flexible_links/migration.sql</code> (o único índice único parcial de hoje) e <code>20261203120000_identity_model_stage1/migration.sql</code> (os parciais da visita)</li>
+  <li><a href="core-engine-ideas.html">core-engine-ideas.html</a>, ideia 5, e as páginas citadas em cada linha</li>
+</ul>
+</main>
+</body>
+</html>

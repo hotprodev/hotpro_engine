@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: Motéis</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n { text-align: right; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; min-width: 0; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .bar { background: #1c1b19; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+  .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar .btn.ghost { background: transparent; color: #fff; border-color: #6b665e; }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .fake { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .langs span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+  .mock th, .mock td { padding: 6px 8px; }
+  .mock th { letter-spacing: 0; }
+  table.names td:first-child code { overflow-wrap: normal; }
+  .post { white-space: pre-line; font-size: 13px; background: #f7f5f0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: Motéis</h1>
+<p class="lede">Dono, 22/12: “motel migra tambem”. Esta página olha as tabelas do guia de motéis de hoje, o que atrapalha nelas e propõe as do motor novo. <span class="tag open">Proposta, com as respostas do dono de 22/12</span></p>
+
+<h3>Respostas do dono</h3>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Resposta</th><th>O que muda</th></tr>
+  <tr><td><b>Fim do <code>evidence</code></b></td><td><span class="tag sim">decidido 22/12</span> “sim”</td><td>As marcas da varredura viram 4 colunas na suíte. Os trechos do texto vão para o <code>text_sources</code>. As provas de antes de 22/10 ficam para trás (seção 8)</td></tr>
+  <tr><td><b>Tradução com IA</b></td><td><span class="tag sim">decidido 22/12</span> “todos os textos que precisam ser traduzidos eu preciso contar com ajuda da IA”</td><td>A tela do vocabulário ganha “Traduzir este registro” e “Traduzir a tabela toda”, como todas as telas do admin com texto traduzível (inventory.md, seção 11)</td></tr>
+</table></div>
+
+<div class="card">
+  <b>A proposta em uma tela</b>
+  <ul style="margin:8px 0 0">
+    <li>Hoje são 7 tabelas, com as fotos e o bruto da leitura guardados em JSON. No motor novo ficam 9:
+      <ul>
+        <li>2 saem de dentro do JSON: as fotos e o bruto da leitura;</li>
+        <li>1 é a tradução dos equipamentos;</li>
+        <li>o voto 👍/👎 sai do guia e vai para a <code>interaction</code>.</li>
+      </ul>
+    </li>
+    <li>Triagem, publicado e ignorado viram um estado só. Hoje são dois switches, que podem ficar ligados juntos.</li>
+    <li>Cidade e estado viram o lugar do diretório global (<code>place</code>), no lugar de texto.</li>
+    <li>A nota (Kink Level) e a faixa ficam gravadas na suíte. Hoje são calculadas a cada página. A fila refaz a nota quando muda um equipamento ou um peso.</li>
+    <li>As fotos viram linhas de tabela, e a cópia no R2 vira uma mídia. Os logos também vão para o R2: hoje nenhum dos 484 está lá.</li>
+    <li>A varredura roda na fila de trabalhos e no agendador do worker, sem cron no Coolify. A configuração guarda só as frases, os tetos e os contadores.</li>
+    <li>Os nomes dos equipamentos e das faixas ficam nos cinco idiomas. O nome do motel e o da suíte não se traduzem.</li>
+  </ul>
+</div>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Banco local, espelho de produção, em 22/12. O guia tem cerca de 15,3 mil linhas de código, e as tabelas ocupam 17 MB, dos quais 13 MB são o bruto da leitura.</p>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>Linhas</th><th>O que guarda</th></tr>
+  <tr><td><code>Venue</code></td><td class="n">949</td><td>O motel: 135 publicados, 765 na triagem e 49 ignorados. Endereço com cidade e UF em texto, contatos, nota do Google, logo e capa por endereço de fora, dois switches (<code>published</code>, <code>ignored</code>) e o bruto da leitura (<code>scrape</code>)</td></tr>
+  <tr><td><code>VenueSuite</code></td><td class="n">2.315</td><td>A suíte (2.253 ativas). As 11.461 fotos ficam numa lista JSON, com a leitura da IA de cada uma. Ainda em JSON: o que o texto do site disse, as provas antigas e as marcas da varredura. A lista final de equipamentos é calculada e gravada como texto</td></tr>
+  <tr><td><code>VenueEquipment</code></td><td class="n">113</td><td>O vocabulário do Kink Level: nome, outros nomes, grupo, peso e se aparece no card</td></tr>
+  <tr><td><code>VenueEquipmentTerm</code></td><td class="n">2.183</td><td>O dicionário: cada jeito como os sites escrevem um equipamento. 1.000 ainda pendentes</td></tr>
+  <tr><td><code>VenueSuiteEquipment</code></td><td class="n">19.373</td><td>O equipamento de cada suíte: ligado automático, desligado por você ou posto à mão</td></tr>
+  <tr><td><code>VenueSuiteVote</code></td><td class="n">27</td><td>👍/👎 numa suíte, sem login, um por aparelho</td></tr>
+  <tr><td><code>VenueSuggestion</code></td><td class="n">4</td><td>Motel indicado pela comunidade</td></tr>
+</table></div>
+<p class="note">Na <code>SystemConfig</code> ficam mais nove chaves <code>guide.*</code>:</p>
+<ul class="note">
+  <li>faixas e fórmula do Kink Level, junto com o vocabulário de antes das tabelas, guardado como volta (35 mil caracteres);</li>
+  <li>a corrida da varredura e o histórico das corridas (16 mil caracteres);</li>
+  <li>as frases de busca e a memória das buscas;</li>
+  <li>os contadores do Google Places e do Serper.</li>
+</ul>
+
+<div class="wrap"><table>
+  <tr><th>Endereço</th><th>O que é</th></tr>
+  <tr><td><code>/motels</code></td><td>Lista e mapa, com filtro por estado, por cidade (chip para cidade com 10 motéis ou mais) e por equipamento. Indexável; os filtros têm canônica <code>/motels</code></td></tr>
+  <tr><td><code>/motels/[slug]</code></td><td>A página do motel: suítes em abas, fotos, voto 👍/👎, motéis perto e “Como chegar”</td></tr>
+  <tr><td><code>/motels/suggest</code></td><td>Indicar um motel só com o site. Sem índice</td></tr>
+  <tr><td><code>/sitemap-motels.xml</code>, <code>/og/motels…</code></td><td>Sitemap e artes de compartilhamento</td></tr>
+  <tr><td><code>/admin/motels</code></td><td>Triagem, publicados e ignorados; varredura (<code>/scan</code>), dicionário (<code>/vocabulary</code>) e pesos (<code>/kink-level</code>)</td></tr>
+</table></div>
+
+<h2>2. O que atrapalha hoje</h2>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><b>Dois switches</b></td><td><code>published</code> e <code>ignored</code> podem ficar ligados juntos. Triagem é “nenhum dos dois”</td><td>Um estado só: <code>triage</code>, <code>published</code> ou <code>ignored</code></td></tr>
+  <tr><td><b>Cidade em texto</b></td><td>Cidade e UF escritas. “Sao Paulo” e “São Paulo” viram cidades diferentes, e o formato não serve fora do Brasil</td><td>O lugar do diretório global (<code>place_id</code>), com o nome em cada idioma</td></tr>
+  <tr><td><b>Fotos em JSON</b></td><td>11.461 fotos numa lista por suíte, sem chave. A capa manual guarda o endereço de origem e precisa procurar a cópia: foi assim que a capa do Twister quebrou, com a origem dando 404</td><td>Tabela de fotos. A capa aponta para a foto, e a cópia no R2 é uma mídia</td></tr>
+  <tr><td><b>Bruto dentro do motel</b></td><td>13 MB no <code>scrape</code>. Quem esquece de escolher as colunas carrega tudo: em 13/11 a tela do admin lia 30 MB de JSON e travava o servidor</td><td>Tabela própria, que só o reprocesso lê</td></tr>
+  <tr><td><b>Nota calculada a cada página</b></td><td>A lista precisa carregar equipamentos e pesos de toda suíte para saber a nota e a faixa. Filtrar por faixa só depois de calcular</td><td>Nota e faixa gravadas na suíte. A melhor nota do motel fica gravada no motel</td></tr>
+  <tr><td><b>Lista final repetida</b></td><td><code>features</code> repete em texto o que a <code>VenueSuiteEquipment</code> já diz, com o aviso “não editar direto”</td><td>Sai. Vale a tabela</td></tr>
+  <tr><td><b>Logos e capas de fora</b></td><td>Nenhum dos 484 logos está no R2. Site do motel fora do ar deixa o logo quebrado</td><td>Cópia no R2, pela fila, como as fotos</td></tr>
+  <tr><td><b>Varredura na configuração</b></td><td>A corrida e o histórico ficam em chaves da <code>SystemConfig</code>. O cron diário depende de ser configurado no Coolify, pendente desde outubro</td><td>Cada etapa vira um trabalho da fila (<a href="jobs.html">jobs.html</a>). O agendador do worker roda todo dia</td></tr>
+  <tr><td><b>Colunas que não servem mais</b></td><td><code>description</code> (0 de 949 preenchidas); <code>source</code> e <code>featuresManual</code> antigos; <code>recalculatedAt</code>, que só marcava a migração de 22/10</td><td>Saem</td></tr>
+  <tr><td><b>Idioma</b></td><td>Equipamentos, grupos, faixas e textos da página só em português</td><td>Cinco idiomas (seção 5)</td></tr>
+</table></div>
+
+<h2>3. As tabelas propostas</h2>
+<div class="wrap"><table class="names">
+  <tr><th>Tabela</th><th>Uma linha por</th><th>Colunas</th></tr>
+  <tr><td><code>venue</code></td><td>motel</td><td><code>slug</code>, <code>name</code>, <code>kind</code> (motel), <code>status</code> (triage, published, ignored), <code>published_at</code>, <code>ignored_at</code>, <code>ignore_reason</code>, <code>featured</code>, <code>place_id</code> (a cidade), <code>address</code>, <code>lat</code>, <code>lng</code>, <code>google_place_id</code>, <code>website_url</code>, <code>phone</code>, <code>whatsapp</code>, <code>instagram</code>, <code>facebook</code>, <code>telegram</code>, <code>maps_url</code>, <code>google_rating</code>, <code>google_rating_count</code>, <code>logo_media_id</code>, <code>cover_photo_id</code>, <code>partner_id</code>, <code>found_by</code> (places, search, suggestion, manual), <code>found_query</code>, <code>first_seen_at</code>, <code>last_seen_at</code>, <code>warnings</code>, <code>best_score</code>, <code>best_band</code></td></tr>
+  <tr><td><code>venue_<wbr>scrape</code></td><td>motel lido</td><td><code>venue_id</code>, <code>data</code> (o bruto: ficha do Google, páginas, contatos, buscas), <code>reader_version</code>, <code>read_at</code>, <code>error</code>. A lista e a página pública nunca leem esta tabela</td></tr>
+  <tr><td><code>venue_<wbr>suite</code></td><td>suíte</td><td><code>venue_id</code>, <code>name</code>, <code>name_edited</code>, <code>page_url</code>, <code>active</code>, <code>position</code>, <code>verified_at</code>, <code>score</code>, <code>band</code>, <code>band_fixed</code> (faixa presa à mão), <code>score_updated_at</code>, <code>text_sources</code> (o que cada fonte de texto disse, com o trecho; JSON, como você escolheu em 22/10), <code>google_photos_at</code>, <code>google_photos_found</code>, <code>page_photos_checked_at</code>, <code>page_photos_version</code> (as marcas da varredura, seção 8)</td></tr>
+  <tr><td><code>venue_<wbr>photo</code></td><td>foto de suíte</td><td><code>suite_id</code>, <code>source_url</code>, <code>page_url</code>, <code>origin</code> (page, google, manual, upload), <code>state</code> (auto_on, auto_off, manual), <code>position</code>, <code>is_suite_cover</code>, <code>media_id</code> (a cópia no R2), <code>width</code>, <code>height</code>, <code>checked_at</code>, <code>copy_error</code>, <code>vision</code> (a leitura da IA: o que viu, modelo e versão; JSON por ser a resposta como veio), <code>added_by</code>, <code>added_at</code></td></tr>
+  <tr><td><code>venue_<wbr>equipment</code></td><td>equipamento do vocabulário</td><td><code>code</code> (fixo, em inglês, ex.: <code>x_cross</code>), <code>group</code>, <code>weight</code>, <code>heavy</code>, <code>show_on_card</code>, <code>position</code>, <code>origin</code>, <code>hint</code></td></tr>
+  <tr><td><code>venue_<wbr>equipment_<wbr>text</code></td><td>equipamento num idioma</td><td><code>equipment_id</code>, <code>locale</code>, <code>title</code>, <code>other_names</code></td></tr>
+  <tr><td><code>venue_<wbr>equipment_<wbr>term</code></td><td>jeito de escrever, lido num site</td><td><code>equipment_id</code>, <code>locale</code> (o idioma do site), <code>text</code>, <code>normalized</code>, <code>match_in</code> (text, name, none), <code>status</code> (active, pending, rejected), <code>origin</code>, <code>suggested_group</code>, <code>show_in_other_names</code>, <code>ai_proposal</code>, <code>proposed_at</code></td></tr>
+  <tr><td><code>venue_<wbr>suite_<wbr>equipment</code></td><td>equipamento numa suíte</td><td><code>suite_id</code>, <code>equipment_id</code>, <code>status</code> (auto_on, auto_off, manual), <code>updated_at</code></td></tr>
+  <tr><td><code>venue_<wbr>suggestion</code></td><td>indicação</td><td><code>url</code>, <code>name</code>, <code>place_id</code>, <code>note</code>, <code>visit_id</code>, <code>user_id</code>, <code>status</code> (pending, linked, dismissed), <code>venue_id</code></td></tr>
+</table></div>
+<ul>
+  <li><b>Voto 👍/👎:</b> vira <code>interaction</code> com o tipo <code>suite_up</code> ou <code>suite_down</code> e a suíte como alvo (<a href="interaction.html">interaction.html</a>). Um por aparelho, pela visita. Trocar o voto encerra o anterior, que não é apagado.</li>
+  <li><b>Nota gravada:</b> mudou um equipamento da suíte, um peso ou a fórmula, a fila recalcula as suítes afetadas. A página pública só lê.</li>
+  <li><b>Configuração:</b> fica só o que é ajuste: faixas e fórmula, frases de busca, memória das buscas, tetos e contadores. A corrida e o histórico saem dela e vão para a fila.</li>
+  <li>O vocabulário dos motéis não é o catálogo do perfil (<a href="profile.html">profile.html</a>). Ele tem pesos e grupos próprios.</li>
+</ul>
+
+<h2>4. Exemplo</h2>
+<p class="note">Motel inventado, com números inventados. Os pesos são os de hoje: pelourinho 35, cruz X 25, chicote 10, com a fórmula “decrescente”.</p>
+<div class="grid2">
+  <div class="mock">
+    <div class="site"><code>venue</code></div>
+    <div class="wrap"><table>
+      <tr><th>coluna</th><th>valor</th></tr>
+      <tr><td>slug</td><td>motel-lua-sao-paulo</td></tr>
+      <tr><td>status</td><td>published</td></tr>
+      <tr><td>place_id</td><td>São Paulo (SP)</td></tr>
+      <tr><td>best_score · best_band</td><td>61 · hot (Sado)</td></tr>
+      <tr><td>logo_media_id</td><td>cópia no R2</td></tr>
+    </table></div>
+  </div>
+  <div class="mock">
+    <div class="site"><code>venue_suite</code></div>
+    <div class="wrap"><table>
+      <tr><th>name</th><th>score</th><th>band</th></tr>
+      <tr><td>Suíte Calabouço</td><td class="n">61</td><td>hot</td></tr>
+      <tr><td>Suíte Hidro</td><td class="n">0</td><td>none</td></tr>
+    </table></div>
+  </div>
+</div>
+<div class="mock" style="margin-top:16px">
+  <div class="site"><code>venue_suite_equipment</code> da Suíte Calabouço</div>
+  <div class="wrap"><table>
+    <tr><th>equipamento</th><th>status</th><th>de onde veio</th><th>peso</th></tr>
+    <tr><td>Pelourinho</td><td>manual</td><td>você pôs</td><td class="n">35</td></tr>
+    <tr><td>Cruz X</td><td>auto_on</td><td>texto do site</td><td class="n">25</td></tr>
+    <tr><td>Chicote</td><td>auto_on</td><td>leitura da IA na foto 3</td><td class="n">10</td></tr>
+    <tr><td>Hidromassagem</td><td>auto_on</td><td>texto do site</td><td class="n">0</td></tr>
+  </table></div>
+  <p class="note">35 + 25 × 0,8 + 10 × 0,64 = 61, faixa Sado (55 ou mais). Se você desligar o chicote, a fila grava 55 e a suíte continua Sado. Se desligar a cruz, grava 43 e ela cai para Pimenta.</p>
+</div>
+
+<h2>5. Sites, idiomas e lugares</h2>
+<ul>
+  <li><b>Site:</b> só no KinksPRO, como hoje.</li>
+  <li><b>Endereços:</b> <code>/motels</code>, <code>/en/motels</code>, <code>/es/motels</code>, <code>/de/motels</code> e <code>/fr/motels</code>, com o mesmo slug do motel em todos. Os filtros continuam com canônica na lista (<a href="addresses.html">addresses.html</a>).</li>
+  <li><b>Não se traduz:</b> o nome do motel, o da suíte e as grafias do dicionário. Elas são o que o site do motel escreveu, no idioma dele.</li>
+  <li><b>Traduz:</b> os equipamentos (<code>venue_equipment_text</code>), os grupos, as faixas e os textos da página.
+    <ul>
+      <li>“Masmorra”, “Sado” e “Pimenta” são nomes seus. Nos outros idiomas, a tradução passa por você antes de valer.</li>
+      <li>Em inglês, alemão e francês, “motel” quer dizer hotel de estrada. A página precisa dizer, logo no começo, que são motéis para casais, com suítes temáticas.</li>
+    </ul>
+  </li>
+  <li><b>Lugar:</b> a cidade vem do <code>place</code>, com o nome no idioma da página. A varredura continua só no Brasil (Google Places e Serper, por município do IBGE). Um motel de fora do Brasil, se aparecer, entra à mão.</li>
+</ul>
+
+<h2>6. Código e serviços</h2>
+<div class="wrap"><table>
+  <tr><th>Parte</th><th>No motor novo</th></tr>
+  <tr><td>Leitor dos sites, triagem automática e IA nas fotos (Gemini)</td><td>Vêm como estão, com os testes do <code>pnpm test:venues</code>. Cada etapa da varredura vira um tipo de trabalho da fila: descobrir, completar, localizar, ler, imagens, revisar, triar e conferir fotos</td></tr>
+  <tr><td>Agendamento</td><td>O agendador do worker põe a varredura do dia na fila. Some a pendência do cron no Coolify</td></tr>
+  <tr><td>Google Places e Serper</td><td>Continuam, com teto e contador na configuração</td></tr>
+  <tr><td>Mapa (Leaflet com OpenStreetMap)</td><td>Continua</td></tr>
+  <tr><td>Artes de compartilhamento e sitemap</td><td>Artes por idioma; sitemap com os cinco idiomas (<a href="addresses.html">addresses.html</a>)</td></tr>
+  <tr><td>Telas do admin e do público</td><td>Passam para os componentes da frente de telas</td></tr>
+</table></div>
+
+<h2>7. Migração</h2>
+<ul>
+  <li><b>Os 949 motéis vão</b>, os ignorados também. O ignorado é o que impede o motel de voltar como novidade na próxima varredura.</li>
+  <li><b>Cidade e UF viram lugar:</b> o script casa o nome sem acento com a UF no catálogo do IBGE. O motel que não casar vai para a triagem com um aviso.</li>
+  <li><b>Fotos:</b>
+    <ul>
+      <li>as 11.461 fotos viram linhas;</li>
+      <li>11.394 já têm cópia no R2, que vira mídia com a mesma chave, sem copiar de novo;</li>
+      <li>as outras 67 ficam com o erro da cópia.</li>
+    </ul>
+  </li>
+  <li><b>Logos e capas:</b> a fila copia os 484 logos para o R2 depois da virada.</li>
+  <li><b>Nota e faixa:</b> calculadas uma vez no script, com os pesos e a fórmula de hoje.</li>
+  <li><b>Vocabulário:</b> os 113 equipamentos ganham código em inglês, e o nome de hoje vira o texto em português. O endereço com <code>?equip=cruz-x</code> passa a usar o código novo. Os 2.183 termos vão com o idioma português.</li>
+  <li><b>Votos e indicações:</b> os 27 votos viram <code>interaction</code>, sem visita, porque o aparelho de hoje não existe no motor novo. As 4 indicações também vão.</li>
+  <li><b>Não vão:</b>
+    <ul>
+      <li>o vocabulário antigo guardado na <code>guide.kink_level</code>;</li>
+      <li>a corrida e o histórico das corridas;</li>
+      <li>a lista <code>features</code>;</li>
+      <li>o <code>evidence</code>: as marcas viram colunas, e as provas antigas ficam para trás (seção 8);</li>
+      <li>as colunas da seção 2.</li>
+    </ul>
+  </li>
+  <li><b>Teste:</b> antes e depois da virada, devem bater:
+    <ul>
+      <li>a mesma nota e a mesma faixa em cada suíte;</li>
+      <li>os mesmos 135 motéis no <code>/motels</code>;</li>
+      <li>as mesmas contagens por estado, cidade e equipamento nos filtros.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>8. As marcas da varredura</h2>
+<p>Hoje o <code>evidence</code> de cada suíte mistura três coisas numa lista JSON de 8.490 frases: marcas que evitam trabalho repetido, trechos do texto do site e provas antigas. <span class="tag sim">decidido 22/12</span> Dono: “sim”.</p>
+<div class="wrap"><table>
+  <tr><th>O que está lá</th><th>Quantas</th><th>Para que serve hoje</th><th>No motor novo</th></tr>
+  <tr><td>“Busca de fotos da suíte sem resultado (data)”</td><td class="n">28</td><td>Não buscar fotos no Google de novo por 30 dias</td><td><code>google_photos_at</code> com <code>google_photos_found = 0</code></td></tr>
+  <tr><td>“Fotos complementadas pelo Google (N fotos, data)”</td><td class="n">33</td><td>Complementar a galeria uma vez só</td><td>As mesmas colunas, com <code>google_photos_found</code> acima de 0</td></tr>
+  <tr><td>“Sem foto na página para a IA (data, versão)”</td><td class="n">562</td><td>Não abrir a página de novo enquanto a versão da leitura for a mesma</td><td><code>page_photos_checked_at</code> e <code>page_photos_version</code></td></tr>
+  <tr><td>“Tema no texto do site: …” e os trechos que o leitor grava (“Nome da suíte: …”, o parágrafo “Essa suíte tem”)</td><td class="n">2.067</td><td>Mostrar de onde veio o equipamento e fazer a revisão olhar a suíte</td><td>Entram no <code>text_sources</code>, que já é “o que o texto do site disse”</td></tr>
+  <tr><td>“Visto na foto pela IA”</td><td class="n">4.352</td><td>Prova de antes de 22/10. Só a migração daquele dia lia</td><td>Fica para trás: cada foto já guarda a própria leitura</td></tr>
+  <tr><td>“Galeria vista pela IA”</td><td class="n">767</td><td>Também só a migração de 22/10 lia</td><td>Fica para trás, pelo mesmo motivo</td></tr>
+  <tr><td>“Antes de zerar pela foto: …”</td><td class="n">681</td><td>Cópia da lista antes do “Refazer pela foto” de 21/10</td><td>Fica para trás</td></tr>
+</table></div>
+<p>Com isso o <code>evidence</code> deixa de existir. As duas buscas de foto, no Google e na página, ganham um par de colunas cada uma, e a varredura passa a consultar a coluna em vez de procurar uma frase na lista.</p>
+
+<h2>9. Em aberto</h2>
+<ul>
+  <li><b>Texto do motel:</b> a coluna <code>description</code> nunca foi usada e sai. Se um dia quiser um texto por motel, ele entra com tradução, numa tabela própria. <span class="tag open">Proposta</span></li>
+</ul>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li><code>src/core/prisma/schema.prisma</code>, modelos <code>Venue</code> a <code>VenueSuggestion</code> (linhas 2616 a 2893)</li>
+  <li><code>src/features/venues/</code>: <code>lib/kink-config.ts</code>, <code>lib/theme-level.ts</code> (a conta da nota), <code>lib/public-read.ts</code></li>
+  <li><code>src/app/(fast)/motels/</code>, <code>src/app/(fast)/admin/motels/</code>, <code>src/app/sitemap-motels.xml/</code></li>
+  <li>Banco local, espelho de produção, em 22/12: contagens das 7 tabelas, das fotos no JSON (com e sem cópia no R2, lidas pela IA), dos logos e das chaves <code>guide.*</code></li>
+  <li>Anotações do guia de outubro e novembro: modelo, varredura, nota, telas, cache público e o travamento do admin em 13/11</li>
+  <li><a href="interaction.html">interaction.html</a>, <a href="media.html">media.html</a>, <a href="jobs.html">jobs.html</a>, <a href="addresses.html">addresses.html</a>, <a href="profile.html">profile.html</a></li>
+</ul>
+</main>
+</body>
+</html>

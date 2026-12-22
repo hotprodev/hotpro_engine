@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: Vídeos e Indicações</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --page: #1d6b3a; --good-bg: #e5f4ea; --bad-bg: #fbe9e6; --mid-bg: #fdf5df;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 18px 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  ul { max-width: 80ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  pre { font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 10px 0; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n { text-align: right; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.sim { background: var(--good-bg); color: var(--page); }
+  .tag.talvez { background: var(--mid-bg); color: #7a5a10; }
+  .tag.nao { background: var(--bad-bg); color: #8a2f1f; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; min-width: 0; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .bar { background: #1c1b19; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+  .bar .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .bar .btn.ghost { background: transparent; color: #fff; border-color: #6b665e; }
+  .btn { display:inline-block; font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .fake { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .langs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .langs span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .langs span.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+  tr.best td { background: var(--good-bg); }
+  .src { font-size: 13px; }
+  .src li { margin: 3px 0; }
+  .mock th, .mock td { padding: 6px 8px; }
+  .mock th { letter-spacing: 0; }
+  table.names td:first-child code { overflow-wrap: normal; }
+  .post { white-space: pre-line; font-size: 13px; background: #f7f5f0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: Vídeos e Indicações</h1>
+<p class="lede">Dono, 22/12: “videos e indicacoes migram”. São duas áreas pequenas e nenhuma tem tabela própria. Esta página mostra como cada uma é hoje e como fica no motor novo. <span class="tag open">Proposta</span></p>
+
+<div class="card">
+  <b>A proposta em uma tela</b>
+  <ul style="margin:8px 0 0">
+    <li>Nenhuma tabela nova:
+      <ul>
+        <li>a página de vídeos é uma leitura das mídias dos anúncios;</li>
+        <li>a indicação vira duas colunas na conta.</li>
+      </ul>
+    </li>
+    <li>O bloqueio do <code>/videos</code> passa para o servidor. Hoje ele só esconde o botão de tocar: o vídeo vai inteiro para o navegador de qualquer visitante.</li>
+    <li>O link de convite passa a usar o endereço do anúncio (<code>/register?invite=ana</code>), e não o número interno da conta.</li>
+    <li>A comissão padrão de 20% vai para a configuração. Só as exceções ficam gravadas na conta: hoje são 3, com 50%.</li>
+  </ul>
+</div>
+
+<h2>1. Vídeos: como é hoje</h2>
+<p>O <code>/videos</code> é a página “Vídeos Recentes”: os vídeos postados pelas anunciantes no ar, do mais novo para o mais antigo. A mesma leitura alimenta a faixa “Vídeos Recentes” da home, com 3 vídeos.</p>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Hoje</th></tr>
+  <tr><td>De onde vem</td><td>Das mídias: vídeo postado, não removido, já processado, de anúncio no ar. A ordem é a data do envio, e não a da republicação: um vídeo antigo republicado não volta ao topo</td></tr>
+  <tr><td>Quantos</td><td>4.816 vídeos no ar, de 222 anunciantes; 921 enviados nos últimos 30 dias</td></tr>
+  <tr><td>Quem vê tudo</td><td>Quem entrou na conta e deu 20 curtidas nos últimos 14 dias, a mesma regra de acesso do <code>/me</code>. Os outros veem 4 vídeos de prévia no celular e 6 no computador</td></tr>
+  <tr><td>Página</td><td>27 vídeos por vez e um botão “ver mais”. Lista guardada por 5 minutos</td></tr>
+  <tr><td>Uso</td><td>125 visitas em 30 dias; cerca de 900 linhas de código</td></tr>
+</table></div>
+
+<h2>2. Vídeos: o que muda</h2>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td><b>Bloqueio</b></td><td>Só no navegador:
+    <ul>
+      <li>o servidor manda os 27 vídeos completos para qualquer um, e a tela só esconde o botão de tocar;</li>
+      <li>a capa bloqueada é a imagem inteira, borrada pelo navegador;</li>
+      <li>o “ver mais” devolve tudo para quem pedir.</li>
+    </ul>
+  </td><td>O servidor decide. Para quem não tem acesso, o vídeo bloqueado chega só com uma capa pequena, o nome e a cidade, sem o vídeo. O “ver mais” confere o acesso antes de responder</td></tr>
+  <tr><td><b>Fonte</b></td><td>Mídias do dono, filtradas pelo perfil no ar</td><td>As mídias publicadas no anúncio como story (<code>ad_media</code>, em <a href="media.html">media.html</a>), de vídeo, de anúncio no ar naquele site. Cada site mostra os vídeos dos próprios anúncios</td></tr>
+  <tr><td><b>Regra de acesso</b></td><td>Conta as curtidas da tabela de curtidas</td><td>Conta as curtidas da <code>interaction</code> (tipo <code>like</code>, as que contam, últimos 14 dias), a mesma conta do <code>/me</code> (<a href="interaction.html">interaction.html</a>)</td></tr>
+  <tr><td><b>Lista guardada</b></td><td>5 minutos, para todos</td><td>Por site, refeita quando um vídeo é publicado ou sai do ar</td></tr>
+  <tr><td><b>Idiomas</b></td><td>Só português</td><td><code>/videos</code>, <code>/en/videos</code>, <code>/es/videos</code>, <code>/de/videos</code>, <code>/fr/videos</code>. A legenda segue a regra da mídia (<a href="media.html">media.html</a>); o texto da página vem dos arquivos de tradução</td></tr>
+</table></div>
+
+<h3>Exemplo: o que o servidor manda</h3>
+<p class="note">Visitante sem acesso, no celular. Nomes inventados.</p>
+<div class="grid2">
+  <div class="mock">
+    <div class="site">Hoje</div>
+    <div class="wrap"><table>
+      <tr><th>#</th><th>vai ao navegador</th></tr>
+      <tr><td class="n">1–4</td><td>prévia: vídeo, capa, nome, cidade</td></tr>
+      <tr><td class="n">5</td><td>vídeo, capa inteira, nome, cidade, WhatsApp <span class="note">(a tela borra a capa)</span></td></tr>
+      <tr><td class="n">6–27</td><td>igual ao 5</td></tr>
+    </table></div>
+  </div>
+  <div class="mock">
+    <div class="site">Motor novo</div>
+    <div class="wrap"><table>
+      <tr><th>#</th><th>vai ao navegador</th></tr>
+      <tr><td class="n">1–4</td><td>prévia: vídeo, capa, nome, cidade</td></tr>
+      <tr><td class="n">5</td><td>capa pequena, nome, cidade</td></tr>
+      <tr><td class="n">6–27</td><td>igual ao 5</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<h2>3. Indicações: como é hoje</h2>
+<p>A anunciante tem um link de convite no <code>/me/referrals</code>. Quem se cadastra por ele fica ligado à conta dela para sempre. A promessa da tela: ela recebe comissão sobre o lucro líquido do site nos <b>conteúdos avulsos</b> que a indicada vender, desde o primeiro mês, sem tirar nada da indicada. A plataforma de conteúdo ainda não existe, então nada foi pago até hoje.</p>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Hoje</th></tr>
+  <tr><td>Onde fica</td><td>Duas colunas na conta da indicada: quem indicou (<code>referredBy</code>) e a comissão de quem indicou sobre ela (<code>referralCommission</code>, 20% por padrão)</td></tr>
+  <tr><td>Quantos</td><td>27 indicadas, por 20 anunciantes (no máximo 4 por anunciante), de 09/03 a 19/11. 24 com 20% e 3 com 50%</td></tr>
+  <tr><td>Onde estão as indicadas</td><td>7 no ar, 6 esperando o vídeo, 5 montando o anúncio, 8 sem anúncio e 1 com a conta fora</td></tr>
+  <tr><td>O link</td><td><code>/register?reference=</code> seguido do número interno da conta. O cadastro mostra “convite de” com o nome e a foto de quem indicou, lidos de <code>/api/referrer</code></td></tr>
+  <tr><td>Telas</td><td><code>/me/referrals</code>: o link, botões de WhatsApp e Telegram, os 3 passos, a lista com “no ar” e “pendentes”. <code>/admin/referrals</code>: a lista com busca e a troca da comissão. 14% das anunciantes ativas abrem a tela; cerca de 500 linhas de código</td></tr>
+</table></div>
+
+<h2>4. Indicações: no motor novo</h2>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Proposta</th></tr>
+  <tr><td><b>Onde fica</b></td><td>Duas colunas na conta (<code>user</code>, em <a href="account.html">account.html</a>):
+    <ul>
+      <li><code>referred_by_user_id</code>: gravado no cadastro e nunca muda depois;</li>
+      <li><code>referral_commission</code>: vazio quando vale o padrão.</li>
+    </ul>
+    O padrão de 20% fica na chave de configuração <code>referral.default_commission</code>. Mudar o padrão vale para todas as indicadas sem exceção gravada</td></tr>
+  <tr><td><b>O link</b></td><td><code>/register?invite=ana</code>, com o endereço do anúncio naquele site.
+    <ul>
+      <li>Se ela trocar o endereço, o antigo continua valendo pela tabela de endereços antigos (<code>ad_old_slug</code>, em <a href="addresses.html">addresses.html</a>).</li>
+      <li>O cadastro mostra o nome e a foto do anúncio, que já são públicos. O <code>/api/referrer</code> some: hoje ele devolve o nome e a foto de qualquer conta pelo número, sem conferir se é anunciante.</li>
+    </ul>
+  </td></tr>
+  <tr><td><b>Site</b></td><td>O convite leva ao cadastro do site do anúncio. Quem tem anúncio nos dois sites tem um link em cada um, e a indicação vale do mesmo jeito</td></tr>
+  <tr><td><b>Telas</b></td><td>As mesmas duas, com os componentes da frente de telas. A lista usa o estado do anúncio do motor novo. O texto da tela, com a promessa da comissão, vem dos arquivos de tradução</td></tr>
+  <tr><td><b>Conta recriada</b></td><td>A tela diz que conta recriada não conta, mas hoje nada confere isso. Proposta: quando a indicada estiver ligada a uma conta mais antiga (mesmo aparelho ou documento, pela regra de contas ligadas), o <code>/admin/referrals</code> mostra um aviso. Quem decide é você</td></tr>
+  <tr><td><b>Pagamento</b></td><td>Fica com a cobrança (<a href="billing.html">billing.html</a>, deixada de lado) e com a plataforma de conteúdo. As duas colunas bastam para calcular a comissão quando a venda existir</td></tr>
+  <tr><td><b>Regulamento</b></td><td>A promessa da comissão hoje só existe no texto da tela. Foi para a <a href="legal.html">legal.html</a> (item 25)</td></tr>
+</table></div>
+
+<h3>Exemplo</h3>
+<div class="mock">
+  <div class="site"><code>user</code> de três indicadas (nomes inventados)</div>
+  <div class="wrap"><table>
+    <tr><th>conta</th><th>referred_by_user_id</th><th>referral_commission</th><th>vale</th></tr>
+    <tr><td>bia</td><td>ana</td><td>—</td><td class="n">20%</td></tr>
+    <tr><td>carla</td><td>ana</td><td class="n">0,50</td><td class="n">50%</td></tr>
+    <tr><td>dani</td><td>eva</td><td>—</td><td class="n">20%</td></tr>
+  </table></div>
+  <p class="note">A ana divulga <code>kinkspro.com/register?invite=ana</code>. A bia se cadastrou por ele; a carla também, e você subiu a comissão dela para 50%.</p>
+</div>
+
+<h2>5. Migração</h2>
+<ul>
+  <li><b>Vídeos:</b> nada a migrar, porque a página só lê as mídias. Teste: o mesmo número de vídeos no ar por site (4.816 hoje) e os mesmos 27 primeiros, na mesma ordem.</li>
+  <li><b>Indicações:</b> as 27 ligações vão para <code>referred_by_user_id</code>. As 3 comissões de 50% vão para <code>referral_commission</code>, e as 24 de 20% ficam vazias.</li>
+  <li><b>Links já divulgados:</b> os links com <code>?reference=</code> das 20 anunciantes que já indicaram alguém continuam valendo. Se a conta ganhar número novo na migração, o número antigo de cada uma delas fica numa chave de configuração (20 entradas), e o cadastro aceita o link antigo por ela.</li>
+  <li><b>Teste:</b> as mesmas 27 indicadas, as mesmas 20 anunciantes e as mesmas contagens de “no ar” e “pendentes” em cada <code>/me/referrals</code>.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul class="src">
+  <li><code>src/features/videos/actions.ts</code>, <code>video-publico.ts</code>, <code>src/app/(fast)/videos/</code> (<code>page.tsx</code>, <code>VideosGridClient.tsx</code>)</li>
+  <li><code>src/features/reviews/lib/nivel-da-conta-tipos.ts</code> (20 curtidas em 14 dias)</li>
+  <li><code>src/app/(fast)/me/referrals/</code>, <code>src/app/(fast)/admin/referrals/</code>, <code>src/app/api/referrer/route.ts</code>, <code>src/app/api/register/route.ts</code></li>
+  <li>Banco local, espelho de produção, em 22/12: vídeos no ar e anunciantes, indicações por comissão e por estado do anúncio</li>
+  <li><a href="inventory.md">inventory.md</a> (visitas e linhas), <a href="media.html">media.html</a>, <a href="interaction.html">interaction.html</a>, <a href="account.html">account.html</a>, <a href="addresses.html">addresses.html</a></li>
+</ul>
+</main>
+</body>
+</html>

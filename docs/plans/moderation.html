@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor novo: moderação</title>
+<style>
+  :root {
+    --ink: #1c1b19; --muted: #6b665e; --line: #dcd6ca; --paper: #faf8f3; --card: #ffffff;
+    --who: #7a4b12; --who-bg: #fbf1df; --when: #134a6b; --when-bg: #e6f1f7;
+    --page: #1d6b3a; --page-bg: #e5f4ea;
+    --cat: #4a4a4a; --cat-bg: #f1efea; --good-bg: #e5f4ea;
+    --bad-bg: #fbe9e6; --open: #6a3f8f; --open-bg: #f2eaf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 19px; margin: 44px 0 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 0 0 4px; }
+  p { margin: 6px 0 10px; max-width: 72ch; }
+  .lede { color: var(--muted); }
+  code { font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #f0ece3; padding: 1px 5px; border-radius: 4px; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 4px; background: var(--card); font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; background: #f5f2eb; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.mono { font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tag.open { background: var(--open-bg); color: var(--open); }
+  .tag.ilus { background: var(--cat-bg); color: var(--cat); }
+  .tag.done { background: var(--good-bg); color: var(--page); }
+  tr.best td { background: var(--good-bg); }
+  tr.worst td { background: var(--bad-bg); }
+  tr.who td:first-child { box-shadow: inset 3px 0 0 var(--who); }
+  tr.when td:first-child { box-shadow: inset 3px 0 0 var(--when); }
+  tr.page td:first-child { box-shadow: inset 3px 0 0 var(--page); }
+  tr.dev td:first-child { box-shadow: inset 3px 0 0 #8a2f55; }
+  .fixo { color: var(--when); font-weight: 600; }
+  .movel { color: var(--who); font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; min-width: 760px; }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  tr.new td { background: var(--good-bg); }
+  .area { font-weight: 600; }
+  .ad { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .ad header { padding: 8px 16px; font-size: 13px; font-weight: 600; color: #fff; }
+  .ad .kp { background: #3a1d3f; } .ad .dv { background: #6b4a16; }
+  .ad .in { padding: 14px 16px 16px; }
+  .ad h3 { font-size: 18px; margin: 0; }
+  .ad .hl { color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: inline-block; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0 4px 6px 0; }
+  .same { background: var(--good-bg); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; margin: 8px 0 0; }
+  .editor { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 12px 0; }
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); background: #f5f2eb; font-size: 13.5px; flex-wrap: wrap; }
+  .tabs span { padding: 9px 14px; color: var(--muted); }
+  .tabs span.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .editor .body { padding: 14px 16px; }
+  .field { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 14px; }
+  .saves { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn { font-size: 13px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); }
+  .btn.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin: 8px 0; }
+  .th { position: relative; aspect-ratio: 9/16; border-radius: 8px; background: linear-gradient(160deg,#cfc8bb,#a79f92); }
+  .th.av { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .th .n { position: absolute; top: 6px; left: 8px; color: #fff; font-weight: 700; font-size: 13px; }
+  .th .ms { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; gap: 4px; }
+  .m { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 1px 5px; }
+  .m.k { background: #3a1d3f; } .m.d { background: #6b4a16; }
+  .th.off { opacity: .45; }
+  .check { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin: 6px 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .opt h3 { margin-bottom: 8px; }
+  .flow { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+  .flow li { border-left: 2px solid var(--line); padding: 3px 0 6px 12px; position: relative; }
+  .flow li::before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .flow li.cost::before { background: #b5482f; }
+  .flow li.good::before { background: var(--page); }
+  .opt.rec { border-color: var(--page); box-shadow: inset 0 0 0 1px var(--page); }
+</style>
+<style>
+  .mock { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fff; }
+  .mock .site { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  .mock .row { display:flex; gap:14px; font-size:14px; align-items:center; flex-wrap:wrap; }
+  .mock .row b { font-size:15px; }
+  .mock .thumb { width:44px; height:56px; border-radius:6px; background:#d9d2c4; flex:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Motor novo: moderação</h1>
+<p><span class="tag done">Fechado em 21/12</span> Dono: “sim, fecha”, com três ajustes: limite de envios por IP na denúncia sem conta; resultado curto para quem denunciou; texto das regras em arquivos de tradução, sem a tabela <code>rule_text</code> (seção 9).</p>
+<p class="lede">Proposta de 21/12 (dono: “próximo?”; “veja como está hoje, mas pode propor algo melhor”). Comentário, mensagem, pergunta e marcação mandaram as denúncias para cá.</p>
+
+<h2>1. Como é hoje</h2>
+<p class="note">Cópia local do banco de produção, até 14/12.</p>
+<div class="wrap"><table>
+  <tr><th>O que</th><th>Onde</th><th>Quanto</th></tr>
+  <tr><td>Regras</td><td><code>src/config/rules.ts</code>: código, grupo, texto, sanção recomendada, réplica</td><td>7 grupos, de Legalidade a Conduta</td></tr>
+  <tr><td>Mídia removida</td><td>3 colunas em <code>Media</code> (<code>moderation_code</code>, <code>moderation_text</code>, <code>moderated_at</code>)</td><td>159</td></tr>
+  <tr><td>Depoimento removido ou spam</td><td>cerca de 10 colunas em <code>Review</code></td><td>55 removidos, 90 com spam</td></tr>
+  <tr><td>Ouvidoria</td><td><code>platform_feedbacks</code>, mais de 30 colunas: denúncia, dúvida, sugestão, crítica e depoimento sobre o site na mesma tabela; uma fala de cada lado</td><td>35 denúncias, 67 de atendimento, 70 depoimentos do site</td></tr>
+  <tr><td>Sanções</td><td><code>Sanction</code> (já redesenhada na conta)</td><td>119: 83 banimentos, 18 advertências, 11 suspensões, 7 proibições de anúncio</td></tr>
+  <tr><td>Relato de telefone de cliente</td><td><code>ClientPhone</code> e <code>PhoneReport</code></td><td>1.039 relatos sobre 817 telefones (385 perigo, 327 perda de tempo, 90 recomendado…)</td></tr>
+  <tr><td>Denúncia de conteúdo e de comentário</td><td><code>ContentReport</code>, <code>AwardGalleryCommentReport</code></td><td>0</td></tr>
+</table></div>
+
+<h2>2. O que está bom e fica</h2>
+<ul>
+  <li><b>O catálogo de regras em código</b>, com código, grupo e texto iguais no admin, no painel e no e-mail.</li>
+  <li><b>“Eu decido, o sistema pode até recomendar”</b> (dono, 10/11): nenhuma sanção é aplicada sozinha.</li>
+  <li><b>Réplica de 5 dias</b> quando uma regra é aplicada, podendo desfazer a decisão.</li>
+  <li><b>Ouvidoria com prazo de 5 dias</b> entre cliente e anunciante, e o anúncio pausado quando o contato não é conferido.</li>
+  <li><b>Relato de telefone de cliente</b>: é a ferramenta de segurança dela, não moderação. Fica como está, com nome novo.</li>
+</ul>
+
+<h2>3. O que muda, e por quê</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>Problema</th><th>No motor novo</th></tr>
+  <tr><td>cada coisa guarda a sua moderação do seu jeito (3 colunas na mídia, 10 no depoimento, outras na ouvidoria)</td><td>não há um histórico único da conta; réplica e “desfazer” são feitos de novo para cada tipo; comentário, pergunta e mensagem precisariam de mais um jeito cada</td><td><b>uma régua só:</b> toda decisão vira uma linha de <code>moderation_action</code>, com o código da regra, para qualquer alvo</td></tr>
+  <tr><td>denúncia, chamado, dúvida e depoimento do site na mesma tabela</td><td>coisas de vida diferente dividindo 30 colunas</td><td><b>denúncia</b> (“olha isto”, rápida) separada de <b>chamado</b> (conversa com prazo entre as partes); depoimento do site em tabela própria</td></tr>
+  <tr><td>o chamado tem campos fixos: queixa, resposta dela, comentário final</td><td>uma fala de cada lado; não cabe tréplica nem prova enviada depois</td><td><code>ticket_message</code>: cada fala é uma linha, com as suas provas</td></tr>
+  <tr><td>denúncia só com conta</td><td>a vítima de conteúdo íntimo exposto sem consentimento pode não ter conta</td><td>denúncia sem conta, com e-mail, só para Legalidade (menor, violência, exposição de terceiros), com limite de envios por IP contra abuso; vai ao topo e avisa o admin na hora</td></tr>
+  <tr><td>o filtro e a IA marcam do jeito deles</td><td>o que a máquina segurou não aparece na mesma fila</td><td>filtro e IA gravam <code>moderation_action</code> com <code>source</code> = <code>filter</code> ou <code>ai</code>, aguardando a decisão de uma pessoa</td></tr>
+</table></div>
+
+<h2>4. Proposta</h2>
+<div class="wrap"><table>
+  <tr><th>Tabela</th><th>O que é</th></tr>
+  <tr class="new"><td class="mono">report</td><td>uma denúncia: alguém aponta algo e diz o motivo</td></tr>
+  <tr class="new"><td class="mono">moderation_action</td><td>uma decisão: uma regra aplicada a algo, por uma pessoa, pelo filtro ou pela IA</td></tr>
+  <tr class="new"><td class="mono">ticket · ticket_message</td><td>o chamado da ouvidoria e cada fala dentro dele</td></tr>
+  <tr class="new"><td class="mono">site_testimonial</td><td>depoimento sobre o site (vai para o /sobre)</td></tr>
+  <tr><td class="mono">client_phone · client_phone_report</td><td>a lista de telefones de clientes e os relatos dela, como hoje</td></tr>
+  <tr><td class="mono">sanction</td><td>da conta; ganha <code>action_id</code>, a decisão que a justificou</td></tr>
+</table></div>
+
+<h3><code>report</code></h3>
+<div class="wrap"><table>
+  <tr><th>Coluna</th><th>O que guarda</th></tr>
+  <tr><td class="mono">site_id</td><td>onde</td></tr>
+  <tr><td class="mono">reporter_id · visit_id</td><td>quem denunciou e de onde; nunca mostrado ao denunciado</td></tr>
+  <tr><td class="mono">reporter_email</td><td>só na denúncia sem conta</td></tr>
+  <tr><td class="mono">ad_id · media_id · comment_id · question_id · message_id · review_id · user_id</td><td>o alvo: exatamente um preenchido</td></tr>
+  <tr><td class="mono">rule_code · text</td><td>o motivo, do catálogo de regras, e o que a pessoa escreveu</td></tr>
+  <tr><td class="mono">status</td><td><code>open</code>, <code>acted</code> (virou decisão), <code>dismissed</code> (não valia)</td></tr>
+  <tr><td class="mono">action_id · closed_at · closed_by</td><td>a decisão que resolveu, quando e quem</td></tr>
+</table></div>
+<p class="note">Denúncias de contas ligadas entre si (mesmo aparelho, pelas regras de fraude) sobre o mesmo alvo contam como uma.</p>
+
+<h3><code>moderation_action</code></h3>
+<div class="wrap"><table>
+  <tr><th>Coluna</th><th>O que guarda</th></tr>
+  <tr><td class="mono">site_id · user_id</td><td>onde e de quem é o alvo: é o histórico da conta</td></tr>
+  <tr><td class="mono">ad_id · media_id · comment_id · question_id · message_id · review_id · document_id</td><td>o alvo, como na denúncia</td></tr>
+  <tr><td class="mono">rule_code · note</td><td>a regra e o texto que a pessoa lê</td></tr>
+  <tr><td class="mono">effect</td><td><code>remove</code>, <code>hide</code>, <code>reject</code> (anúncio, documento), <code>warn</code></td></tr>
+  <tr><td class="mono">source · staff_id</td><td><code>staff</code>, <code>filter</code> ou <code>ai</code>; quem da equipe</td></tr>
+  <tr><td class="mono">status</td><td><code>pending</code> (a máquina segurou, falta uma pessoa), <code>applied</code>, <code>reverted</code></td></tr>
+  <tr><td class="mono">counts_as_infraction</td><td>se entra na conta de infrações (substitui o “retirar infração” de hoje)</td></tr>
+  <tr><td class="mono">reply_until · reply_text · replied_at</td><td>a réplica de 5 dias</td></tr>
+  <tr><td class="mono">reverted_at · reverted_by · revert_reason</td><td>desfeita: por réplica aceita ou revisão</td></tr>
+  <tr><td class="mono">created_at</td><td>quando</td></tr>
+</table></div>
+<p class="note">O alvo continua guardando o próprio estado (<code>media.removed_at</code>, <code>comment.deleted_at</code>); a linha da decisão diz por quê, quem e se cabe réplica.</p>
+
+<h3><code>ticket</code> e <code>ticket_message</code></h3>
+<div class="grid2">
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>ticket</code></th></tr>
+  <tr><td class="mono">site_id · author_id</td><td>onde e quem abriu</td></tr>
+  <tr><td class="mono">kind</td><td><code>complaint</code> (contra um anúncio), <code>question</code>, <code>suggestion</code>, <code>criticism</code></td></tr>
+  <tr><td class="mono">ad_id · rule_code</td><td>na reclamação: contra qual anúncio e qual regra (<code>A-CON</code>, <code>C-COM</code>, <code>C-LIM</code>)</td></tr>
+  <tr><td class="mono">status · deadline_at</td><td>a etapa (aberto, esperando ela, esperando quem abriu, em análise, fechado) e o prazo dela</td></tr>
+  <tr><td class="mono">outcome · closed_at</td><td>como terminou</td></tr>
+  <tr><td class="mono">action_id</td><td>a decisão, se a moderação aplicou uma regra</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th colspan="2"><code>ticket_message</code></th></tr>
+  <tr><td class="mono">ticket_id</td><td>o chamado</td></tr>
+  <tr><td class="mono">author_id · role</td><td>quem falou: <code>author</code>, <code>advertiser</code>, <code>staff</code></td></tr>
+  <tr><td class="mono">text · created_at</td><td>a fala</td></tr>
+  <tr><td class="mono">internal</td><td>nota da equipe que as partes não veem</td></tr>
+  <tr><td>provas</td><td>mídias com <code>purpose = evidence</code>, no armazenamento privado</td></tr>
+</table></div>
+</div>
+
+<h2>5. Exemplo: um comentário denunciado três vezes</h2>
+<div class="wrap"><table>
+  <tr><th>Passo</th><th>O que grava</th></tr>
+  <tr><td>1. Três pessoas denunciam o comentário 88 por <code>C-LIM</code> (Respeito e Limites)</td><td>3 linhas em <code>report</code>, <code>open</code></td></tr>
+  <tr><td>2. Na fila do admin aparece uma linha só: “comentário 88 · C-LIM · 3 denúncias”</td><td>—</td></tr>
+  <tr><td>3. O admin aplica a regra</td><td>1 linha em <code>moderation_action</code> (<code>remove</code>, <code>applied</code>, réplica até 26/12); <code>comment.deleted_at</code>; as 3 denúncias viram <code>acted</code></td></tr>
+  <tr><td>4. Avisos</td><td>quem escreveu recebe a regra e o botão de réplica; quem denunciou recebe só o resultado, curto e sem a sanção: “Removemos o que você denunciou” ou “Analisamos e não removemos”</td></tr>
+  <tr><td>5. Se a réplica convencer</td><td>a decisão vira <code>reverted</code>, o comentário volta, a infração não conta</td></tr>
+</table></div>
+
+<h2>6. A fila do admin</h2>
+<div class="card" style="max-width:680px">
+  <div class="site note" style="font-weight:700">MODERAÇÃO · 14 ABERTOS</div>
+  <div style="font-size:14px;line-height:1.9;margin-top:8px">
+    <div><span class="tag open">Legalidade</span> <b>M-TER</b> mídia 512 · 1 denúncia sem conta · há 20 min</div>
+    <div><span class="tag ilus">Conduta</span> <b>C-LIM</b> comentário 88 · 3 denúncias</div>
+    <div><span class="tag ilus">Máquina</span> <b>M-MAR</b> pergunta 41 · segurada pelo filtro (telefone)</div>
+    <div><span class="tag ilus">Chamado</span> <b>A-CON</b> anúncio de ana · esperando ela · vence em 2 dias</div>
+    <div><span class="tag ilus">Réplica</span> <b>M-IA</b> mídia 300 · respondeu ontem</div>
+  </div>
+</div>
+<p>Uma fila para tudo: denúncias agrupadas por alvo, o que o filtro e a IA seguraram, chamados com prazo e réplicas para ler. A ordem vem da gravidade do grupo da regra (Legalidade primeiro) e do prazo.</p>
+
+<h2>7. Regras novas para o que é novo</h2>
+<div class="wrap"><table>
+  <tr><th>Regra</th><th>Mudança</th></tr>
+  <tr><td><code>C-LIM</code> Respeito e Limites</td><td>passa a valer também para comentário, mensagem e pergunta (ofensa, assédio)</td></tr>
+  <tr><td><code>M-SPM</code> Mídia Repetida</td><td>passa a valer para comentário e mensagem repetidos</td></tr>
+  <tr><td><code>M-MAR</code> Marcas e Links</td><td>é a regra do filtro de comentário e pergunta (telefone, link, @ de outra rede)</td></tr>
+  <tr class="new"><td><code>C-GOL</code> Golpe (nova)</td><td>pedir dinheiro adiantado, link falso, se passar por outra pessoa em mensagem</td></tr>
+</table></div>
+
+<h2>8. O que sai</h2>
+<div class="wrap"><table>
+  <tr><th>Hoje</th><th>No motor novo</th></tr>
+  <tr><td class="mono">Media.moderation_code / _text / moderated_at</td><td><code>moderation_action</code></td></tr>
+  <tr><td>colunas de remoção e spam da <code>Review</code></td><td><code>moderation_action</code> (a <code>review</code> fica só com o próprio estado)</td></tr>
+  <tr><td class="mono">platform_feedbacks</td><td><code>ticket</code> + <code>ticket_message</code>; denúncia de mídia vira <code>report</code>; depoimento do site vira <code>site_testimonial</code></td></tr>
+  <tr><td class="mono">ContentReport, AwardGalleryCommentReport</td><td><code>report</code></td></tr>
+  <tr><td class="mono">ClientPhone, PhoneReport</td><td><code>client_phone</code>, <code>client_phone_report</code></td></tr>
+  <tr><td>“retirar infração” (<code>infraction-waiver.ts</code>)</td><td><code>moderation_action.counts_as_infraction</code></td></tr>
+</table></div>
+
+<h2>9. As regras em português, inglês e espanhol</h2>
+<p class="lede">Dono, 21/12: “texto das regras em inglês e espanhol: sim; não precisa ser para depois, pensar nisso agora”.</p>
+<p><span class="tag done">Fechado em 21/12</span> Hoje o texto mora junto com o comportamento, em <code>rules.ts</code>, só em português e só com a cara do KinksPRO (a recusa por <code>A-PRO</code> fala em “universo dos fetiches”, que não serve ao Dose VIP).</p>
+<p class="note">Revisão de 21/12: a primeira versão desta seção punha o texto numa tabela <code>rule_text</code>. Saiu. Toda mudança de redação das regras até hoje foi feita no código, e o resto do site (botões, telas, avisos, e-mails) também precisa de tradução: um jeito só para todo texto fixo.</p>
+<div class="wrap"><table>
+  <tr><th>Tipo de texto</th><th>Onde mora</th><th>Exemplos</th></tr>
+  <tr><td>Texto fixo do site</td><td>arquivos de tradução no código (<code>pt</code>, <code>en</code>, <code>es</code>), com variação por site onde muda</td><td>regras e motivos prontos, avisos, e-mails, push, botões, telas</td></tr>
+  <tr><td>Texto que a equipe escreve com o site no ar</td><td>banco, com uma linha por idioma</td><td>FAQ, notícias, depoimentos do /sobre</td></tr>
+  <tr><td>Texto que as pessoas escrevem</td><td>banco, no idioma original</td><td>bio (com tradução automática, decidida no perfil), comentário, pergunta, mensagem</td></tr>
+</table></div>
+<div class="wrap"><table>
+  <tr><th>Ponto</th><th>Como fica</th></tr>
+  <tr><td>O comportamento</td><td>continua no código: código da regra, grupo, onde vale, sanção recomendada, réplica, se conta como infração</td></tr>
+  <tr><td>O texto da regra</td><td>chave nos arquivos de tradução (<code>rules.A-PRO.label</code>, <code>rules.A-PRO.text</code>, <code>rules.I-DOC.reasons.illegible</code>)</td></tr>
+  <tr><td>Tradução</td><td>gerada com IA na hora de escrever o código e revisada no próprio diff, antes do deploy. Regra é texto de decisão: não vai ao ar sem revisão</td></tr>
+  <tr><td>Abrir um idioma</td><td>o build confere que nenhuma chave falta nos idiomas abertos; inglês e espanhol só abrem completos</td></tr>
+  <tr><td>Por site</td><td>chave com variação só onde o texto muda (A-PRO, a frase do BDSM em M-VIO); o resto vale para os dois</td></tr>
+  <tr><td>Texto livre do admin</td><td>a <code>note</code> da decisão é escrita em português; quem lê em outro idioma recebe a tradução automática, marcada como tal, e o original fica guardado. Motivo pronto, quando existe, é preferido: já vem revisado</td></tr>
+  <tr><td>Onde aparece</td><td>página pública de regras, painel dela, aviso, e-mail e a réplica: sempre no idioma de quem lê</td></tr>
+</table></div>
+
+<h2>10. Outras páginas</h2>
+<ul>
+  <li>Pontos jurídicos desta área (denúncia sem conta, guarda de prova, telefones de clientes): na <a href="legal.html">página jurídica</a>.</li>
+  <li>O FAQ montado a partir de chamados: desenhado em <a href="content.html">content.html</a>.</li>
+</ul>
+</main>
+</body>
+</html>
